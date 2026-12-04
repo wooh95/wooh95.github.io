@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdfc">
+  <title>Quantum wireless sensing · Hyunwoo Park</title>
+  <meta name="description" content="Estimating where radio waves arrive from using optical measurements of Rydberg atoms.">
+  <link rel="canonical" href="https://wooh95.github.io/research/quantum-sensing/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hyunwoo Park">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Quantum wireless sensing · Hyunwoo Park">
+  <meta property="og:description" content="Estimating where radio waves arrive from using optical measurements of Rydberg atoms.">
+  <meta property="og:url" content="https://wooh95.github.io/research/quantum-sensing/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quantum wireless sensing · Hyunwoo Park">
+  <meta name="twitter:description" content="Estimating where radio waves arrive from using optical measurements of Rydberg atoms.">
+  <meta property="og:image" content="https://wooh95.github.io/media/illustrations/quantum-sensing.webp">
+  <meta property="og:image:alt" content="Three conceptual atomic vapor-cell receivers with separate optical readouts observe incoming radio wavefronts.">
+  <meta name="twitter:image" content="https://wooh95.github.io/media/illustrations/quantum-sensing.webp">
+  <meta name="twitter:image:alt" content="Three conceptual atomic vapor-cell receivers with separate optical readouts observe incoming radio wavefronts.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://wooh95.github.io/research/quantum-sensing/","name":"Quantum wireless sensing · Hyunwoo Park","description":"Estimating where radio waves arrive from using optical measurements of Rydberg atoms.","isPartOf":{"@type":"WebSite","url":"https://wooh95.github.io/","name":"Hyunwoo Park"},"author":{"@type":"Person","@id":"https://wooh95.github.io/#person","name":"Hyunwoo Park","url":"https://wooh95.github.io/","jobTitle":"Postdoctoral Fellow","worksFor":{"@type":"Organization","name":"Massachusetts Institute of Technology"},"sameAs":["https://scholar.google.com/citations?user=fPnn6E8AAAAJ&hl=en","https://orcid.org/0000-0002-9095-4283","https://www.linkedin.com/in/hyunwoo-park-54651b2a3/"]}}</script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../data.js" defer></script>
+  <script src="../../site.js" defer></script>
+</head>
+<body data-route="research/quantum-sensing" data-root="../../">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><a href="../../" class="wordmark" aria-label="Hyunwoo Park, home">Hyunwoo Park</a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label="Main navigation"><a href="../../">Home</a><a aria-current="page" href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../about/">Biography</a><a href="../../news/">Updates</a><a class="nav-contact" href="../../contact/">Contact</a></nav></header>
+  <main id="main" tabindex="-1"><div class="shell"><div class="page-intro"><h1>Quantum wireless sensing</h1><p class="lead">How can an array of atomic receivers infer the directions of incoming radio signals from measurements of their magnitude?</p></div>
+    <section class="research-reading" aria-label="Research overview"><div class="prose"><p>An incoming radio field changes how Rydberg atoms respond to laser light. A detector reads the light from each vapor cell. The resulting measurements carry information about signal magnitude, while the phase differences between cells help determine arrival direction. Park and his collaborators use known pilot and reference signals to reconstruct the complex channel.</p><p>Quantum-MUSIC applies subspace processing to the reconstructed channel to estimate the directions of multiple users. A second study addresses users in different frequency bands by matching reconstructed responses against the array response expected at each frequency and direction. Both studies evaluate their estimates in simulations of atomic receivers.</p></div>
+      <figure><img class="research-illustration" src="../../media/illustrations/quantum-sensing.webp" alt="Three conceptual atomic vapor-cell receivers with separate optical readouts observe incoming radio wavefronts." width="1536" height="1024" loading="lazy"><figcaption>An optical detector reads each vapor cell as radio waves illuminate the array.</figcaption></figure>
+    </section>
+    
+    <section class="section"><div class="section-head"><h2>Related publications</h2><a class="text-link" href="../../publications/">All publications</a></div><article class="publication" id="pub-J10"><div>
+    <h3><a class="" href="https://doi.org/10.1109/LCOMM.2025.3566460" target="_blank" rel="noopener noreferrer">Multi-band quantum wireless sensing for Rydberg atomic receivers</a></h3>
+    <p class="authors">H. Kim, <strong>H. Park</strong>, J. Won, and S. Kim</p>
+    <p class="venue">IEEE Commun. Lett., vol. 29, no. 6, pp. 1476–1480, Jun. 2025.</p>
+    <p class="paper-summary">Multi-band angle estimation is studied for Rydberg atomic receivers by recovering channel phase information from magnitude-related observations before searching across frequency-dependent steering vectors.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/LCOMM.2025.3566460" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="J10" aria-label="View BibTeX for Multi-band quantum wireless sensing for Rydberg atomic receivers">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Uses biased Gerchberg-Saxton phase retrieval for the nonlinear atomic-receiver channel. Estimates angles of multi-band users through correlation-based search. Simulation of the atomic-receiver model and sensing baselines.</p></details>
+  </div></article><article class="publication" id="pub-J9"><div>
+    <h3><a class="" href="https://doi.org/10.1109/LWC.2025.3549767" target="_blank" rel="noopener noreferrer">Quantum-MUSIC: Multiple signal classification for quantum wireless sensing</a></h3>
+    <p class="authors">H. Kim, <strong>H. Park</strong>, and S. Kim</p>
+    <p class="venue">IEEE Wireless Commun. Lett., vol. 14, no. 6, pp. 1623–1627, Jun. 2025.</p>
+    <p class="paper-summary">Quantum-MUSIC adapts subspace angle estimation to magnitude-only measurements produced by the modeled atomic receiver. Channel recovery bridges receiver physics and MUSIC processing.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/LWC.2025.3549767" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="J9" aria-label="View BibTeX for Quantum-MUSIC: Multiple signal classification for quantum wireless sensing">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Recovers the channel matrix with modified biased Gerchberg-Saxton processing. Applies MUSIC to the recovered channel for multi-user direction sensing. Numerical comparisons within the quantum wireless sensing model.</p></details>
+  </div></article>
+      </section>
+    <a href="../../research/" class="text-link return-link">All research</a></div></main>
+  <footer id="footer"><div class="site-footer"><span>© 2026 Hyunwoo Park</span><div class="social"><a class="" href="https://scholar.google.com/citations?user=fPnn6E8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a><a class="" href="https://orcid.org/0000-0002-9095-4283" target="_blank" rel="noopener noreferrer">ORCID</a><a class="" href="https://www.linkedin.com/in/hyunwoo-park-54651b2a3/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="citation-dialog"><form method="dialog"><button aria-label="Close citation" class="dialog-close">×</button></form><h2>Citation</h2><pre id="citation-text"></pre><button id="copy-citation" class="button">Copy BibTeX</button><button id="download-citation" class="button secondary">Download .bib</button></dialog>
+  <noscript><style>
+  .menu-toggle,.filters,.filter-tags,#export-bib,[data-cite],.interactive-example{display:none}
+  @media(max-width:800px){.site-header{flex-wrap:wrap;padding-block:12px}.site-header nav{display:flex;position:static;width:100%;padding:0;border:0;box-shadow:none;gap:6px 16px}}
+  </style></noscript>
+</body>
+<!-- Generated by StaticPages -->
+</html>

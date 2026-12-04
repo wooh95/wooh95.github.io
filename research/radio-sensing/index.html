@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdfc">
+  <title>Radio localization &amp; mapping · Hyunwoo Park</title>
+  <meta name="description" content="Tracing reflected radio signals to locate receivers and map the surfaces around them.">
+  <link rel="canonical" href="https://wooh95.github.io/research/radio-sensing/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hyunwoo Park">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Radio localization &amp; mapping · Hyunwoo Park">
+  <meta property="og:description" content="Tracing reflected radio signals to locate receivers and map the surfaces around them.">
+  <meta property="og:url" content="https://wooh95.github.io/research/radio-sensing/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Radio localization &amp; mapping · Hyunwoo Park">
+  <meta name="twitter:description" content="Tracing reflected radio signals to locate receivers and map the surfaces around them.">
+  <meta property="og:image" content="https://wooh95.github.io/media/illustrations/radio-sensing.webp">
+  <meta property="og:image:alt" content="A cutaway room with radio paths reflecting from walls and a sparse reconstruction of its geometry.">
+  <meta name="twitter:image" content="https://wooh95.github.io/media/illustrations/radio-sensing.webp">
+  <meta name="twitter:image:alt" content="A cutaway room with radio paths reflecting from walls and a sparse reconstruction of its geometry.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://wooh95.github.io/research/radio-sensing/","name":"Radio localization & mapping · Hyunwoo Park","description":"Tracing reflected radio signals to locate receivers and map the surfaces around them.","isPartOf":{"@type":"WebSite","url":"https://wooh95.github.io/","name":"Hyunwoo Park"},"author":{"@type":"Person","@id":"https://wooh95.github.io/#person","name":"Hyunwoo Park","url":"https://wooh95.github.io/","jobTitle":"Postdoctoral Fellow","worksFor":{"@type":"Organization","name":"Massachusetts Institute of Technology"},"sameAs":["https://scholar.google.com/citations?user=fPnn6E8AAAAJ&hl=en","https://orcid.org/0000-0002-9095-4283","https://www.linkedin.com/in/hyunwoo-park-54651b2a3/"]}}</script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../data.js" defer></script>
+  <script src="../../site.js" defer></script>
+</head>
+<body data-route="research/radio-sensing" data-root="../../">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><a href="../../" class="wordmark" aria-label="Hyunwoo Park, home">Hyunwoo Park</a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label="Main navigation"><a href="../../">Home</a><a aria-current="page" href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../about/">Biography</a><a href="../../news/">Updates</a><a class="nav-contact" href="../../contact/">Contact</a></nav></header>
+  <main id="main" tabindex="-1"><div class="shell"><div class="page-intro"><h1>Radio localization &amp; mapping</h1><p class="lead">What can a reflected signal reveal about both a receiver&#39;s position and the room around it?</p></div>
+    <section class="research-reading" aria-label="Research overview"><div class="prose"><p>A signal that bounces off a wall reaches a receiver from a different direction and travels a longer path than a direct signal. Park and his collaborators use these differences to estimate the receiver&#39;s position and map nearby reflectors as it moves. In the near field, wavefront curvature provides an additional clue about distance.</p><p>In collaborative mapping, several receivers combine estimated reflection points to trace surfaces. In a separate indoor experiment, a bistatic radio prototype tracked targets using signal delays and angles measured at a transmitter and receiver. Related studies use Wi-Fi timing and signal strength to locate smartphones, and a campus digital twin to study positioning with beams from multiple base stations.</p></div>
+      <figure><img class="research-illustration" src="../../media/illustrations/radio-sensing.webp" alt="A cutaway room with radio paths reflecting from walls and a sparse reconstruction of its geometry." width="1536" height="1024" loading="lazy"><figcaption>Direct and reflected paths connect a receiver to a transmitter and to surfaces in the room.</figcaption></figure>
+    </section>
+    
+    <section class="section"><div class="section-head"><h2>Related publications</h2><a class="text-link" href="../../publications/">All publications</a></div><article class="publication" id="pub-J12"><div>
+    <h3><a class="" href="https://doi.org/10.1109/LWC.2026.3698185" target="_blank" rel="noopener noreferrer">Near-Field Radio Simultaneous Localization and Mapping</a></h3>
+    <p class="authors">W. Choe, <strong>H. Park</strong>, J. Kang, and S. Kim</p>
+    <p class="venue">IEEE Wireless Commun. Lett., vol. 15, pp. 3412–3416, Jun. 2026.</p>
+    <p class="paper-summary">Near-field wavefront curvature supplies additional distance information for radio SLAM. The method uses it to improve landmark-type assignment and vehicle-state estimation in a multiple-model filter.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/LWC.2026.3698185" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="J12" aria-label="View BibTeX for Near-Field Radio Simultaneous Localization and Mapping">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Redesigns landmark birth and type assignment in a multiple-model probability hypothesis density filter. Derives posterior Cramer-Rao bounds for localization and mapping. Analytical bounds and numerical radio-SLAM experiments.</p></details>
+  </div></article><article class="publication" id="pub-J8"><div>
+    <h3><a class="" href="https://doi.org/10.1109/ACCESS.2023.3341972" target="_blank" rel="noopener noreferrer">Fingerprinting-based indoor localization with hybrid quantum-deep neural network</a></h3>
+    <p class="authors">P. E. Numan, M. Jeong, <strong>H. Park</strong>, S. W. Choi, and S. Kim</p>
+    <p class="venue">IEEE Access, Dec. 2023.</p>
+    <p class="paper-summary">A hybrid quantum-deep neural network combines radio fingerprints to study indoor positioning with limited training data. The work compares learned models using measurements from low-cost devices.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/ACCESS.2023.3341972" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="J8" aria-label="View BibTeX for Fingerprinting-based indoor localization with hybrid quantum-deep neural network">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">The study evaluates a hybrid quantum and classical neural network on indoor fingerprints collected with low-cost devices. It compares positioning accuracy using received signal strength, time of flight, and the two measurements together.</p></details>
+  </div></article><article class="publication" id="pub-J7"><div>
+    <h3><a class="" href="https://doi.org/10.1109/LCOMM.2023.3272972" target="_blank" rel="noopener noreferrer">Dropout autoencoder fingerprint augmentation for enhanced Wi-Fi FTM-RSS indoor localization</a></h3>
+    <p class="authors">P. E. Numan, <strong>H. Park</strong>, C. Laoudias, S. Horsmanheimo, and S. Kim</p>
+    <p class="venue">IEEE Commun. Lett., vol. 27, no. 7, pp. 1759–1763, Jul. 2023.</p>
+    <p class="paper-summary">A dropout autoencoder reconstructs incomplete Wi-Fi fingerprints before a regression network estimates indoor position. It addresses missing fine-time-measurement and signal-strength values.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/LCOMM.2023.3272972" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="J7" aria-label="View BibTeX for Dropout autoencoder fingerprint augmentation for enhanced Wi-Fi FTM-RSS indoor localization">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Reconstructs missing fingerprint points and measurement values. Combines reconstructed FTM/RSS fingerprints with deep regression. Two indoor office datasets collected with commercial off-the-shelf devices.</p></details>
+  </div></article>
+      <details class="more-papers"><summary>More papers on this topic (19)</summary><article class="publication" id="pub-J4"><div>
+    <h3><a class="" href="https://doi.org/10.1109/LNET.2022.3226462" target="_blank" rel="noopener noreferrer">Smartphone-based indoor localization via network learning with fusion of FTM/RSSI measurements</a></h3>
+    <p class="authors">P. E. Numan, <strong>H. Park</strong>, C. Laoudias, S. Horsmanheimo, and S. Kim</p>
+    <p class="venue">IEEE Netw. Lett., vol. 5, no. 1, pp. 21–25, Mar. 2023.</p>
+    <p class="paper-summary">A smartphone-based method fuses Wi-Fi fine timing measurements and RSSI in a neural fingerprinting model. Complementary timing and strength information helps account for noisy indoor measurements.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/LNET.2022.3226462" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="J4" aria-label="View BibTeX for Smartphone-based indoor localization via network learning with fusion of FTM/RSSI measurements">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Learns position from raw FTM and RSSI measurements. Evaluates measurement fusion in two office environments. Real measurements with commercial devices in two indoor offices.</p></details>
+  </div></article><article class="publication" id="pub-J2"><div>
+    <h3><a class="" href="https://doi.org/10.3390/s22197578" target="_blank" rel="noopener noreferrer">Leveraging deep learning for practical DoA estimation: Experiments with real data collected via USRP</a></h3>
+    <p class="authors">H. Chung, <strong>H. Park</strong>, and S. Kim</p>
+    <p class="venue">Sensors, vol. 22, no. 19, article 7578, Oct. 2022.</p>
+    <p class="paper-summary">USRP measurements test how neural direction-of-arrival estimators transfer from signal models to physical radio data. Measured training data gives the strongest results in the evaluated experiments.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.3390/s22197578" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="J2" aria-label="View BibTeX for Leveraging deep learning for practical DoA estimation: Experiments with real data collected via USRP">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Designs DNN/CNN estimators using covariance-matrix features. Compares synthetic training data with USRP measurements. Examines mutual coupling and indoor multipath. Real USRP experiments including indoor and outdoor conditions.</p></details>
+  </div></article><article class="publication" id="pub-C22"><div>
+    <h3><a class="" href="https://doi.org/10.1109/ICUFN69619.2026.11628717" target="_blank" rel="noopener noreferrer">ML-based Multiple BS Beam Tracking and Positioning with Digital Twin</a></h3>
+    <p class="authors">D. Kim, W. Doh, <strong>H. Park</strong>, and S. Kim</p>
+    <p class="venue">in Proc. Int. Conf. Ubiquitous Future Netw. (ICUFN), Milano, Italy, pp. 439–442, Jul. 2026.</p>
+    <p class="paper-summary">A digital twin supplies site-specific channel data and position labels for learning beam-angle refinements. Multiple base stations combine refined angles into a position estimate.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/ICUFN69619.2026.11628717" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C22" aria-label="View BibTeX for ML-based Multiple BS Beam Tracking and Positioning with Digital Twin">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Generates channel and position data in NVIDIA Aerial Omniverse Digital Twin. Learns residuals between selected beam-center angles and true arrival angles. Fuses refined angles with least-squares positioning. Digital-twin case studies modeled on the Hanyang campus.</p></details>
+  </div></article><article class="publication" id="pub-C21"><div>
+    <h3><a class="" href="https://doi.org/10.1109/ICCWorkshops63917.2026.11586513" target="_blank" rel="noopener noreferrer">Real-Time Target Tracking for ISAC Systems: A Bistatic MIMO-OFDM Prototype</a></h3>
+    <p class="authors">A. Dubs, J. Moon, <strong>H. Park</strong>, N. Lee, I. Orikumhi, and S. Kim</p>
+    <p class="venue">in Proc. IEEE Int. Conf. Commun. (ICC) Workshops, Glasgow, Scotland, UK, May 2026.</p>
+    <p class="paper-summary">A bistatic MIMO-OFDM prototype tracks passive targets using a communication waveform. Over-the-air synchronization coordinates separated transmit and receive equipment with real-time FPGA and CPU processing.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/ICCWorkshops63917.2026.11586513" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C21" aria-label="View BibTeX for Real-Time Target Tracking for ISAC Systems: A Bistatic MIMO-OFDM Prototype">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Implements a 28 GHz testbed with 1.92 GHz bandwidth and over-the-air synchronization. Combines time-of-arrival, angle-of-departure, and angle-of-arrival estimation. Demonstrates a pipeline from raw IQ measurements to localization and tracking. Two indoor experimental use cases with physical radio equipment.</p></details>
+  </div></article><article class="publication" id="pub-C20"><div>
+    <h3><a class="" href="https://doi.org/10.1109/ICASSP55912.2026.11463412" target="_blank" rel="noopener noreferrer">From Echoes to Maps: Collaborative Learning of Unstructured Spaces with Multipaths and Graph Neural Network</a></h3>
+    <p class="authors">H. Jung, S. Zhang, <strong>H. Park</strong>, and S. Kim</p>
+    <p class="venue">in Proc. IEEE Int. Conf. Acoust. Speech Signal Process. (ICASSP), Barcelona, Spain, May 2026.</p>
+    <p class="paper-summary">A decentralized method uses range measurements from multiple agents to map unstructured spaces. Graph matching associates reflections, and a graph neural network estimates reflection points.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/ICASSP55912.2026.11463412" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C20" aria-label="View BibTeX for From Echoes to Maps: Collaborative Learning of Unstructured Spaces with Multipaths and Graph Neural Network">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Associates consecutive non-line-of-sight paths through graph matching. Uses a spatiotemporal graph to infer reflection points. Studies cooperative mapping of curved surfaces. Numerical evaluation in a complex curved-wall scenario.</p></details>
+  </div></article><article class="publication" id="pub-C18"><div>
+    <h3><a class="" href="https://doi.org/10.1109/ICOIN68469.2026.11480658" target="_blank" rel="noopener noreferrer">Semantic UE Localization for OFDM Transceiver Systems</a></h3>
+    <p class="authors"><strong>H. Park</strong>, A. Dubs, A. Conti, S. Kim, and M. Z. Win</p>
+    <p class="venue">in Proc. Int. Conf. Inf. Netw. (ICOIN), Hanoi, Vietnam, Jan. 2026.</p>
+    <p class="paper-summary">Semantic localization estimates position and user-equipment type from OFDM reflections. The method exploits aperture-dependent scattering to distinguish modeled human and robotic users.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/ICOIN68469.2026.11480658" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C18" aria-label="View BibTeX for Semantic UE Localization for OFDM Transceiver Systems">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Extracts angles and bistatic range through transmit/receive beam sweeping. Classifies user types from scattering features. Simulation with practical transceiver specifications and specified user models.</p></details>
+  </div></article><article class="publication" id="pub-C17"><div>
+    <h3><a class="" href="https://doi.org/10.1109/ICOIN68469.2026.11480641" target="_blank" rel="noopener noreferrer">Radio Point Cloud-Based Positioning and Mapping</a></h3>
+    <p class="authors">K.-J. Cha, <strong>H. Park</strong>, S. Hwang, and S. Kim</p>
+    <p class="venue">in Proc. Int. Conf. Inf. Netw. (ICOIN), Hanoi, Vietnam, Jan. 2026.</p>
+    <p class="paper-summary">A transformer-based sensing model estimates reflection-point clouds directly from multi-antenna channel impulse responses. Coordinate alignment and temporal aggregation turn these points into a geometric map.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/ICOIN68469.2026.11480641" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C17" aria-label="View BibTeX for Radio Point Cloud-Based Positioning and Mapping">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">The method estimates reflection points from multi-antenna channel impulse responses and aligns them in a common coordinate system. In a simulated urban setting, it estimates the user&#39;s position and accumulates the reflection points over time to map the surroundings.</p></details>
+  </div></article><article class="publication" id="pub-C16"><div>
+    <h3><a class="" href="https://doi.org/10.1109/ICOIN68469.2026.11480526" target="_blank" rel="noopener noreferrer">Environment-aware Direct Position Estimation with LEO Systems</a></h3>
+    <p class="authors">D. Yang, <strong>H. Park</strong>, and S. Kim</p>
+    <p class="venue">in Proc. Int. Conf. Inf. Netw. (ICOIN), Hanoi, Vietnam, Jan. 2026.</p>
+    <p class="paper-summary">Environment-aware direct positioning uses known reflector geometry to interpret non-line-of-sight paths in LEO satellite signals. Reflections become structured information in the estimator.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/ICOIN68469.2026.11480526" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C16" aria-label="View BibTeX for Environment-aware Direct Position Estimation with LEO Systems">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Predicts candidate specular reflection points. Builds a geometry-consistent NLoS model and removes unknown path gains analytically. Urban LEO positioning simulations.</p></details>
+  </div></article><article class="publication" id="pub-C14"><div>
+    <h3><a class="" href="https://doi.org/10.1109/VCC67261.2025.11351253" target="_blank" rel="noopener noreferrer">Mobility-Aware Localization in mmWave Channel: Adaptive Hybrid Filtering Approach</a></h3>
+    <p class="authors">A. Orimogunje, K.-J. Cha, <strong>H. Park</strong>, A. A. Badrudeen, S. Kim, and D. Vukobratovic</p>
+    <p class="venue">in Proc. IEEE Virtual Conf. Commun. (VCC), Nov. 2025.</p>
+    <p class="paper-summary">A mobility-aware localization pipeline switches between extended and unscented Kalman filters. Adaptive noise scaling, statistical gating, and smoothing manage changing speed and noisy observations.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/VCC67261.2025.11351253" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C14" aria-label="View BibTeX for Mobility-Aware Localization in mmWave Channel: Adaptive Hybrid Filtering Approach">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">The algorithm uses known landmark positions and an odometry-based speed estimate to switch between extended and unscented Kalman filters. DeepMIMO ray-tracing experiments evaluate the tracker with adaptive noise scaling, chi-square gating, and Rauch–Tung–Striebel smoothing.</p></details>
+  </div></article><article class="publication" id="pub-C13"><div>
+    <h3><a class="" href="https://doi.org/10.1109/SiPS66314.2025.11261314" target="_blank" rel="noopener noreferrer">End-to-end Radio SLAM for Autonomous Systems</a></h3>
+    <p class="authors">K.-J. Cha, <strong>H. Park</strong>, W. Choe, S. Hwang, and S. Kim</p>
+    <p class="venue">in Proc. IEEE Workshop Signal Process. Syst. (SiPS), Hong Kong, China, Nov. 2025.</p>
+    <p class="paper-summary">An end-to-end learning approach performs radio SLAM directly from channel impulse responses. It avoids separate channel-parameter estimation and studies the accuracy-runtime tradeoff.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/SiPS66314.2025.11261314" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C13" aria-label="View BibTeX for End-to-end Radio SLAM for Autonomous Systems">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">The model estimates the receiver&#39;s position and maps reflectors directly from channel impulse responses. Simulations in the 3GPP TR 38.857 indoor factory scenario compare localization accuracy, mapping accuracy, and runtime with a probability hypothesis density filter.</p></details>
+  </div></article><article class="publication" id="pub-C12"><div>
+    <h3><a class="" href="https://doi.org/10.1109/ICTC66702.2025.11388302" target="_blank" rel="noopener noreferrer">Multi-agent Radio SLAM: A Point Cloud-based Approach</a></h3>
+    <p class="authors">S. Lee, K.-J. Cha, <strong>H. Park</strong>, and S. Kim</p>
+    <p class="venue">in Proc. Int. Conf. ICT Converg. (ICTC), Jeju, Korea, Oct. 2025.</p>
+    <p class="paper-summary">Multiple mobile users share local radio point clouds to build a more complete map. Accumulated reflection points are clustered and fitted to estimate walls.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/ICTC66702.2025.11388302" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C12" aria-label="View BibTeX for Multi-agent Radio SLAM: A Point Cloud-based Approach">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Fuses maps from multiple user equipments. Uses K-means and principal component analysis for wall estimation. Two-user simulation compared with single-agent mapping.</p></details>
+  </div></article><article class="publication" id="pub-C11"><div>
+    <h3><a class="" href="https://doi.org/10.1109/ICAIIC64266.2025.10920706" target="_blank" rel="noopener noreferrer">Towards grid-free positioning for near-field communications</a></h3>
+    <p class="authors"><strong>H. Park</strong>, A. Conti, M. Z. Win, and S. Kim</p>
+    <p class="venue">in Proc. Int. Conf. Artif. Intell. Inf. Commun. (ICAIIC), Fukuoka, Japan, Feb. 2025.</p>
+    <p class="paper-summary">A regression model learns position from near-field beam-training measurements. Estimation takes place in continuous space rather than only at codebook grid points.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/ICAIIC64266.2025.10920706" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C11" aria-label="View BibTeX for Towards grid-free positioning for near-field communications">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Uses joint angle-and-distance sensitivity of large-aperture arrays. Learns a mapping from beam-training measurements to user position. Numerical comparisons with beam-training positioning.</p></details>
+  </div></article><article class="publication" id="pub-C10"><div>
+    <h3><a class="" href="https://doi.org/10.1109/ICAIIC64266.2025.10920716" target="_blank" rel="noopener noreferrer">From Radio Signals to Spatial Maps: End-to-End Learning for Virtual Anchor Mapping</a></h3>
+    <p class="authors">K.-J. Cha, <strong>H. Park</strong>, and S. Kim</p>
+    <p class="venue">in Proc. Int. Conf. Artif. Intell. Inf. Commun. (ICAIIC), Fukuoka, Japan, Feb. 2025.</p>
+    <p class="paper-summary">An end-to-end mapping network estimates how many virtual anchors are present, then refines their locations from channel impulse responses.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/ICAIIC64266.2025.10920716" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C10" aria-label="View BibTeX for From Radio Signals to Spatial Maps: End-to-End Learning for Virtual Anchor Mapping">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Separates anchor-count estimation from iterative position refinement. Trains across varied simulated environments and tests unseen ones. Simulation across generated environments.</p></details>
+  </div></article><article class="publication" id="pub-C9"><div>
+    <h3><a class="" href="https://doi.org/10.1109/ICAIIC64266.2025.10920638" target="_blank" rel="noopener noreferrer">Joint DoA Estimation and AMC for Overlapped Signal via Multi-Task Deep Learning</a></h3>
+    <p class="authors">Y. Cho, H. Kim, <strong>H. Park</strong>, and S. Kim</p>
+    <p class="venue">in Proc. Int. Conf. Artif. Intell. Inf. Commun. (ICAIIC), Fukuoka, Japan, Feb. 2025.</p>
+    <p class="paper-summary">Independent component analysis separates overlapping signals before a multitask network estimates each signal&#39;s arrival direction and modulation type.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/ICAIIC64266.2025.10920638" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C9" aria-label="View BibTeX for Joint DoA Estimation and AMC for Overlapped Signal via Multi-Task Deep Learning">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Independent component analysis separates the overlapping signals. A multitask network, MoDANet, then pairs each source&#39;s direction of arrival with its modulation type. The study evaluates both estimates on simulated signal mixtures.</p></details>
+  </div></article><article class="publication" id="pub-C8"><div>
+    <h3><a class="" href="https://doi.org/10.1109/GCWkshp64532.2024.11101537" target="_blank" rel="noopener noreferrer">ISAC-STAP: Space-time adaptive processing for ISAC systems</a></h3>
+    <p class="authors">N. Lee, <strong>H. Park</strong>, H. Kim, K. Jung, and S. Kim</p>
+    <p class="venue">in Proc. IEEE Global Commun. Conf. Workshops (GC Wkshps), Cape Town, South Africa, Dec. 2024.</p>
+    <p class="paper-summary">A moving transceiver sees Doppler shifts in echoes from stationary clutter as well as moving targets. The method uses echoes from neighboring range cells to suppress clutter and estimate target parameters from a communication waveform.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/GCWkshp64532.2024.11101537" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C8" aria-label="View BibTeX for ISAC-STAP: Space-time adaptive processing for ISAC systems">BibTeX</button></div>
+
+  </div></article><article class="publication" id="pub-C5"><div>
+    <h3><a class="" href="https://doi.org/10.1109/ICASSP48485.2024.10446179" target="_blank" rel="noopener noreferrer">Radio SLAM with hybrid sensing for mixed reflection type environments</a></h3>
+    <p class="authors">J. Lee, <strong>H. Park</strong>, H. Chung, and S. Kim</p>
+    <p class="venue">in Proc. IEEE Int. Conf. Acoust. Speech Signal Process. (ICASSP), Seoul, Korea, Apr. 2024.</p>
+    <p class="paper-summary">Active and passive radio sensing produce different views of a room when surfaces reflect signals in different ways. The method combines their maps using Dirichlet process clustering and tests the resulting map in simulations with mixed reflection types.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/ICASSP48485.2024.10446179" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C5" aria-label="View BibTeX for Radio SLAM with hybrid sensing for mixed reflection type environments">BibTeX</button></div>
+
+  </div></article><article class="publication" id="pub-C4"><div>
+    <h3><a class="" href="https://doi.org/10.1109/IC-NIDC59918.2023.10390605" target="_blank" rel="noopener noreferrer">Leveraging Near-Field Effect for Environment Mapping: Radio-SLAM on THz Communication Systems</a></h3>
+    <p class="authors">J. Lee, <strong>H. Park</strong>, and S. Kim</p>
+    <p class="venue">in Proc. IEEE Int. Conf. on Network Intelligence and Digital Content (IC-NIDC), Beijing, China, Nov. 2023.</p>
+    <p class="paper-summary">An indoor robot compares distances inferred from near-field measurements with distances inferred from signal travel time. This helps it distinguish virtual anchors from scattering points while building a map with terahertz radio signals.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/IC-NIDC59918.2023.10390605" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C4" aria-label="View BibTeX for Leveraging Near-Field Effect for Environment Mapping: Radio-SLAM on THz Communication Systems">BibTeX</button></div>
+
+  </div></article><article class="publication" id="pub-C3"><div>
+    <h3><a class="" href="https://doi.org/10.1109/MLSP55844.2023.10286004" target="_blank" rel="noopener noreferrer">Semi-Supervised Learning-Based Approach for DOA Estimation Under Hardware Impairments</a></h3>
+    <p class="authors"><strong>H. Park</strong>, H. Chung, and S. Kim</p>
+    <p class="venue">in Proc. IEEE Int. Workshop Mach. Learn. Signal Process. (MLSP), Rome, Italy, Sep. 2023.</p>
+    <p class="paper-summary">A network learns how hardware imperfections affect an antenna array from unlabeled signals. A small set of examples with known arrival angles then links the learned array responses to a direction-of-arrival spectrum.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/MLSP55844.2023.10286004" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C3" aria-label="View BibTeX for Semi-Supervised Learning-Based Approach for DOA Estimation Under Hardware Impairments">BibTeX</button></div>
+
+  </div></article><article class="publication" id="pub-C1"><div>
+    <h3><a class="" href="https://doi.org/10.1109/MDM55031.2022.00082" target="_blank" rel="noopener noreferrer">DNN-based indoor fingerprinting localization with WiFi FTM</a></h3>
+    <p class="authors">P. E. Numan, <strong>H. Park</strong>, C. Laoudias, S. Horsmanheimo, and S. Kim</p>
+    <p class="venue">in Proc. IEEE Int. Conf. Mobile Data Management (MDM), Paphos, Cyprus, Jun. 2022.</p>
+    <p class="paper-summary">A neural network estimates indoor position from Wi-Fi fine timing measurements and their variance. Office measurements test how well these timing fingerprints distinguish locations.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/MDM55031.2022.00082" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C1" aria-label="View BibTeX for DNN-based indoor fingerprinting localization with WiFi FTM">BibTeX</button></div>
+
+  </div></article></details></section>
+    <a href="../../research/" class="text-link return-link">All research</a></div></main>
+  <footer id="footer"><div class="site-footer"><span>© 2026 Hyunwoo Park</span><div class="social"><a class="" href="https://scholar.google.com/citations?user=fPnn6E8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a><a class="" href="https://orcid.org/0000-0002-9095-4283" target="_blank" rel="noopener noreferrer">ORCID</a><a class="" href="https://www.linkedin.com/in/hyunwoo-park-54651b2a3/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="citation-dialog"><form method="dialog"><button aria-label="Close citation" class="dialog-close">×</button></form><h2>Citation</h2><pre id="citation-text"></pre><button id="copy-citation" class="button">Copy BibTeX</button><button id="download-citation" class="button secondary">Download .bib</button></dialog>
+  <noscript><style>
+  .menu-toggle,.filters,.filter-tags,#export-bib,[data-cite],.interactive-example{display:none}
+  @media(max-width:800px){.site-header{flex-wrap:wrap;padding-block:12px}.site-header nav{display:flex;position:static;width:100%;padding:0;border:0;box-shadow:none;gap:6px 16px}}
+  </style></noscript>
+</body>
+<!-- Generated by StaticPages -->
+</html>

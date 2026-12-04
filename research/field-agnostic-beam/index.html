@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdfc">
+  <title>Beam focusing &amp; tracking · Hyunwoo Park</title>
+  <meta name="description" content="Using echoes and sensor measurements to keep a wireless beam aligned with a moving user.">
+  <link rel="canonical" href="https://wooh95.github.io/research/field-agnostic-beam/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hyunwoo Park">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Beam focusing &amp; tracking · Hyunwoo Park">
+  <meta property="og:description" content="Using echoes and sensor measurements to keep a wireless beam aligned with a moving user.">
+  <meta property="og:url" content="https://wooh95.github.io/research/field-agnostic-beam/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Beam focusing &amp; tracking · Hyunwoo Park">
+  <meta name="twitter:description" content="Using echoes and sensor measurements to keep a wireless beam aligned with a moving user.">
+  <meta property="og:image" content="https://wooh95.github.io/media/illustrations/near-field-beam.webp">
+  <meta property="og:image:alt" content="An antenna array concentrates a tapered radio-field envelope into a finite, bright focal region around a moving target.">
+  <meta name="twitter:image" content="https://wooh95.github.io/media/illustrations/near-field-beam.webp">
+  <meta name="twitter:image:alt" content="An antenna array concentrates a tapered radio-field envelope into a finite, bright focal region around a moving target.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://wooh95.github.io/research/field-agnostic-beam/","name":"Beam focusing & tracking · Hyunwoo Park","description":"Using echoes and sensor measurements to keep a wireless beam aligned with a moving user.","isPartOf":{"@type":"WebSite","url":"https://wooh95.github.io/","name":"Hyunwoo Park"},"author":{"@type":"Person","@id":"https://wooh95.github.io/#person","name":"Hyunwoo Park","url":"https://wooh95.github.io/","jobTitle":"Postdoctoral Fellow","worksFor":{"@type":"Organization","name":"Massachusetts Institute of Technology"},"sameAs":["https://scholar.google.com/citations?user=fPnn6E8AAAAJ&hl=en","https://orcid.org/0000-0002-9095-4283","https://www.linkedin.com/in/hyunwoo-park-54651b2a3/"]}}</script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../data.js" defer></script>
+  <script src="../../site.js" defer></script>
+</head>
+<body data-route="research/field-agnostic-beam" data-root="../../">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><a href="../../" class="wordmark" aria-label="Hyunwoo Park, home">Hyunwoo Park</a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label="Main navigation"><a href="../../">Home</a><a aria-current="page" href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../about/">Biography</a><a href="../../news/">Updates</a><a class="nav-contact" href="../../contact/">Contact</a></nav></header>
+  <main id="main" tabindex="-1"><div class="shell"><div class="page-intro"><h1>Beam focusing &amp; tracking</h1><p class="lead">How can an antenna array keep its beam on a moving user as the distance to the array changes?</p></div>
+    <section class="research-reading" aria-label="Research overview"><div class="prose"><p>In the near field, a beam can be focused at a particular distance and angle. Farther away, its direction becomes the main cue for alignment. Park and his collaborators use echoes of the transmitted signal to update a user&#39;s estimated position and steer the next transmission. Their field-agnostic tracking method uses the same update rule across both propagation regimes.</p><p>One study uses measurements from a sparse array to estimate a user&#39;s position between points on a beam-search grid. Another uses camera, radar, and LiDAR observations to choose which beams to probe, then tests the candidates on the radio link before selecting a beam.</p></div>
+      <figure><img class="research-illustration" src="../../media/illustrations/near-field-beam.webp" alt="An antenna array concentrates a tapered radio-field envelope into a finite, bright focal region around a moving target." width="1536" height="1024" loading="lazy"><figcaption>In this near-field example, the array focuses energy around the predicted position of a moving target.</figcaption></figure>
+    </section>
+    <details class="interactive-example"><summary>Explore near-field beam depth</summary><section id="beam-section" class="section beam-section" aria-labelledby="beam-section-title">
+
+    <h2 id="beam-section-title">A farther focus has greater depth.</h2>
+    <p class="beam-intro">Keep the antenna aperture fixed and move the focus farther away. The high-response region stretches along the range direction.</p>
+    <div class="beam-demo" id="beam-demo">
+      <div class="beam-plots">
+        <div class="beam-plot-heading"><h3>Where the array focuses</h3><span>Relative response [dB]</span></div>
+        <canvas id="beam-lab" width="700" height="500" role="img" aria-label="Calculated normalized array-response map. The controls and numerical axial width below describe this graphic.">A calculated array-response map. Use the controls and read the axial width below.</canvas>
+        <div class="beam-color-key" aria-label="Colour scale from minus 25 to zero decibels"><span>−25</span><span class="beam-gradient" aria-hidden="true"></span><span>0 [dB]</span></div>
+        <p class="beam-map-key"><span class="beam-key-line" aria-hidden="true"></span>Gold segment: the axial −3 [dB] interval</p>
+        <p class="beam-preparing" id="beam-preparing" role="status">Preparing the beam view…</p>
+      </div>
+      <div class="beam-controls">
+
+        <div class="beam-control-group"><label for="focus-angle">Direction <output id="angle-value" for="focus-angle">0 [°]</output></label>
+        <input id="focus-angle" type="range" min="-20" max="20" step="1" value="0" aria-describedby="beam-direction-help">
+        <p class="beam-control-help" id="beam-direction-help">From the array’s broadside direction.</p></div>
+        <div class="beam-control-group"><label for="focus-range">Range <output id="range-value" for="focus-range">6.0 [m]</output></label>
+        <input id="focus-range" type="range" min="3" max="10" step="0.1" value="6" aria-describedby="beam-range-help">
+        <p class="beam-control-help" id="beam-range-help">The aperture stays fixed at 1.6 [m].</p></div>
+        <div class="beam-presets" role="group" aria-label="Compare three focal distances">
+          <button type="button" data-beam-range="3">3 [m]</button><button type="button" data-beam-range="6" aria-pressed="true">6 [m]</button><button type="button" data-beam-range="10">10 [m]</button>
+        </div>
+        <div class="beam-metric"><span>Axial −3 [dB] width</span><strong id="beam-width">—</strong><p id="beam-boundaries">The interval around the selected focus.</p></div>
+        <p class="beam-takeaway">At a larger range, the same displacement changes the wavefront curvature less. More positions stay closely matched to the focusing phases.</p>
+        <p class="beam-disclaimer">Calculated ideal-array response, normalized to the selected focus. This shows focusing selectivity, not received power or measured performance.</p>
+      </div>
+      <div class="beam-profile-panel"><div class="beam-profile-heading"><h3>Along the selected direction</h3><span>Same spatial scale</span></div>
+        <canvas id="beam-profile" width="700" height="190" role="img" aria-label="Calculated response versus radial distance. A shaded band marks the minus three decibel interval.">The shaded band spans the minus three decibel interval around the focus.</canvas>
+      </div>
+    </div>
+    <div class="sr-only" id="beam-live" role="status" aria-live="polite" aria-atomic="true"></div>
+    <details class="beam-model-note"><summary>What is being calculated?</summary>
+      <div><p>An ideal uniform linear array has 128 equally weighted point elements across a fixed 1.6 [m] aperture. The wavelength is 0.03 [m]. Every element’s focusing phase uses its exact spherical distance to the chosen point.</p>
+      <p>For a test position <math><mi>p</mi></math> and focus <math><msub><mi>p</mi><mn>0</mn></msub></math>, the relative response is</p>
+      <div class="beam-formula" tabindex="0" aria-label="Normalized coherent array response">
+      <math display="block"><mi>G</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mrow><mo>|</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>n</mi></munder><msup><mi mathvariant="normal">e</mi><mrow><mi mathvariant="normal">i</mi><msub><mrow><mi mathvariant="normal">Δ</mi><mi>φ</mi></mrow><mi>n</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></msup><mo>|</mo></mrow><mn>2</mn></msup></math>
+      <math display="block"><msub><mrow><mi mathvariant="normal">Δ</mi><mi>φ</mi></mrow><mi>n</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>λ</mi></mfrac><mrow><mo>[</mo><msub><mi>d</mi><mi>n</mi></msub><mo stretchy="false">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>d</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>]</mo></mrow></math></div>
+      <p>Here <math><msub><mi>d</mi><mi>n</mi></msub></math> is the distance to element <math><mi>n</mi></math>. The focus is normalized to 1, or 0 [dB]. The gold interval joins the nearest −3 [dB] crossings on either side of the focus, along the selected direction.</p>
+      <p>This phase-only comparison deliberately omits <math><mfrac><mn>1</mn><mi>r</mi></mfrac></math> amplitude spreading, element patterns, mutual coupling, bandwidth, noise, and multipath. An absolute received-power plot could peak elsewhere and is not shown here. The map is spatially sampled; the interval endpoints use a separate, more precise numerical calculation. The diagram is a 2D slice, not a complete 3D radiation pattern.</p>
+      <p>Finite axial widths are shown within this example’s 3–10 [m] and ±20 [°] control ranges. Finite-depth focusing is not guaranteed for every array or distance. <a href="https://arxiv.org/abs/2306.12367" target="_blank" rel="noopener noreferrer">Background: finite beam depth</a></p></div>
+    </details>
+  </section></details>
+    <section class="section"><div class="section-head"><h2>Related publications</h2><a class="text-link" href="../../publications/">All publications</a></div><article class="publication" id="pub-J15"><div>
+    <h3><a class="" href="https://doi.org/10.1109/TAES.2026.3683022" target="_blank" rel="noopener noreferrer">Field-agnostic Beam Focusing and Tracking for ISAC</a></h3>
+    <p class="authors"><strong>H. Park</strong>, D. Kim, A. Conti, S. Kim, and M. Z. Win</p>
+    <p class="venue">IEEE Trans. Aerosp. Electron. Syst., vol. 62, pp. 16669–16683, 2026.</p>
+    <p class="paper-summary">A field-agnostic tracking framework uses communication echoes to follow users across near- and far-field regions. A continuous-action learning policy replaces repeated spatial grid searches with efficient position updates.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/TAES.2026.3683022" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="J15" aria-label="View BibTeX for Field-agnostic Beam Focusing and Tracking for ISAC">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">The tracker uses deep deterministic policy gradient (DDPG) to update a user&#39;s estimated position from downlink echoes across the near and far fields. Numerical simulations compare tracking accuracy and computation time with grid-search and learning-based methods.</p></details>
+  </div></article><article class="publication" id="pub-J14"><div>
+    <h3><a class="" href="https://doi.org/10.1109/LWC.2026.3714036" target="_blank" rel="noopener noreferrer">Deep Q-Network based Near-field Beam Tracking under Hardware Impairments</a></h3>
+    <p class="authors">D. Kim, <strong>H. Park</strong>, and S. Kim</p>
+    <p class="venue">IEEE Wireless Commun. Lett., vol. 15, pp. 4135–4139, Jul. 2026.</p>
+    <p class="paper-summary">A deep Q-network learns near-field tracking decisions directly from received signals when mutual coupling and oscillator phase errors distort the array response.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/LWC.2026.3714036" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="J14" aria-label="View BibTeX for Deep Q-Network based Near-field Beam Tracking under Hardware Impairments">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Chooses angle-and-distance updates to maximize received power. Learns without an explicit parametric compensation model for the studied hardware impairments. Simulated intra-subarray mutual coupling and residual local-oscillator phase distortions.</p></details>
+  </div></article><article class="publication" id="pub-J13"><div>
+    <h3><a class="" href="https://doi.org/10.1109/TCCN.2025.3637079" target="_blank" rel="noopener noreferrer">Spatially Continuous Near-Field Tracking With Sparse Arrays</a></h3>
+    <p class="authors"><strong>H. Park</strong>, A. Conti, M. Z. Win, and S. Kim</p>
+    <p class="venue">IEEE Trans. Cogn. Commun. Netw., vol. 12, pp. 8691–8702, Jun. 2026.</p>
+    <p class="paper-summary">Sparse antenna arrays and a regression network work together to track users in continuous space. The method uses a large physical aperture with fewer elements while addressing the ambiguity introduced by sparse spacing.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/TCCN.2025.3637079" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="J13" aria-label="View BibTeX for Spatially Continuous Near-Field Tracking With Sparse Arrays">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Combines sparse-array observations with regression-based near-field tracking. Avoids restricting position estimates to a fixed search grid. Evaluates tracking, array ambiguity, and inference cost. Numerical case studies comparing sparse and conventional uniform linear arrays.</p></details>
+  </div></article>
+      <details class="more-papers"><summary>More papers on this topic (8)</summary><article class="publication" id="pub-J11"><div>
+    <h3><a class="" href="https://doi.org/10.1109/LWC.2026.3679539" target="_blank" rel="noopener noreferrer">Sensing-Assisted Adaptive Beam Probing With Calibrated Multimodal Priors and Uncertainty-Aware Scheduling</a></h3>
+    <p class="authors">A. Orimogunje, V. Ninkovic, O. Kundacina, <strong>H. Park</strong>, S. Kim, D. Vukobratovic, E. Twahirwa, and G. Gashema</p>
+    <p class="venue">IEEE Wireless Commun. Lett., vol. 15, pp. 2438–2442, Mar. 2026.</p>
+    <p class="paper-summary">A calibrated multimodal prior guides which beams to probe, while a Q-ensemble estimates rewards and uncertainty. The probing budget grows when sensing confidence is low.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/LWC.2026.3679539" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="J11" aria-label="View BibTeX for Sensing-Assisted Adaptive Beam Probing With Calibrated Multimodal Priors and Uncertainty-Aware Scheduling">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Combines radar, LiDAR, and camera priors with uncertainty-aware scheduling. Links prior entropy to probing budget and uses an SNR margin to avoid unreliable beam locks. DeepSense-6G scenarios 42 and 44 for training and scenario 43 for testing.</p></details>
+  </div></article><article class="publication" id="pub-J3"><div>
+    <h3><a class="" href="https://doi.org/10.1109/TWC.2022.3199746" target="_blank" rel="noopener noreferrer">Deep Q-network based beam tracking for mobile millimeter-wave communications</a></h3>
+    <p class="authors"><strong>H. Park</strong>, J. Kang, S. Lee, J. W. Choi, and S. Kim</p>
+    <p class="venue">IEEE Trans. Wireless Commun., vol. 22, no. 2, pp. 961–971, Feb. 2023.</p>
+    <p class="paper-summary">A deep Q-network selects receive-beam angles using current and previous received signals. The learned policy follows a moving user without a known channel or mobility model at tracking time.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/TWC.2022.3199746" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="J3" aria-label="View BibTeX for Deep Q-network based beam tracking for mobile millimeter-wave communications">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Designs the state and reward from received-signal observations. Learns beam updates that improve signal-to-noise ratio. Compares robustness and computation with particle-filter and Q-learning baselines. Numerical experiments under the mobile mmWave model.</p></details>
+  </div></article><article class="publication" id="pub-J1"><div>
+    <h3><a class="" href="https://doi.org/10.1109/LWC.2022.3163780" target="_blank" rel="noopener noreferrer">Machine learning-based vision-aided beam selection for mmWave multiuser MISO system</a></h3>
+    <p class="authors">H. Ahn, I. Orikumhi, J. Kang, <strong>H. Park</strong>, H. Jwa, J. Na, and S. Kim</p>
+    <p class="venue">IEEE Wireless Commun. Lett., vol. 11, no. 6, pp. 1263–1267, Jun. 2022.</p>
+    <p class="paper-summary">A base-station camera provides angle information for joint user and beam selection in an indoor mmWave multi-user system. Neural models account for limited RF chains and a minimum-rate constraint.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/LWC.2022.3163780" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="J1" aria-label="View BibTeX for Machine learning-based vision-aided beam selection for mmWave multiuser MISO system">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Uses a single camera to estimate user angles. Applies serial neural networks to user and beam selection under fairness constraints. Numerical evaluation of the indoor multi-user MISO setup.</p></details>
+  </div></article><article class="publication" id="pub-C23"><div>
+    <h3>Environment-aware Near-field UE Tracking under Partial Blockage and Reflection</h3>
+    <p class="authors"><strong>H. Park</strong>, H. S. Rou, Y. Kim, G. Thadeu Freitas de Abreu, and S. Kim</p>
+    <p class="venue">in Proc. IEEE Conf. Integr. Sens. Commun. (ISAC), Lisbon, Portugal, Nov. 2026.</p>
+    <p class="paper-summary">A tracker uses known reflecting surfaces and the portion of the antenna array visible to the user to estimate the user’s position under partial blockage.</p>
+    <div class="pub-links"><button type="button" data-cite="C23" aria-label="View BibTeX for Environment-aware Near-field UE Tracking under Partial Blockage and Reflection">BibTeX</button></div>
+
+  </div></article><article class="publication" id="pub-C19"><div>
+    <h3><a class="" href="https://doi.org/10.1109/ICAIIC68212.2026.11454218" target="_blank" rel="noopener noreferrer">System-Level Comparison of Multimodal and In-Band mmWave Sensing for Beam Prediction in 6G ISAC</a></h3>
+    <p class="authors">A. Orimogunje, <strong>H. Park</strong>, I. Orikumhi, S. Kim, and D. Vukobratovic</p>
+    <p class="venue">in Proc. Int. Conf. Artif. Intell. Inf. Commun. (ICAIIC), Tokyo, Japan, Feb. 2026.</p>
+    <p class="paper-summary">A system-level study compares camera, LiDAR, radar, GPS, and in-band mmWave information for beam prediction. Evaluation includes communication quality and latency alongside classification accuracy.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/ICAIIC68212.2026.11454218" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C19" aria-label="View BibTeX for System-Level Comparison of Multimodal and In-Band mmWave Sensing for Beam Prediction in 6G ISAC">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Uses lightweight modality encoders and fusion for beam prediction. Compares Top-k accuracy, spectral-efficiency/SNR gaps, rate loss, and latency. DeepSense-6G Scenario 33.</p></details>
+  </div></article><article class="publication" id="pub-C15"><div>
+    <h3><a class="" href="https://doi.org/10.1109/GCWkshps68340.2025.11590977" target="_blank" rel="noopener noreferrer">Near-field Beam Focusing and Semantic Tracking for Integrated Sensing and Communication</a></h3>
+    <p class="authors"><strong>H. Park</strong>, A. Vaccari, A. Conti, S. Kim, and M. Z. Win</p>
+    <p class="venue">in Proc. IEEE Global Commun. Conf. Workshops (GC Wkshps), Taipei, Taiwan, Dec. 2025.</p>
+    <p class="paper-summary">A large antenna array uses echoes from a communication signal to track a user and identify the user&#39;s type. Cosine similarity maps show where the echoes match a target response, and a convolutional network uses those maps for classification.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/GCWkshps68340.2025.11590977" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C15" aria-label="View BibTeX for Near-field Beam Focusing and Semantic Tracking for Integrated Sensing and Communication">BibTeX</button></div>
+
+  </div></article><article class="publication" id="pub-C6"><div>
+    <h3><a class="" href="https://doi.org/10.23919/FUSION59988.2024.10706285" target="_blank" rel="noopener noreferrer">Robust near-field beam tracking via deep Q-network for THz communications</a></h3>
+    <p class="authors"><strong>H. Park</strong>, H. Chung, A. Conti, M. Z. Win, and S. Kim</p>
+    <p class="venue">in Proc. Int. Conf. Inf. Fusion (FUSION), Venice, Italy, Jul. 2024.</p>
+    <p class="paper-summary">A deep Q-network extends beam tracking to the near field of THz systems. It updates the focus in angle and distance using received-signal experience.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.23919/FUSION59988.2024.10706285" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C6" aria-label="View BibTeX for Robust near-field beam tracking via deep Q-network for THz communications">BibTeX</button></div>
+    <details><summary>Research contribution</summary><p class="paper-summary">Tracks without a prescribed mobility model. Studies abrupt motion changes against Bayesian filtering. THz ultra-massive MIMO near-field simulation.</p></details>
+  </div></article><article class="publication" id="pub-C2"><div>
+    <h3><a class="" href="https://doi.org/10.1109/SSP53291.2023.10208043" target="_blank" rel="noopener noreferrer">DQN-based joint adaptive beamwidth control and beam tracking for mmWave communications</a></h3>
+    <p class="authors"><strong>H. Park</strong>, J. H. Jeon, H. Chung, and S. Kim</p>
+    <p class="venue">in Proc. IEEE Stat. Signal Process. Workshop (SSP), Hanoi, Vietnam, Jul. 2023.</p>
+    <p class="paper-summary">A deep Q-network selects both the pointing direction and the width of a millimeter-wave beam based on received signal strength. Simulations examine how widening or narrowing the beam helps maintain alignment as a user moves.</p>
+    <div class="pub-links"><a class="" href="https://doi.org/10.1109/SSP53291.2023.10208043" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" data-cite="C2" aria-label="View BibTeX for DQN-based joint adaptive beamwidth control and beam tracking for mmWave communications">BibTeX</button></div>
+
+  </div></article></details></section>
+    <a href="../../research/" class="text-link return-link">All research</a></div></main>
+  <footer id="footer"><div class="site-footer"><span>© 2026 Hyunwoo Park</span><div class="social"><a class="" href="https://scholar.google.com/citations?user=fPnn6E8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a><a class="" href="https://orcid.org/0000-0002-9095-4283" target="_blank" rel="noopener noreferrer">ORCID</a><a class="" href="https://www.linkedin.com/in/hyunwoo-park-54651b2a3/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="citation-dialog"><form method="dialog"><button aria-label="Close citation" class="dialog-close">×</button></form><h2>Citation</h2><pre id="citation-text"></pre><button id="copy-citation" class="button">Copy BibTeX</button><button id="download-citation" class="button secondary">Download .bib</button></dialog>
+  <noscript><style>
+  .menu-toggle,.filters,.filter-tags,#export-bib,[data-cite],.interactive-example{display:none}
+  @media(max-width:800px){.site-header{flex-wrap:wrap;padding-block:12px}.site-header nav{display:flex;position:static;width:100%;padding:0;border:0;box-shadow:none;gap:6px 16px}}
+  </style></noscript>
+</body>
+<!-- Generated by StaticPages -->
+</html>
