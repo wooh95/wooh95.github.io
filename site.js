@@ -20,8 +20,28 @@ const research=D.research;
 const doiURL=p=>p.doi?`https://doi.org/${p.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//,'')}`:'';
 let topic='All topics', citation='', citationKey='citation';
 
+const symbols = {
+  cv: '<path d="M6 2.6h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4.1A1.5 1.5 0 0 1 6.5 2.6Z"/><path d="M14 3v5h5M8.8 12.3h6.4m-6.4 3.5h5"/>',
+  profile: '<circle cx="12" cy="7" r="4.1"/><path d="M4.2 21a7.8 7.8 0 0 1 15.6 0"/>',
+  scholar: '<path d="m1 9 11-5 11 5-11 5zM5.4 11v5.5q6.6 5.8 13.2 0V11M22 10v6"/>',
+  overview: '<rect x="3.4" y="3.4" height="6.5" width="6.5" rx="1.1"/><rect x="14.1" y="3.4" height="6.5" width="6.5" rx="1.1"/><rect x="3.4" y="14.1" height="6.5" width="6.5" rx="1.1"/><rect x="14.1" y="14.1" height="6.5" width="6.5" rx="1.1"/>',
+  papers: '<rect x="7" y="3" width="13" height="15" rx="1.7"/><path d="M15 21H5a1.5 1.5 0 0 1-1.5-1.5V7M10.5 8h6m-6 4h4"/>',
+  updates: '<path d="M8 5h13M8 12h13M8 19h13M3 5h.4M3 12h.4M3 19h.4"/>',
+  search: '<circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/>',
+  pin: '<path d="M19 10c0 5-7 12-7 12s-7-7-7-12a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/>',
+  network: '<path d="M6 14v-4m12 4v-4M8 7l4 2 4-2m-4 2v5m-4 2 4-2 4 2"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/>',
+  mail: '<rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6.5 9 6 9-6"/>',
+  campus: '<path d="M2 10h20M4 8a8.5 8.5 0 0 1 16 0M3 20h18M6 13v4m4-4v4m4-4v4m4-4v4"/>',
+  person: '<circle cx="12" cy="12" r="9.5"/><path d="M8 11v5m0-8v.3M11 8h1.6a4 4 0 0 1 0 8H11V8Z"/>',
+  linkedin: '<rect x="2.7" y="2.7" width="18.6" height="18.6" rx="3"/><path d="M7.2 10.8v6m0-9.6v.2m4 9.4v-6m0 2.8c.3-3.7 5.7-4.8 5.7.3v3"/>',
+  link: '<path d="M9.5 14.5l5-5m-2-4 1.4-1.4a4.3 4.3 0 0 1 6.1 6.1l-3.5 3.5a4.2 4.2 0 0 1-3.2 1.3m-2.6-6a4.2 4.2 0 0 0-3.2 1.3L4 13.8a4.3 4.3 0 0 0 6.1 6.1l1.4-1.4"/>',
+  cite: '<path d="M8.8 6C5.6 7.3 3 10.5 3 14.4V18h6.5v-6H6m14-6c-3.2 1.3-5.8 4.5-5.8 8.4V18h6.5v-6h-3.5"/>'
+};
+function icon(name) {
+  return `<svg class="icon icon-${name}" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${symbols[name] || ''}</svg>`;
+}
 function footer() {
-  return `<div class="site-footer"><span>© ${new Date().getFullYear()} ${esc(P.name)}</span><div class="social">${link(P.scholar, 'Google Scholar')}${link(P.orcid, 'ORCID')}${link(P.linkedin, 'LinkedIn')}</div></div>`;
+  return `<div class="site-footer"><span>© ${new Date().getFullYear()} ${esc(P.name)}</span><div class="social">${link(P.scholar, icon('scholar')+'Google Scholar')}${link(P.orcid, icon('person')+'ORCID')}${link(P.linkedin, icon('linkedin')+'LinkedIn')}</div></div>`;
 }
 function researchImage(r) {
   return safeURL(r.illustration) ? `<img class="research-illustration" src="${esc(safeURL(r.illustration))}" alt="${esc(r.illustrationAlt || r.title)}" width="1536" height="1024" loading="lazy">` : '';
@@ -31,29 +51,39 @@ function selectedRow(p) {
   return `<article class="work-row"><time>${esc(p.year)}</time><div><h3>${title}</h3><p>${esc(p.venue)}</p></div></article>`;
 }
 function sectionHead(title, href, label) {
-  return `<div class="section-head"><h2>${title}</h2><a class="text-link" href="${href}">${label}</a></div>`;
+  const glyph = {'#research':'overview','#publications':'papers','#news':'updates'}[href];
+  return `<div class="section-head"><h2>${title}</h2><a class="text-link" href="${href}">${icon(glyph)}${label}</a></div>`;
+}
+function topicMark(r) {
+  const art = {'field-agnostic-beam':'focus','radio-sensing':'terrain','quantum-sensing':'orbital'}[r.id] || 'focus';
+  return `<span class="topic-mark art-${art}" aria-hidden="true"></span>`;
 }
 function home() {
-  return `<div class="shell">
+  return `<div class="shell home">
     <section class="profile-intro" aria-labelledby="profile-title">
-      <div class="profile-text"><h1 id="profile-title">${esc(P.name)}</h1>
-        <p class="affiliation">${esc(P.role)} at ${link(P.labUrl, esc(P.labShortName || P.lab)) || esc(P.labShortName || P.lab)}</p>
+      <div class="architecture" aria-hidden="true"></div>
+      <div class="profile-text">
+        <div class="identity">
+          <span class="portrait-ring"><img class="profile-photo" src="${esc(safeURL(P.portrait))}" width="413" height="531" alt="Portrait of ${esc(P.name)}"></span>
+          <div><h1 id="profile-title">${esc(P.name)}</h1>
+          <p class="affiliation">${esc(P.role)} at ${link(P.labUrl, esc(P.labShortName || P.lab)) || esc(P.labShortName || P.lab)}</p></div>
+        </div>
         <p class="profile-summary">${esc(P.summary)}</p>
-        <div class="links">${link(P.cvUrl,'View CV','button')}<a class="text-link" href="#about">Biography</a>${link(P.scholar,'Google Scholar','text-link')}</div>
+        <div class="links">${link(P.cvUrl,icon('cv')+'View CV','button')}<a class="text-link" href="#about">${icon('profile')}Biography</a>${link(P.scholar,icon('scholar')+'Google Scholar','text-link')}</div>
       </div>
-      <img class="profile-photo" src="${esc(safeURL(P.portrait))}" width="413" height="531" alt="Portrait of ${esc(P.name)}">
     </section>
-    <section class="section">${sectionHead('Research','#research','Research overview')}
-      <div class="research-home">${research.map(r=>`<article><h3><a href="#research/${esc(r.id)}">${esc(r.title)}</a></h3><p>${esc(r.teaser)}</p></article>`).join('')}</div>
+    <section class="section home-research">${sectionHead('Research','#research','Research overview')}
+      <div class="research-home">${research.map(r=>`<article>${topicMark(r)}<h3><a href="#research/${esc(r.id)}">${esc(r.title)}</a></h3><p>${esc(r.teaser)}</p></article>`).join('')}</div>
     </section>
-    <section class="section">${sectionHead('Selected publications','#publications','All publications')}
-      ${pubs.filter(p=>p.selected).map(selectedRow).join('')}
+    <section class="section home-papers">${sectionHead('Selected publications','#publications','All publications')}
+      <div class="work-list">${pubs.filter(p=>p.selected).map(selectedRow).join('')}</div>
     </section>
-    <section class="section">${sectionHead('Updates','#news','All updates')}
-      ${D.news.slice(0,3).map(n=>`<article class="work-row"><time>${esc(n.date)}</time><h3><a href="#news/${esc(n.id)}">${esc(n.title)}</a></h3></article>`).join('')}
+    <section class="section home-news">${sectionHead('Updates','#news','All updates')}
+      <div class="work-list">${D.news.slice(0,3).map(n=>`<article class="work-row"><time>${esc(n.date)}</time><h3><a href="#news/${esc(n.id)}">${esc(n.title)}</a></h3></article>`).join('')}</div>
     </section>
   </div>`;
 }
+
 function researchPage() {
   return `<div class="shell"><div class="page-intro"><h1>Research</h1>
     ${P.researchIntroduction ? `<p class="lead">${esc(P.researchIntroduction)}</p>` : ''}</div>
@@ -196,7 +226,7 @@ function initLab() {
   let ready = false, started = false, stopped = false, scheduled = 0, prepareFrame = 0, pendingAnnouncement = false;
   let lastRenderedState = '', target, metrics, resizeObserver, intersectionObserver;
   const palette = new Uint8ClampedArray(256 * 3);
-  const stops = [[0, 245, 247, 241], [0.35, 215, 231, 215], [0.67, 79, 148, 136], [0.87, 30, 103, 98], [1, 234, 176, 72]];
+  const stops = [[0, 246, 250, 255], [0.35, 205, 231, 249], [0.67, 57, 146, 210], [0.87, 6, 64, 130], [1, 245, 173, 44]];
   for (let i = 0; i < 256; i++) { const t = i / 255; let a = stops[0], b = stops[1]; for (let s = 1; s < stops.length; s++) { b = stops[s]; a = stops[s - 1]; if (t <= b[0]) break; } const f = (t - a[0]) / (b[0] - a[0]); for (let c = 0; c < 3; c++) palette[i * 3 + c] = a[c + 1] + f * (b[c + 1] - a[c + 1]); }
   function state() { return { angle: Number(angleInput.value), range: Number(rangeInput.value) }; }
   function updateNumbers(announce = false) {
@@ -221,46 +251,46 @@ function initLab() {
     context.setTransform(ratio, 0, 0, ratio, 0, 0); context.clearRect(0, 0, width, height);
     return { width, height, left: 37, top: 11, plotWidth: width - 53, plotHeight: height - 57 };
   }
-  function axisLabel(ctx, text, x, y, align = 'center') { ctx.font = '13px "Latin Modern Math", serif'; ctx.fillStyle = '#48645c'; ctx.textAlign = align; ctx.fillText(text, x, y); }
+  function axisLabel(ctx, text, x, y, align = 'center') { ctx.font = '13px "Latin Modern Math", serif'; ctx.fillStyle = '#3e576c'; ctx.textAlign = align; ctx.fillText(text, x, y); }
   function drawMap() {
     const g = fitCanvas(field, fieldContext), ctx = fieldContext;
     const px = x => g.left + x / cfg.mapXMax * g.plotWidth;
     const py = y => g.top + (cfg.mapYMax - y) / (2 * cfg.mapYMax) * g.plotHeight;
     ctx.drawImage(plotBuffer, g.left, g.top, g.plotWidth, g.plotHeight);
-    ctx.strokeStyle = '#b8cdc1'; ctx.lineWidth = 0.65;
+    ctx.strokeStyle = '#a8c3d8'; ctx.lineWidth = 0.65;
     for (const x of [0, 5, 10, 15, 20]) { ctx.beginPath(); ctx.moveTo(px(x), g.top); ctx.lineTo(px(x), g.top + g.plotHeight); ctx.stroke(); axisLabel(ctx, String(x), px(x), g.top + g.plotHeight + 17); }
     for (const y of [-6, -3, 0, 3, 6]) { ctx.beginPath(); ctx.moveTo(g.left, py(y)); ctx.lineTo(g.left + g.plotWidth, py(y)); ctx.stroke(); axisLabel(ctx, String(y), g.left - 8, py(y) + 4, 'right'); }
     axisLabel(ctx, 'Downrange 𝑥 [m]', g.left + g.plotWidth / 2, g.height - 7);
     ctx.save(); ctx.translate(11, g.top + g.plotHeight / 2); ctx.rotate(-Math.PI / 2); axisLabel(ctx, 'Cross-range 𝑦 [m]', 0, 0); ctx.restore();
     // Array length is to scale. This line represents all 128 elements.
-    ctx.strokeStyle = '#183f38'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(px(0), py(-cfg.aperture / 2)); ctx.lineTo(px(0), py(cfg.aperture / 2)); ctx.stroke();
+    ctx.strokeStyle = '#081f3c'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(px(0), py(-cfg.aperture / 2)); ctx.lineTo(px(0), py(cfg.aperture / 2)); ctx.stroke();
     const cos = Math.cos(target.angle), sin = Math.sin(target.angle);
     ctx.save(); ctx.beginPath(); ctx.rect(g.left, g.top, g.plotWidth, g.plotHeight); ctx.clip();
-    ctx.strokeStyle = '#426e64'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px(0), py(0)); ctx.lineTo(px(24 * cos), py(24 * sin)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = '#36658b'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px(0), py(0)); ctx.lineTo(px(24 * cos), py(24 * sin)); ctx.stroke(); ctx.setLineDash([]);
     if (metrics.near !== null && metrics.far !== null) {
       ctx.strokeStyle = '#fffdf3'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(px(metrics.near * cos), py(metrics.near * sin)); ctx.lineTo(px(metrics.far * cos), py(metrics.far * sin)); ctx.stroke();
-      ctx.strokeStyle = '#b27521'; ctx.lineWidth = 2.4; ctx.stroke();
+      ctx.strokeStyle = '#b36111'; ctx.lineWidth = 2.4; ctx.stroke();
       for (const distance of [metrics.near, metrics.far]) { const x = px(distance * cos), y = py(distance * sin), nx = -Math.sin(target.angle), ny = -Math.cos(target.angle); ctx.beginPath(); ctx.moveTo(x - nx * 5, y - ny * 5); ctx.lineTo(x + nx * 5, y + ny * 5); ctx.stroke(); }
     }
-    const fx = px(target.x), fy = py(target.y); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#143e35'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(fx, fy, 4.5, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#183f38'; ctx.font = 'bold 11px Arial, sans-serif'; ctx.textAlign = 'left'; ctx.fillText('Focus', fx + 9, fy - 10);
+    const fx = px(target.x), fy = py(target.y); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#123660'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(fx, fy, 4.5, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#081f3c'; ctx.font = '600 12px "DM Sans", Arial, sans-serif'; ctx.textAlign = 'left'; ctx.fillText('Focus', fx + 9, fy - 10);
     ctx.restore();
   }
   function drawProfile() {
     const g = fitCanvas(profile, profileContext, true), ctx = profileContext;
     const px = distance => g.left + distance / 20 * g.plotWidth;
     const py = db => g.top + (0 - db) / 25 * g.plotHeight;
-    ctx.fillStyle = '#f7f8f3'; ctx.fillRect(g.left, g.top, g.plotWidth, g.plotHeight);
+    ctx.fillStyle = '#f7fafe'; ctx.fillRect(g.left, g.top, g.plotWidth, g.plotHeight);
     if (metrics.near !== null && metrics.far !== null) { ctx.fillStyle = '#f4e7c9'; ctx.fillRect(px(metrics.near), g.top, px(metrics.far) - px(metrics.near), g.plotHeight); }
-    ctx.strokeStyle = '#d0ddd2'; ctx.lineWidth = 0.7;
+    ctx.strokeStyle = '#cdddea'; ctx.lineWidth = 0.7;
     for (const db of [0, -10, -20]) { ctx.beginPath(); ctx.moveTo(g.left, py(db)); ctx.lineTo(g.left + g.plotWidth, py(db)); ctx.stroke(); axisLabel(ctx, String(db), g.left - 7, py(db) + 4, 'right'); }
     for (const distance of [0, 5, 10, 15, 20]) axisLabel(ctx, String(distance), px(distance), g.top + g.plotHeight + 17);
-    ctx.strokeStyle = '#a86b21'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(g.left, py(-3)); ctx.lineTo(g.left + g.plotWidth, py(-3)); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = '#936321'; ctx.font = '13px "Latin Modern Math", serif'; ctx.textAlign = 'right'; ctx.fillText('−3 [dB]', g.left + g.plotWidth - 4, py(-3) - 4);
-    ctx.strokeStyle = '#246e64'; ctx.lineWidth = 1.8; ctx.beginPath();
+    ctx.strokeStyle = '#9c530a'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(g.left, py(-3)); ctx.lineTo(g.left + g.plotWidth, py(-3)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#794205'; ctx.font = '13px "Latin Modern Math", serif'; ctx.textAlign = 'right'; ctx.fillText('−3 [dB]', g.left + g.plotWidth - 4, py(-3) - 4);
+    ctx.strokeStyle = '#095993'; ctx.lineWidth = 1.8; ctx.beginPath();
     for (let i = 0; i <= 350; i++) { const distance = 0.05 + i / 350 * 19.95, db = Math.max(-25, 10 * Math.log10(Math.max(model.axialGain(distance, target), 1e-12))); if (!i) ctx.moveTo(px(distance), py(db)); else ctx.lineTo(px(distance), py(db)); }
     ctx.stroke();
-    ctx.fillStyle = '#246e64'; ctx.beginPath(); ctx.arc(px(target.range), py(0), 3.3, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = '#095993'; ctx.beginPath(); ctx.arc(px(target.range), py(0), 3.3, 0, 2 * Math.PI); ctx.fill();
     axisLabel(ctx, 'Radial distance [m]', g.left + g.plotWidth / 2, g.height - 7);
   }
   function renderHeatmap() {
@@ -328,7 +358,7 @@ function publication(p) {
     <p class="authors">${authorText(p.authors)}</p>
     <p class="venue">${esc(p.citation || p.venue)}${p.status !== 'Published' ? ' · ' + esc(p.status) : ''}</p>
 ${p.summary ? `    <p class="paper-summary">${esc(p.summary)}</p>` : ''}
-    <div class="pub-links">${link(doi, 'DOI')}${link(p.pdfUrl, 'PDF')}${link(p.codeUrl, 'Code')}${link(p.videoUrl, 'Video')}<button type="button" data-cite="${esc(p.cvRef)}" aria-label="View BibTeX for ${title}">BibTeX</button></div>
+    <div class="pub-links">${link(doi, icon('link') + 'DOI')}${link(p.pdfUrl,icon('cv') + 'PDF')}${link(p.codeUrl, 'Code')}${link(p.videoUrl, 'Video')}<button type="button" data-cite="${esc(p.cvRef)}" aria-label="View BibTeX for ${title}">${icon('cite')}BibTeX</button></div>
 ${p.contribution ? `    <details><summary>Research contribution</summary><p class="paper-summary">${esc(p.contribution)}</p></details>` : ''}
   </div></article>`;
 }
@@ -340,13 +370,13 @@ function publicationPage() {
   const topics = [...new Set(pubs.map(p => p.topic).filter(Boolean))];
   const types = [...new Set(pubs.map(publicationType).filter(Boolean))];
   return `<div class="shell"><div class="page-intro"><h1>Publications</h1></div>
-    <div class="filters">
-      <label class="search-wrap"><span class="sr-only">Search publications</span><input id="pub-search" type="search" placeholder="Search title, author, topic, or venue…"></label>
+    <div class="catalog"><div class="filters">
+      <label class="search-wrap">${icon("search")}<span class="sr-only">Search publications</span><input id="pub-search" type="search" placeholder="Search title, author, topic, or venue…"></label>
       <label class="sr-only" for="pub-year">Publication year</label><select id="pub-year"><option value="">All years</option>${years.map(y => `<option>${esc(y)}</option>`).join('')}</select>
       <label class="sr-only" for="pub-type">Publication type</label><select id="pub-type"><option value="">All types</option>${types.map(type => `<option>${esc(type)}</option>`).join('')}</select>
     </div>
     <div class="filter-tags" aria-label="Research topic">${['All topics', ...topics].map(t => `<button class="filter-tag" data-topic="${esc(t)}" aria-pressed="${t === topic}">${esc(t)}</button>`).join('')}</div>
-    <div class="results-bar"><span id="result-count" role="status" aria-live="polite">${pubs.length} of ${pubs.length} publications</span><button class="text-link" id="export-bib">Export displayed BibTeX</button></div>
+    </div><div class="results-bar"><span id="result-count" role="status" aria-live="polite">${pubs.length} of ${pubs.length} publications</span><button class="text-link" id="export-bib">Export displayed BibTeX</button></div>
     <div id="pub-results">${publicationRows([...pubs].sort(paperOrder))}</div></div>`;
 }
 function paperOrder(a, b) {
@@ -362,12 +392,15 @@ function getFiltered() {
 }
 function publicationRows(list) {
   if (!list.length) return '<div class="empty-state"><h3>No publications match.</h3><button id="reset-filters" class="button secondary">Reset filters</button></div>';
-  let lastYear = null;
-  return list.map(p => {
-    const heading = lastYear === p.year ? '' : `<h2 class="pub-group-label">${esc(p.year)}</h2>`;
-    lastYear = p.year;
-    return heading + publication(p);
-  }).join('');
+  const groups = new Map();
+  for (const paper of list) {
+    const year = String(paper.year);
+    if (!groups.has(year)) groups.set(year, []);
+    groups.get(year).push(paper);
+  }
+  return Array.from(groups, ([year, papers]) =>
+    `<section class="pub-year"><h2 class="pub-group-label">${esc(year)}</h2><div>${papers.map(publication).join('')}</div></section>`).join('');
+
 }
 function updatePubs() {
   const list = getFiltered();
@@ -403,10 +436,10 @@ function bib(p) {
     .join('\n') + '\n}';
 }
 function download(text,name,type='text/plain'){const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);}
-function toast(s){const el=document.querySelector('#toast');el.textContent=s;el.classList.add('visible');setTimeout(()=>el.classList.remove('visible'),2500);}
-async function copyText(s){try{await navigator.clipboard.writeText(s);toast('Citation copied.');}catch{let t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();toast(ok?'Citation copied.':'Please select the citation text and copy it.');}}
+function toast(s){const el=document.querySelector('#toast');el.textContent=s;el.classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('visible'),2500);}
+async function copyText(s){try{await navigator.clipboard.writeText(s);toast('Citation copied.');}catch{let t=document.createElement('textarea');t.value=s;(document.querySelector('dialog[open]')||document.body).append(t);t.select();let ok=document.execCommand('copy');t.remove();toast(ok?'Citation copied.':'Please select the citation text and copy it.');}}
 function cvBlock(category){const list=D.achievements.filter(a=>a.category===category);if(!list.length)return '';return `<section class="cv-block"><h2>${esc(category)}</h2><div>${list.map(a=>`<article class="cv-item"><time>${esc(a.date)}</time><div><h3>${esc(a.title)}</h3><p>${esc(a.description)}</p>${a.url?link(a.url,esc(a.linkText || 'Related resource'),'text-link'):''}</div></article>`).join('')}</div></section>`;}
-function about(){return `<div class="shell"><div class="page-intro"><h1>Biography</h1></div><section class="about-hero"><div><img class="portrait" src="${esc(safeURL(P.portrait))}" alt="Portrait of ${esc(P.name)}" width="413" height="531"><div class="portrait-caption">${esc(P.location)}</div></div><div class="bio">${paragraphs(P.biography)}${link(P.cvUrl,'View CV','button')}</div></section>${['Experience','Education','Awards','Teaching','Talks','Service','Patents','Research Projects','Skills','Mentoring'].map(cvBlock).join('')}</div>`;}
+function about(){return `<div class="shell"><div class="page-intro"><h1>Biography</h1></div><section class="about-hero"><div><img class="portrait" src="${esc(safeURL(P.portrait))}" alt="Portrait of ${esc(P.name)}" width="413" height="531"><div class="portrait-caption">${icon("pin")}${esc(P.location)}</div></div><div class="bio">${paragraphs(P.biography)}${link(P.cvUrl,icon('cv')+'View CV','button')}</div></section>${['Experience','Education','Awards','Teaching','Talks','Service','Patents','Research Projects','Skills','Mentoring'].map(cvBlock).join('')}</div>`;}
 function newsPage(id) {
   const entry = id && D.news.find(n => n.id === id);
   if (id && !entry) return notFound();
@@ -418,7 +451,7 @@ function newsPage(id) {
       <h2><a href="#news/${esc(n.id)}">${esc(n.title)}</a></h2>${paragraphs(n.text || n.body)}</div></article>`).join('')}</div></div>`;
 }
 function renderMedia(media){return (media||[]).map(m=>{let url=safeURL(m.url||m.src);if(!url)return '';return /\.(mp4|webm)(\?|$)/i.test(url)?`<video controls playsinline preload="none" src="${esc(url)}" aria-label="${esc(m.title||m.caption||'Research video')}"></video>`:/\.(jpg|jpeg|png|webp)(\?|$)/i.test(url)?`<figure><img loading="lazy" src="${esc(url)}" alt="${esc(m.alt||m.caption||'Research image')}"><figcaption>${esc(m.caption||'')}</figcaption></figure>`:link(url,esc(m.title||m.caption||'Related media')+'','text-link');}).join('');}
-function contact(){return `<div class="shell"><div class="page-intro"><h1>Contact</h1></div><div class="contact-grid"><div>${link('mailto:'+P.email,esc(P.email),'contact-email')}<p>For research inquiries, collaboration, and invited talks, please contact Hyunwoo Park at his MIT email address.</p><p>${esc(P.lab)}<br>${esc(P.department||"")}<br>${esc(P.institution||'Massachusetts Institute of Technology')}<br>${esc(P.location)}</p></div><div class="contact-links">${link(P.labUrl,esc(P.labShortName || P.lab))}${link(P.scholar,'Google Scholar ')}${link(P.orcid,'ORCID ')}${link(P.linkedin,'LinkedIn ')}${link(P.cvUrl,'View CV')}</div></div></div>`;}
+function contact(){return `<div class="shell"><div class="page-intro"><h1>Contact</h1></div><div class="contact-grid"><div>${link('mailto:'+P.email,esc(P.email),'contact-email')}<p>For research inquiries, collaboration, and invited talks, please contact Hyunwoo Park at his MIT email address.</p><p>${esc(P.lab)}<br>${esc(P.department||"")}<br>${esc(P.institution||'Massachusetts Institute of Technology')}<br>${esc(P.location)}</p></div><div class="contact-links">${link(P.labUrl,icon('campus') + esc(P.labShortName || P.lab))}${link(P.scholar,icon('scholar')+'Google Scholar ')}${link(P.orcid,icon('person')+'ORCID ')}${link(P.linkedin,icon('linkedin')+'LinkedIn ')}${link(P.cvUrl,icon('cv')+'View CV')}</div></div></div>`;}
 function notFound(){return '<div class="shell"><div class="page-intro"><h1>Research page unavailable.</h1><p>This research page may have moved.</p><a class="button" style="margin-top:25px" href="#research">Explore research</a></div></div>';}
 function renderStaticRoute(route) {
   const [section, id] = route.split('/');
@@ -448,8 +481,129 @@ function migrateLegacyLink() {
   return true;
 }
 
+/* Keep the header usable with a keyboard and when changing screen orientation. */
+function setupDesign() {
+  const nav = document.getElementById('navigation');
+  const toggle = document.querySelector('.menu-toggle');
+  function closeNavigation() {
+    if (!nav.classList.contains('open')) return;
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+  }
+  document.addEventListener('pointerdown',event=>{
+    if (!event.target.closest('.site-header')) closeNavigation();
+  });
+  document.addEventListener('focusin',event=>{
+    if (!event.target.closest('.site-header')) closeNavigation();
+  });
+  const size = matchMedia('(max-width:940px)');
+  size.addEventListener?.('change',closeNavigation);
+  window.addEventListener('pagehide',closeNavigation);
+  const dialog = document.getElementById('citation-dialog');
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const box=dialog.getBoundingClientRect();
+    if (e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom) dialog.close();
+  });
+  const field = document.querySelector('.architecture');
+  if (field) drawField(field);
+}
+
+/* Project a shallow, sampled surface into the campus foreground. The static
+   layout never depends on a canvas. It settles after entry and stops off screen. */
+function drawField(host) {
+  const canvas = document.createElement('canvas');
+  canvas.className='phase-field';
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  host.append(canvas);
+  const motion=matchMedia('(prefers-reduced-motion:reduce)');
+  const narrow=matchMedia('(max-width:760px)');
+  let width=0,height=0,frame=0,visible=true,last=0,start=0,until=0;
+  let pointerX=.32,pointerY=0,focus=.32,lift=0,phase=0;
+  function paint() {
+    if(!width || !height) return;
+    ctx.clearRect(0,0,width,height);
+    const rows=20, cols=Math.ceil(width/5.15);
+    const fade=ctx.createLinearGradient(0,0,width,0);
+    fade.addColorStop(0,'rgba(77,165,218,.17)');
+    fade.addColorStop(.17,'rgba(106,203,249,.68)');
+    fade.addColorStop(.49,'rgba(93,199,254,.83)');
+    fade.addColorStop(.78,'rgba(52,151,245,.35)');
+    fade.addColorStop(1,'rgba(121,222,255,.08)');
+    ctx.fillStyle=fade;
+    for(let i=0;i<rows;i++){
+      const depth=i/(rows-1);
+      const scale=1+depth*.38;
+      const amplitude=(.16-.13*depth)*height;
+      const base=height*(.46+.45*depth*depth);
+      const size=.5+depth*.38;
+      ctx.globalAlpha=.3+.54*Math.pow(Math.cos(depth*3.35),2);
+      ctx.beginPath();
+      for(let j=0;j<cols*1.18;j++){
+        const u=(j/cols-.48)*scale+.48;
+        if (u<-.005 || u>1.005) continue;
+        const x=u*width;
+        const d=(u-focus)*6.8;
+        const wave=Math.sin(10*u-1.18*depth+phase)*Math.cos(5*u+1.6*depth+.3);
+        const left=Math.sin(17*u+2*depth-phase*.64)*.44;
+        const y=base+(wave+left)*amplitude-height*lift*.3*(1-depth)*Math.exp(-d*d);
+        ctx.moveTo(x+size,y);
+        ctx.arc(x,y,size,0,Math.PI*2);
+      }
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  function tick(now) {
+    frame=0;
+    if(!visible || narrow.matches || document.hidden) return;
+    if(now-last>32 || !last) {
+      const step=Math.min(60,now-last)/1000;
+      last=now;
+      focus+=(pointerX-focus)*Math.min(1,step*6);
+      lift+=(pointerY-lift)*Math.min(1,step*5);
+      phase+=step*.65*Math.min(1,Math.max(0,until-now)/960);
+      paint();
+    }
+    if(now<until && !motion.matches) frame=requestAnimationFrame(tick);
+  }
+  function wake(duration=1900) {
+    if(motion.matches || narrow.matches || !visible || document.hidden) return;
+    until=performance.now()+duration;
+    if(!frame) frame=requestAnimationFrame(tick);
+  }
+  function fit() {
+    const box=canvas.getBoundingClientRect();
+    width=Math.round(box.width);
+    height=Math.round(box.height);
+    const dpr=Math.min(2,window.devicePixelRatio||1);
+    canvas.width=Math.round(width*dpr);
+    canvas.height=Math.round(height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    paint();
+  }
+  if('ResizeObserver' in window) new ResizeObserver(fit).observe(canvas);
+  else window.addEventListener('resize',fit,{passive:true});
+  if('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    if (visible && !start) { start=performance.now(); wake(3600); }
+  }).observe(host);
+  const scene=host.parentElement;
+  scene.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse' || motion.matches || narrow.matches) return;
+    const box=host.getBoundingClientRect();
+    pointerX=(e.clientX-box.left)/box.width;
+    pointerY=Math.max(.1,(e.clientY-box.top)/box.height);
+    wake();
+  },{passive:true});
+  scene.addEventListener('pointerleave',()=>{pointerY=0;wake()},{passive:true});
+  fit();
+}
+
 function activatePage() {
   if (migrateLegacyLink()) return;
+  setupDesign();
   const main = document.querySelector('#main');
   if (location.protocol === 'file:') {
     for (const anchor of document.querySelectorAll('a[href]')) {
