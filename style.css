@@ -66,7 +66,7 @@ nav a[aria-current]::after,nav a:hover::after{transform:scaleX(1)}
 .profile-intro,.page-intro,.home-papers{position:relative;isolation:isolate}
 .profile-intro::before,.page-intro::before,.home-papers::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--night);box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax)}
 .profile-intro{display:flex;align-items:center;min-height:clamp(550px,42.2vw,685px);color:#fff;padding:58px 0 76px}
-.architecture{position:absolute;inset:0 0 0 auto;right:calc((100% - 100vw)/2);width:min(100vw,2050px);z-index:-1;background-image:linear-gradient(90deg,var(--night) 0%,rgba(2,18,37,.99) 26%,rgba(2,18,37,.92) 42%,rgba(2,18,37,.1) 65%,rgba(2,18,37,0) 100%),url("assets/dome.webp");background-size:100% 100%,auto min(100%,41.67vw);background-position:right bottom,right -2.75vw bottom;background-repeat:no-repeat;pointer-events:none}
+.architecture{position:absolute;inset:0 0 0 auto;right:calc((100% - 100vw)/2);width:min(100vw,2050px);z-index:-1;background-image:linear-gradient(90deg,var(--night) 0%,rgba(2,18,37,.99) 26%,rgba(2,18,37,.92) 42%,rgba(2,18,37,.1) 65%,rgba(2,18,37,0) 100%),url("assets/radio-terrain.webp");background-size:100% 100%,auto min(100%,41.67vw);background-position:right bottom,right -2.75vw bottom;background-repeat:no-repeat;pointer-events:none}
 .profile-text{max-width:57%}
 .identity{display:flex;gap:24px;align-items:center}
 .portrait-ring{display:block;width:clamp(90px,8.2vw,126px);height:clamp(90px,8.2vw,126px);flex:none;position:relative;border-radius:50%;border:1px solid #8db5cd;padding:4px;background:linear-gradient(130deg,#20395050,#071f3420)}
@@ -424,7 +424,7 @@ math,.beam-formula{font-family:'Latin Modern Math',math,serif;font-size:1.12em;l
  body{font-size:16px}
  .profile-intro{min-height:0;padding:50px 0 clamp(280px,58vw,390px)}
  .profile-text{max-width:100%}
- .architecture{top:auto;bottom:0;background-image:linear-gradient(to bottom,var(--night),rgba(2,18,37,.69) 6%,rgba(2,18,37,.1) 31%,transparent 70%),url("assets/dome.webp");background-position:right bottom;background-size:100% 100%,auto 95%;height:61vw;max-height:412px}
+ .architecture{top:auto;bottom:0;background-image:linear-gradient(to bottom,var(--night),rgba(2,18,37,.69) 6%,rgba(2,18,37,.1) 31%,transparent 70%),url("assets/radio-terrain.webp");background-position:right bottom;background-size:100% 100%,auto 95%;height:61vw;max-height:412px}
  .architecture::after{background:linear-gradient(167deg,var(--night) 0,transparent 43%)}
  #profile-title{font-size:clamp(49px,8.45vw,63px)}
  .affiliation{font-size:clamp(15px,2.7vw,17px)}
