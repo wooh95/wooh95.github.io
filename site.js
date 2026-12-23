@@ -13,7 +13,13 @@ function safeURL(value) {
   }
   return '';
 }
-const link=(url,label,cls='')=>safeURL(url)?`<a class="${cls}" href="${esc(safeURL(url))}"${/^https?:/.test(url)?' target="_blank" rel="noopener noreferrer"':''}>${label}</a>`:'';
+function link(url, label, cls = '') {
+  const href = safeURL(url);
+  if (!href) return '';
+  const outside = /^https?:/i.test(href);
+  const attrs = outside ? ' target="_blank" rel="noopener noreferrer"' : '';
+  return `<a class="${esc(cls)}" href="${esc(href)}"${attrs}>${label}</a>`;
+}
 const paragraphs=s=>String(s||'').split(/\n\s*\n/).map(t=>`<p>${esc(t)}</p>`).join('');
 const pubs=D.publications.filter(p=>p.visible&&['Published','Accepted','Preprint'].includes(p.status));
 const research=D.research;
@@ -40,15 +46,24 @@ const symbols = {
 function icon(name) {
   return `<svg class="icon icon-${name}" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${symbols[name] || ''}</svg>`;
 }
-function footer() {
-  return `<div class="site-footer"><span>© ${new Date().getFullYear()} ${esc(P.name)}</span><div class="social">${link(P.scholar, icon('scholar')+'Google Scholar')}${link(P.orcid, icon('person')+'ORCID')}${link(P.linkedin, icon('linkedin')+'LinkedIn')}</div></div>`;
+function profileLinks() {
+  return link(P.scholar, icon('scholar') + 'Google Scholar') +
+    link(P.orcid, icon('person') + 'ORCID') + link(P.linkedin, icon('linkedin') + 'LinkedIn');
+}
+function footer(section) {
+  const social = section === 'contact' ? '' : `<div class="social">${profileLinks()}</div>`;
+  return `<div class="site-footer"><span>© ${new Date().getFullYear()} ${esc(P.name)}</span>${social}</div>`;
 }
 function researchImage(r) {
   return safeURL(r.illustration) ? `<img class="research-illustration" src="${esc(safeURL(r.illustration))}" alt="${esc(r.illustrationAlt || r.title)}" width="1536" height="1024" loading="lazy">` : '';
 }
 function selectedRow(p) {
-  const title = link(doiURL(p) || p.pdfUrl, esc(p.title)) || esc(p.title);
-  return `<article class="work-row"><time>${esc(p.year)}</time><div><h3>${title}</h3><p>${esc(p.venue)}</p></div></article>`;
+  const venue = link(doiURL(p) || p.pdfUrl, esc(p.venue)) || esc(p.venue);
+  return `<article class="work-row selected-paper">
+    <div class="work-meta"><time>${esc(p.year)}</time><span>${esc(p.status)}</span></div>
+    <div><h3><a href="#publications#pub-${esc(p.cvRef)}">${esc(p.title)}</a></h3>
+    <p class="authors">${authorText(p.authors)}</p><p class="journal-name">${venue}</p></div>
+  </article>`;
 }
 function sectionHead(title, href, label) {
   const glyph = {'#research':'overview','#publications':'papers','#news':'updates'}[href];
@@ -69,7 +84,7 @@ function home() {
           <p class="affiliation">${esc(P.role)} at ${link(P.labUrl, esc(P.labShortName || P.lab)) || esc(P.labShortName || P.lab)}</p></div>
         </div>
         <p class="profile-summary">${esc(P.summary)}</p>
-        <div class="links">${link(P.cvUrl,icon('cv')+'View CV','button')}<a class="text-link" href="#about">${icon('profile')}Biography</a>${link(P.scholar,icon('scholar')+'Google Scholar','text-link')}</div>
+        <div class="links">${link(P.cvUrl,icon('cv')+'View CV','button')}<a class="text-link" href="#publications">${icon('papers')}Publications</a><a class="text-link" href="#contact">${icon('mail')}Contact</a></div>
       </div>
     </section>
     <section class="section home-research">${sectionHead('Research','#research','Research overview')}
@@ -79,7 +94,7 @@ function home() {
       <div class="work-list">${pubs.filter(p=>p.selected).map(selectedRow).join('')}</div>
     </section>
     <section class="section home-news">${sectionHead('Updates','#news','All updates')}
-      <div class="work-list">${D.news.slice(0,3).map(n=>`<article class="work-row"><time>${esc(n.date)}</time><h3><a href="#news/${esc(n.id)}">${esc(n.title)}</a></h3></article>`).join('')}</div>
+      <div class="work-list">${D.news.slice(0,3).map(n=>`<article class="work-row"><time>${esc(n.date)}</time><h3><a href="#news/${esc(n.id)}">${esc(n.brief || n.title)}</a></h3></article>`).join('')}</div>
     </section>
   </div>`;
 }
@@ -87,8 +102,13 @@ function home() {
 function researchPage() {
   return `<div class="shell"><div class="page-intro"><h1>Research</h1>
     ${P.researchIntroduction ? `<p class="lead">${esc(P.researchIntroduction)}</p>` : ''}</div>
-    <div class="research-list">${research.map(r=>`<article><a href="#research/${esc(r.id)}" tabindex="-1" aria-hidden="true">${researchImage(r)}</a>
-    <div><h2><a href="#research/${esc(r.id)}">${esc(r.title)}</a></h2><p>${esc(r.teaser)}</p><a class="text-link" href="#research/${esc(r.id)}" aria-label="Read about ${esc(r.title)}">Read more</a></div></article>`).join('')}</div></div>`;
+    <div class="research-list">${research.map(r=>`<article>
+      <a class="research-card" href="#research/${esc(r.id)}" aria-labelledby="topic-${esc(r.id)}">
+        <div class="study-image">${researchImage(r)}</div>
+        <div class="study-copy"><h2 id="topic-${esc(r.id)}">${esc(r.title)}</h2>
+          <p>${esc(r.teaser)}</p>${r.method ? `<p class="study-method">${esc(r.method)}</p>` : ''}
+        </div>
+      </a></article>`).join('')}</div></div>`;
 }
 function relatedPubs(r) {
   const refs = new Set(r.relatedIds || []);
@@ -197,7 +217,7 @@ function labHTML() {
       <math display="block"><msub><mrow><mi mathvariant="normal">Δ</mi><mi>φ</mi></mrow><mi>n</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>λ</mi></mfrac><mrow><mo>[</mo><msub><mi>d</mi><mi>n</mi></msub><mo stretchy="false">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>d</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>]</mo></mrow></math></div>
       <p>Here <math><msub><mi>d</mi><mi>n</mi></msub></math> is the distance to element <math><mi>n</mi></math>. The focus is normalized to 1, or 0 [dB]. The gold interval joins the nearest −3 [dB] crossings on either side of the focus, along the selected direction.</p>
       <p>This phase-only comparison deliberately omits <math><mfrac><mn>1</mn><mi>r</mi></mfrac></math> amplitude spreading, element patterns, mutual coupling, bandwidth, noise, and multipath. An absolute received-power plot could peak elsewhere and is not shown here. The map is spatially sampled; the interval endpoints use a separate, more precise numerical calculation. The diagram is a 2D slice, not a complete 3D radiation pattern.</p>
-      <p>Finite axial widths are shown within this example’s 3–10 [m] and ±20 [°] control ranges. Finite-depth focusing is not guaranteed for every array or distance. <a href="https://arxiv.org/abs/2306.12367" target="_blank" rel="noopener noreferrer">Background: finite beam depth</a></p></div>
+      <p>Finite axial widths are shown within this example’s 3–10 [m] and ±20 [°] control ranges. Finite-depth focusing is not guaranteed for every array or distance. ${link('https://arxiv.org/abs/2306.12367', 'Background on finite beam depth')}</p></div>
     </details>
   </section>`;
 }
@@ -349,17 +369,21 @@ function initLab() {
   window.addEventListener('hashchange', () => { stopped = true; cancelAnimationFrame(scheduled); cancelAnimationFrame(prepareFrame); resizeObserver?.disconnect(); intersectionObserver?.disconnect(); phaseGrid = null; lookupReal = null; lookupImaginary = null; }, { once: true });
 }
 
-function authorText(s){return esc(s).replace(/H\. Park|Hyunwoo Park/g,'<strong>$&</strong>');}
+function authorText(value) {
+  return esc(value).replace(/(^|, | and )(H\. Park|Hyunwoo Park)(?=,| and |$)/g, '$1<strong>$2</strong>');
+}
 function publication(p) {
   const doi = doiURL(p);
   const title = esc(p.title);
-  return `<article class="publication" id="pub-${esc(p.cvRef)}"><div>
-    <h3>${link(doi || p.pdfUrl, title) || title}</h3>
+  const kind = publicationType(p);
+  return `<article class="publication" tabindex="-1" id="pub-${esc(p.cvRef)}"><div>
+    <div class="paper-heading"><h3>${link(doi || p.pdfUrl, title) || title}</h3>
+      <span class="paper-type" data-type="${esc(kind)}">${esc(kind)}</span></div>
     <p class="authors">${authorText(p.authors)}</p>
-    <p class="venue">${esc(p.citation || p.venue)}${p.status !== 'Published' ? ' · ' + esc(p.status) : ''}</p>
-${p.summary ? `    <p class="paper-summary">${esc(p.summary)}</p>` : ''}
-    <div class="pub-links">${link(doi, icon('link') + 'DOI')}${link(p.pdfUrl,icon('cv') + 'PDF')}${link(p.codeUrl, 'Code')}${link(p.videoUrl, 'Video')}<button type="button" data-cite="${esc(p.cvRef)}" aria-label="View BibTeX for ${title}">${icon('cite')}BibTeX</button></div>
-${p.contribution ? `    <details><summary>Research contribution</summary><p class="paper-summary">${esc(p.contribution)}</p></details>` : ''}
+    <p class="venue">${esc(p.citation || p.venue)}${p.status === 'Accepted' ? ' · Accepted' : ''}</p>
+    ${p.summary ? `<p class="paper-summary">${esc(p.summary)}</p>` : ''}
+    <div class="pub-links">${link(doi, 'DOI')}${link(p.pdfUrl,icon('cv') + 'PDF')}${link(p.codeUrl, 'Code')}${link(p.videoUrl, 'Video')}<button type="button" data-cite="${esc(p.cvRef)}" aria-haspopup="dialog" aria-label="View BibTeX for ${title}">${icon('cite')}BibTeX</button></div>
+    ${p.contribution ? `<details><summary>Research contribution</summary><p class="paper-summary">${esc(p.contribution)}</p></details>` : ''}
   </div></article>`;
 }
 function publicationType(p) {
@@ -370,23 +394,32 @@ function publicationPage() {
   const topics = [...new Set(pubs.map(p => p.topic).filter(Boolean))];
   const types = [...new Set(pubs.map(publicationType).filter(Boolean))];
   return `<div class="shell"><div class="page-intro"><h1>Publications</h1></div>
-    <div class="catalog"><div class="filters">
-      <label class="search-wrap">${icon("search")}<span class="sr-only">Search publications</span><input id="pub-search" type="search" placeholder="Search title, author, topic, or venue…"></label>
-      <label class="sr-only" for="pub-year">Publication year</label><select id="pub-year"><option value="">All years</option>${years.map(y => `<option>${esc(y)}</option>`).join('')}</select>
-      <label class="sr-only" for="pub-type">Publication type</label><select id="pub-type"><option value="">All types</option>${types.map(type => `<option>${esc(type)}</option>`).join('')}</select>
+    <div class="catalog"><div class="filters" role="search" aria-label="Find publications">
+      <label class="search-wrap">${icon('search')}<span class="sr-only">Search title, author, topic, or venue</span><input id="pub-search" type="search" placeholder="Search publications"></label>
+      <button type="button" id="filters-button" aria-expanded="false" aria-controls="filter-options">
+        <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+        <span>Filters<span id="filters-count"></span></span></button>
+      <div id="filter-options">
+        <label class="sr-only" for="pub-year">Publication year</label><select id="pub-year"><option value="">All years</option>${years.map(y => `<option>${esc(y)}</option>`).join('')}</select>
+        <label class="sr-only" for="pub-type">Publication type</label><select id="pub-type"><option value="">All types</option>${types.map(type => `<option>${esc(type)}</option>`).join('')}</select>
+        <div class="filter-tags" role="group" aria-label="Research topic">${['All topics', ...topics].map(t => `<button type="button" class="filter-tag" data-topic="${esc(t)}" aria-pressed="${t === topic}">${esc(t)}</button>`).join('')}</div>
+      </div>
+    </div></div>
+    <div class="results-bar">
+      <span id="result-count" role="status" aria-live="polite">${pubs.length} of ${pubs.length} publications</span>
+      <button type="button" class="text-link" id="export-bib" aria-label="Export displayed BibTeX">Export<span class="export-extra"> displayed</span> BibTeX</button>
     </div>
-    <div class="filter-tags" aria-label="Research topic">${['All topics', ...topics].map(t => `<button class="filter-tag" data-topic="${esc(t)}" aria-pressed="${t === topic}">${esc(t)}</button>`).join('')}</div>
-    </div><div class="results-bar"><span id="result-count" role="status" aria-live="polite">${pubs.length} of ${pubs.length} publications</span><button class="text-link" id="export-bib">Export displayed BibTeX</button></div>
     <div id="pub-results">${publicationRows([...pubs].sort(paperOrder))}</div></div>`;
 }
 function paperOrder(a, b) {
   return Number(b.year) - Number(a.year) || Number(a.type === 'Conference') - Number(b.type === 'Conference');
 }
 function getFiltered() {
-  const q = document.querySelector('#pub-search').value.toLowerCase().trim();
+  const normalized = value => value.normalize('NFKD').replace(/\p{Mark}/gu, '').toLowerCase().replace(/[‐‑–—-]+/g, ' ').replace(/\s+/g,' ').trim();
+  const q = normalized(document.querySelector('#pub-search').value);
   const year = document.querySelector('#pub-year').value;
   const type = document.querySelector('#pub-type').value;
-  return pubs.filter(p => (!q || [p.title,p.authors,p.venue,p.citation,p.topic,p.summary].join(' ').toLowerCase().includes(q))
+  return pubs.filter(p => (!q || normalized([p.title,p.authors,p.venue,p.citation,p.topic,p.summary,p.contribution,p.doi].join(' ')).includes(q))
     && (!year || String(p.year) === year) && (!type || publicationType(p) === type)
     && (topic === 'All topics' || p.topic === topic)).sort(paperOrder);
 }
@@ -404,8 +437,48 @@ function publicationRows(list) {
 }
 function updatePubs() {
   const list = getFiltered();
-  document.querySelector('#result-count').textContent = `${list.length} of ${pubs.length} publications`;
-  document.querySelector('#pub-results').innerHTML = publicationRows(list);
+  const filters = Number(!!document.getElementById('pub-year').value)
+    + Number(!!document.getElementById('pub-type').value) + Number(topic !== 'All topics');
+  document.getElementById('filters-count').textContent = filters ? ` (${filters})` : '';
+  document.getElementById('result-count').textContent = `${list.length} of ${pubs.length} publications`;
+  document.getElementById('export-bib').disabled = !list.length;
+  document.getElementById('pub-results').innerHTML = publicationRows(list);
+}
+function setupCatalog() {
+  const button = document.getElementById('filters-button');
+  const options = document.getElementById('filter-options');
+  const small = matchMedia('(max-width:760px)');
+  const search = document.getElementById('pub-search');
+  function expand(on) {
+    if (!on && options.contains(document.activeElement)) button.focus();
+    button.setAttribute('aria-expanded', String(on));
+  }
+  small.addEventListener?.('change', () => expand(!small.matches || options.contains(document.activeElement)));
+  expand(!small.matches);
+  button.onclick = () => expand(button.getAttribute('aria-expanded') === 'false');
+  options.addEventListener('keydown', event => {
+    if (small.matches && event.key === 'Escape') expand(false);
+  });
+  search.addEventListener('input', updatePubs);
+  for (const id of ['pub-year','pub-type']) document.getElementById(id).addEventListener('change', updatePubs);
+  document.getElementById('export-bib').onclick = () =>
+    download(getFiltered().map(bib).join('\n\n'), 'hyunwoo-park-publications.bib', 'application/x-bibtex');
+  document.addEventListener('click', event => {
+    const tag = event.target.closest('[data-topic]');
+    const clear = event.target.closest('#reset-filters');
+    if (!tag && !clear) return;
+    if (clear) {
+      document.querySelectorAll('.filters input,.filters select').forEach(el => el.value = '');
+      search.focus();
+    }
+    topic = tag ? tag.dataset.topic : 'All topics';
+    document.querySelectorAll('[data-topic]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === topic)));
+    updatePubs();
+  });
+  window.addEventListener('pageshow', event => {
+    // Browsers may restore form values independently of the filtered markup.
+    if (!event.persisted && !location.hash && getFiltered().length !== pubs.length) updatePubs();
+  });
 }
 function bib(p) {
   // Preserve the author's BibTeX, including capitalization braces.
@@ -440,24 +513,103 @@ function toast(s){const el=document.querySelector('#toast');el.textContent=s;el.
 async function copyText(s){try{await navigator.clipboard.writeText(s);toast('Citation copied.');}catch{let t=document.createElement('textarea');t.value=s;(document.querySelector('dialog[open]')||document.body).append(t);t.select();let ok=document.execCommand('copy');t.remove();toast(ok?'Citation copied.':'Please select the citation text and copy it.');}}
 function cvBlock(category){const list=D.achievements.filter(a=>a.category===category);if(!list.length)return '';return `<section class="cv-block"><h2>${esc(category)}</h2><div>${list.map(a=>`<article class="cv-item"><time>${esc(a.date)}</time><div><h3>${esc(a.title)}</h3><p>${esc(a.description)}</p>${a.url?link(a.url,esc(a.linkText || 'Related resource'),'text-link'):''}</div></article>`).join('')}</div></section>`;}
 function about(){return `<div class="shell"><div class="page-intro"><h1>Biography</h1></div><section class="about-hero"><div><img class="portrait" src="${esc(safeURL(P.portrait))}" alt="Portrait of ${esc(P.name)}" width="413" height="531"><div class="portrait-caption">${icon("pin")}${esc(P.location)}</div></div><div class="bio">${paragraphs(P.biography)}${link(P.cvUrl,icon('cv')+'View CV','button')}</div></section>${['Experience','Education','Awards','Teaching','Talks','Service','Patents','Research Projects','Skills','Mentoring'].map(cvBlock).join('')}</div>`;}
+function newsLinks(entry) {
+  const links = (entry.relatedLinks || []).map(({href, label}) => {
+    const path = String(href || '').trim();
+    if (!label || !path) return '';
+    if (/^https?:\/\//i.test(path)) return link(path, esc(label), 'related-resource');
+    const [route, fragment] = path.replace(/^\/+/, '').split('#');
+    const slug = route.replace(/\/+$/, '');
+    const ref = fragment?.replace(/^pub-/, '');
+    if (fragment && (slug !== 'publications' || !pubs.some(p => p.cvRef === ref))) return '';
+    if (!['research', 'publications', 'about', 'contact', 'news'].includes(slug)
+        && !research.some(r => slug === 'research/' + r.id) && !D.news.some(n => slug === 'news/' + n.id)) return '';
+    const anchor = ref ? '#pub-' + ref : '';
+    return `<a class="related-resource" href="#${esc(slug + anchor)}">${esc(label)}</a>`;
+  }).join('');
+  return links ? `<aside class="related-reading" aria-label="Related resources">${links}</aside>` : '';
+}
 function newsPage(id) {
-  const entry = id && D.news.find(n => n.id === id);
-  if (id && !entry) return notFound();
-  if (entry) return `<div class="shell"><div class="page-intro"><h1>${esc(entry.title)}</h1></div>
-    <article class="news-full"><time>${esc(entry.date)}</time>${paragraphs(entry.body || entry.text)}${renderMedia(entry.media)}</article>
-    <a class="text-link return-link" href="#news">All updates</a></div>`;
-  return `<div class="shell"><div class="page-intro"><h1>Updates</h1></div>
-    <div class="news-full">${D.news.map(n => `<article><time>${esc(n.date)}</time><div>
-      <h2><a href="#news/${esc(n.id)}">${esc(n.title)}</a></h2>${paragraphs(n.text || n.body)}</div></article>`).join('')}</div></div>`;
+  const tag = n => n.category ? `<span class="update-type">${esc(n.category)}</span>` : '';
+  if (!id) return `<div class="shell"><div class="page-intro"><h1>Updates</h1></div>
+    <div class="news-full timeline">${D.news.map(n => `<article><time>${esc(n.date)}</time>
+      <div class="update-copy"><div class="update-heading"><h2><a href="#news/${esc(n.id)}">${esc(n.title)}</a></h2>${tag(n)}</div>
+      ${paragraphs(n.text || n.body)}</div></article>`).join('')}</div></div>`;
+  const index = D.news.findIndex(n => n.id === id);
+  const entry = D.news[index];
+  if (!entry) return notFound();
+  const sibling = (item, direction) => item ? `<a href="#news/${esc(item.id)}" class="update-${direction.toLowerCase()}">
+    <span>${direction === 'Older' ? '← Older' : 'Newer →'}</span>${esc(item.title)}</a>` : '';
+  const neighbors = sibling(D.news[index + 1], 'Older') + sibling(D.news[index - 1], 'Newer');
+  const publication = entry.titleRef && pubs.find(p => p.cvRef === entry.titleRef);
+  const text = entry.body || entry.text || '';
+  const body = publication ? text.replace(/“[^”]+”/, () => '“' + publication.title + '”') : text;
+  return `<div class="shell"><div class="page-intro"><h1>${esc(entry.title)}</h1></div>
+    <article class="news-full update-detail">
+      <header class="update-meta"><a href="#news" class="text-link">← All updates</a>
+        <div><time>${esc(entry.date)}</time>${tag(entry)}</div></header>
+      ${paragraphs(body)}${renderMedia(entry.media)}${newsLinks(entry)}
+      ${neighbors ? `<div class="update-nav" role="navigation" aria-label="Other updates">${neighbors}</div>` : ''}
+    </article></div>`;
 }
 function renderMedia(media){return (media||[]).map(m=>{let url=safeURL(m.url||m.src);if(!url)return '';return /\.(mp4|webm)(\?|$)/i.test(url)?`<video controls playsinline preload="none" src="${esc(url)}" aria-label="${esc(m.title||m.caption||'Research video')}"></video>`:/\.(jpg|jpeg|png|webp)(\?|$)/i.test(url)?`<figure><img loading="lazy" src="${esc(url)}" alt="${esc(m.alt||m.caption||'Research image')}"><figcaption>${esc(m.caption||'')}</figcaption></figure>`:link(url,esc(m.title||m.caption||'Related media')+'','text-link');}).join('');}
-function contact(){return `<div class="shell"><div class="page-intro"><h1>Contact</h1></div><div class="contact-grid"><div>${link('mailto:'+P.email,esc(P.email),'contact-email')}<p>For research inquiries, collaboration, and invited talks, please contact Hyunwoo Park at his MIT email address.</p><p>${esc(P.lab)}<br>${esc(P.department||"")}<br>${esc(P.institution||'Massachusetts Institute of Technology')}<br>${esc(P.location)}</p></div><div class="contact-links">${link(P.labUrl,icon('campus') + esc(P.labShortName || P.lab))}${link(P.scholar,icon('scholar')+'Google Scholar ')}${link(P.orcid,icon('person')+'ORCID ')}${link(P.linkedin,icon('linkedin')+'LinkedIn ')}${link(P.cvUrl,icon('cv')+'View CV')}</div></div></div>`;}
+function contact() {
+  const affiliation = [P.department, P.institution, P.location].filter(Boolean).map(esc).join('<br>');
+  return `<div class="shell"><div class="page-intro"><h1>Contact</h1></div>
+    <div class="contact-grid">
+      <section class="email-panel" aria-label="Email">
+        <div class="email-row">${link('mailto:' + P.email, esc(P.email), 'contact-email')}
+          <button type="button" class="copy-email">${icon('papers')}<span>Copy email</span></button>
+        </div>
+        <div id="copy-status" role="status" aria-live="polite"></div>
+        <p>${esc(P.contactIntroduction || 'For research inquiries, collaboration, and invited talks, please reach out via email.')}</p>
+      </section>
+      <section class="contact-side" aria-label="Affiliation and profiles">
+        <h2>${link(P.labUrl, esc(P.lab)) || esc(P.lab)}</h2>
+        <p>${affiliation}</p>
+        <div class="contact-links">${profileLinks()}${link(P.cvUrl, icon('cv') + 'View CV')}</div>
+      </section>
+    </div></div>`;
+}
+function setupEmailCopy() {
+  const button = document.querySelector('.copy-email');
+  if (!button) return;
+  const label = button.querySelector('span');
+  const status = document.getElementById('copy-status');
+  let resetTimer;
+  button.addEventListener('click', async () => {
+    clearTimeout(resetTimer);
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(P.email);
+      button.classList.add('copied');
+      label.textContent = 'Copied';
+      status.className = 'sr-only';
+      status.textContent = 'Email address copied.';
+      resetTimer = setTimeout(() => {
+        label.textContent = 'Copy email';
+        button.classList.remove('copied');
+        status.textContent = '';
+      }, 2500);
+    } catch {
+      label.textContent = 'Copy email';
+      button.classList.remove('copied');
+      status.className = 'copy-error';
+      status.textContent = 'Select the email address and copy it manually.';
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector('.contact-email'));
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+    }
+  });
+}
 function notFound(){return '<div class="shell"><div class="page-intro"><h1>Research page unavailable.</h1><p>This research page may have moved.</p><a class="button" style="margin-top:25px" href="#research">Explore research</a></div></div>';}
 function renderStaticRoute(route) {
   const [section, id] = route.split('/');
   const views = {home, research: () => id ? researchDetail(id) : researchPage(),
     publications: publicationPage, about, news: () => newsPage(id), contact};
-  return {main: Object.hasOwn(views, section) ? views[section]() : notFound(), footer: footer()};
+  return {main: Object.hasOwn(views, section) ? views[section]() : notFound(), footer: footer(section)};
 }
 
 // Old emails and publications may still link to fragment-based pages.
@@ -499,18 +651,22 @@ function setupDesign() {
   const size = matchMedia('(max-width:940px)');
   size.addEventListener?.('change',closeNavigation);
   window.addEventListener('pagehide',closeNavigation);
-  const dialog = document.getElementById('citation-dialog');
-  dialog.addEventListener('click', e => {
-    if (e.target !== dialog) return;
-    const box=dialog.getBoundingClientRect();
-    if (e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom) dialog.close();
+  toggle.onclick = () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+  };
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      closeNavigation();
+      toggle.focus();
+    }
   });
   const field = document.querySelector('.architecture');
   if (field) drawField(field);
 }
 
-/* Project a shallow, sampled surface into the campus foreground. The static
-   layout never depends on a canvas. It settles after entry and stops off screen. */
+/* The terrain remains visible beneath the animated field and without JavaScript. */
 function drawField(host) {
   const canvas = document.createElement('canvas');
   canvas.className='phase-field';
@@ -601,6 +757,30 @@ function drawField(host) {
   fit();
 }
 
+function setupCitations() {
+  const dialog = document.getElementById('citation-dialog');
+  if (!dialog) return;
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => document.getElementById('toast').classList.remove('visible'));
+  document.getElementById('copy-citation').onclick = () => copyText(citation);
+  document.getElementById('download-citation').onclick = () =>
+    download(citation, citationKey.replace(/[^a-z0-9._-]/gi,'-') + '.bib', 'application/x-bibtex');
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-cite]');
+    if (!trigger) return;
+    const paper = pubs.find(p => p.cvRef === trigger.dataset.cite);
+    if (!paper) return;
+    citation = bib(paper);
+    citationKey = citation.match(/@[a-z]+\s*[{(]\s*([^,\s]+)/i)?.[1] || `Park${paper.year}${paper.cvRef}`;
+    document.getElementById('citation-text').textContent = citation;
+    dialog.showModal();
+  });
+}
+
 function activatePage() {
   if (migrateLegacyLink()) return;
   setupDesign();
@@ -615,16 +795,22 @@ function activatePage() {
     }
   }
   window.addEventListener('hashchange', migrateLegacyLink);
-  if (document.body.dataset.route === 'publications') {
-    for (const id of ['pub-search', 'pub-year', 'pub-type']) {
-      document.getElementById(id).addEventListener(id === 'pub-search' ? 'input' : 'change', updatePubs);
-    }
-    document.querySelector('#export-bib').onclick = () => download(getFiltered().map(bib).join('\n\n'), 'hyunwoo-park-publications.bib', 'application/x-bibtex');
-  }
+  if (document.body.dataset.route === 'publications') setupCatalog();
+  setupCitations();
+  setupEmailCopy();
   const example = main.querySelector('.interactive-example');
   if (example) example.addEventListener('toggle', () => { if (example.open) initLab(); });
-document.addEventListener('click',e=>{const jump=e.target.closest('[data-scroll-to]');if(jump){const target=document.getElementById(jump.dataset.scrollTo);target?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});return;}if(e.target.closest('.skip')){e.preventDefault();main.focus();main.scrollIntoView();return;}const c=e.target.closest('[data-cite]');if(c){const p=pubs.find(p=>p.cvRef===c.dataset.cite);if(!p)return;citation=bib(p);citationKey=(citation.match(/@[a-z]+\s*[{(]\s*([^,\s]+)/i)||[])[1]||`Park${p.year}${p.cvRef}`;document.querySelector('#citation-text').textContent=citation;document.querySelector('#citation-dialog').showModal();}const t=e.target.closest('[data-topic]');if(t){topic=t.dataset.topic;document.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',b===t));updatePubs();}if(e.target.closest('#reset-filters')){topic='All topics';document.querySelectorAll('.filters input,.filters select').forEach(el=>el.value='');document.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.topic===topic));updatePubs();}});
-document.querySelector('#copy-citation').onclick=()=>copyText(citation);document.querySelector('#download-citation').onclick=()=>download(citation,citationKey.replace(/[^a-z0-9._-]/gi,'-')+'.bib','application/x-bibtex');document.querySelector('.menu-toggle').onclick=e=>{const b=e.currentTarget,open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);document.querySelector('nav').classList.toggle('open',open);};document.addEventListener('keydown',e=>{if(e.key==='Escape'){const nav=document.querySelector('nav'),toggle=document.querySelector('.menu-toggle'),wasOpen=nav.classList.contains('open');nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');if(wasOpen)toggle.focus();}});
+  document.addEventListener('click', event => {
+    if (event.target.closest('.skip')) {
+      event.preventDefault();
+      main.focus();
+      main.scrollIntoView();
+    }
+    const jump = event.target.closest('[data-scroll-to]');
+    if (jump) document.getElementById(jump.dataset.scrollTo)?.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth', block:'start'
+    });
+  });
 }
 if (buildMode) window.renderStaticRoute = renderStaticRoute;
 else activatePage();

@@ -19,20 +19,22 @@ window.SITE_DATA = {
     "updated": "December 2026",
     "institution": "Massachusetts Institute of Technology",
     "department": "Laboratory for Information and Decision Systems (LIDS)",
-    "researchIntroduction": "Hyunwoo Park studies how wireless signals can guide a beam, locate moving devices, and reveal the geometry of their surroundings. His work also examines how atomic receivers can sense the directions of incoming radio waves.",
+    "researchIntroduction": "Hyunwoo Park studies how radio signals reveal the positions of moving users and the geometry of nearby surfaces. His work ranges from steering and focusing antenna beams to estimating signal arrival directions with Rydberg atomic receivers.",
     "labShortName": "MIT WINSLab",
     "siteUrl": "https://wooh95.github.io/",
-    "shareImage": "assets/share-profile.jpg"
+    "shareImage": "assets/share-profile.jpg",
+    "researchDescription": "Hyunwoo Park develops methods for beam tracking, radio localization and mapping, and direction finding with Rydberg atomic receivers.",
+    "contactIntroduction": "For research inquiries, collaboration, and invited talks, please reach out via email."
   },
   "research": [
     {
       "id": "field-agnostic-beam",
       "title": "Beam focusing & tracking",
-      "teaser": "Using echoes and sensor measurements to keep a wireless beam aligned with a moving user.",
+      "teaser": "Using reflected radio signals to keep a wireless beam aligned with a moving user.",
       "question": "How can an antenna array keep its beam on a moving user as the distance to the array changes?",
-      "approach": "In the near field, a beam can be focused at a particular distance and angle. Farther away, its direction becomes the main cue for alignment. Park and his collaborators use echoes of the transmitted signal to update a user's estimated position and steer the next transmission. Their field-agnostic tracking method uses the same update rule across both propagation regimes.",
+      "approach": "In the near field, a beam can be focused at a particular distance and angle. Farther away, its direction becomes the main cue for alignment. Park and his collaborators use radar echoes from the downlink signal to update a user's estimated position and steer the next transmission. Their field-agnostic tracking method uses the same update rule across both propagation regimes.",
       "evidence": "One study uses measurements from a sparse array to estimate a user's position between points on a beam-search grid. Another uses camera, radar, and LiDAR observations to choose which beams to probe, then tests the candidates on the radio link before selecting a beam.",
-      "illustrationCaption": "In this near-field example, the array focuses energy around the predicted position of a moving target.",
+      "illustrationCaption": "In this near-field example, the array focuses energy around the predicted position of a moving user.",
       "art": "beam",
       "illustration": "media/illustrations/near-field-beam.webp",
       "illustrationAlt": "An antenna array concentrates a tapered radio-field envelope into a finite, bright focal region around a moving target.",
@@ -49,7 +51,8 @@ window.SITE_DATA = {
         "C6",
         "C2"
       ],
-      "media": []
+      "media": [],
+      "method": "A field-agnostic tracker updates the user’s position from radar echoes as the user moves between the near and far fields."
     },
     {
       "id": "radio-sensing",
@@ -86,12 +89,13 @@ window.SITE_DATA = {
         "C3",
         "C1"
       ],
-      "media": []
+      "media": [],
+      "method": "Signal delays and arrival angles reveal the locations of reflectors, while wavefront curvature provides a range estimate in the near field."
     },
     {
       "id": "quantum-sensing",
       "title": "Quantum wireless sensing",
-      "teaser": "Estimating where radio waves arrive from using optical measurements of Rydberg atoms.",
+      "teaser": "Determining the direction of arrival of radio waves from optical measurements of Rydberg atoms.",
       "question": "How can an array of atomic receivers infer the directions of incoming radio signals from measurements of their magnitude?",
       "approach": "An incoming radio field changes how Rydberg atoms respond to laser light. A detector reads the light from each vapor cell. The resulting measurements carry information about signal magnitude, while the phase differences between cells help determine arrival direction. Park and his collaborators use known pilot and reference signals to reconstruct the complex channel.",
       "evidence": "Quantum-MUSIC applies subspace processing to the reconstructed channel to estimate the directions of multiple users. A second study addresses users in different frequency bands by matching reconstructed responses against the array response expected at each frequency and direction. Both studies evaluate their estimates in simulations of atomic receivers.",
@@ -103,7 +107,8 @@ window.SITE_DATA = {
         "J10",
         "J9"
       ],
-      "media": []
+      "media": [],
+      "method": "Quantum-MUSIC reconstructs the channel from magnitude measurements and uses subspace analysis to distinguish multiple incoming signals."
     }
   ],
   "news": [
@@ -111,47 +116,132 @@ window.SITE_DATA = {
       "id": "ieee-isac-lisbon",
       "title": "Near-field tracking at IEEE ISAC",
       "date": "Nov 2026",
-      "text": "Hyunwoo Park presented his work on tracking a mobile user under partial blockage and reflection in Lisbon.",
-      "body": "At IEEE ISAC in Lisbon, Portugal, Hyunwoo Park presented “Environment-Aware Near-Field UE Tracking Under Partial Blockage and Reflection.” The work uses information about nearby surfaces to track a user when only part of an antenna array has a clear view.",
-      "media": []
+      "text": "At IEEE ISAC in Lisbon, Hyunwoo Park presented a method for tracking a moving user when obstacles block the direct signal at part of an antenna array.",
+      "body": "Hyunwoo Park presented “Environment-Aware Near-Field UE Tracking Under Partial Blockage and Reflection” at IEEE ISAC in Lisbon, Portugal.\n\nThe method uses a map of nearby surfaces to predict which parts of the array can receive a user’s signal directly or by reflection. Comparing these predictions with the measured uplink channel helps the array track the user as the visible paths change.",
+      "media": [],
+      "category": "Conference",
+      "brief": "Park presented his work on near-field tracking at IEEE ISAC in Lisbon.",
+      "titleRef": "C23",
+      "relatedLinks": [
+        {
+          "label": "Publication details",
+          "href": "publications/#pub-C23"
+        },
+        {
+          "label": "Beam focusing & tracking",
+          "href": "research/field-agnostic-beam/"
+        },
+        {
+          "label": "Conference report",
+          "href": "https://wsl.hanyang.ac.kr/post/ieee-isac-2026-in-lisbon-presenting-research-on-pilot-free-leo-localization-and-environment-awa"
+        }
+      ]
     },
     {
       "id": "chungnam-invited-talk",
       "title": "Invited talk at Chungnam National University",
       "date": "Oct 2026",
-      "text": "Hyunwoo Park gave an invited talk on beam focusing and semantic tracking.",
-      "body": "Hyunwoo Park presented “Beam Focusing & Semantic Tracking for xG Networks” at Chungnam National University, South Korea, on October 27, 2026.",
-      "media": []
+      "text": "Hyunwoo Park gave an invited talk on beam focusing and semantic tracking for next-generation wireless networks.",
+      "body": "On October 27, 2026, Hyunwoo Park gave the invited talk “Beam Focusing & Semantic Tracking for xG Networks” at Chungnam National University in South Korea.\n\nIn related work, Park and his collaborators use reflected radio signals to track a user’s position and classify the user by type.",
+      "media": [],
+      "category": "Invited talk",
+      "brief": "Park gave an invited talk on beam focusing and semantic tracking at Chungnam National University.",
+      "titleRef": "",
+      "relatedLinks": [
+        {
+          "label": "Related paper",
+          "href": "publications/#pub-C15"
+        },
+        {
+          "label": "Beam focusing & tracking",
+          "href": "research/field-agnostic-beam/"
+        },
+        {
+          "label": "Chungnam National University",
+          "href": "https://plus.cnu.ac.kr/html/en/"
+        }
+      ]
     },
     {
       "date": "Sep 2026",
-      "text": "Hyunwoo Park joined MIT’s Wireless Information and Network Sciences Laboratory as a Postdoctoral Fellow.",
+      "text": "Hyunwoo Park joined MIT’s Wireless Information and Network Sciences Laboratory (WINSLab) as a Postdoctoral Fellow.",
       "id": "joined-mit-wins",
       "title": "Postdoctoral appointment at MIT",
-      "body": "Hyunwoo Park joined the Wireless Information and Network Sciences Laboratory at MIT in September 2026, where he works with Prof. Moe Z. Win on theory and algorithms for next-generation wireless networks.",
-      "media": []
+      "body": "In September 2026, Hyunwoo Park joined the Wireless Information and Network Sciences Laboratory (WINSLab) at MIT as a Postdoctoral Fellow.\n\nHe works with Prof. Moe Z. Win on theory and algorithms for next-generation wireless networks. His research interests include integrated sensing and communication, network localization and autonomous systems.",
+      "media": [],
+      "category": "Appointment",
+      "brief": "Park joined MIT WINSLab as a Postdoctoral Fellow.",
+      "titleRef": "",
+      "relatedLinks": [
+        {
+          "label": "MIT WINSLab",
+          "href": "https://winslab.lids.mit.edu/"
+        },
+        {
+          "label": "Prof. Moe Z. Win",
+          "href": "https://winslab.lids.mit.edu/people/55/"
+        },
+        {
+          "label": "Research",
+          "href": "research/"
+        }
+      ]
     },
     {
       "date": "Aug 2026",
-      "text": "Hyunwoo Park received his Ph.D. in electronic engineering from Hanyang University.",
+      "text": "Hyunwoo Park earned his Ph.D. in Electronic Engineering from Hanyang University and received the university’s Best Dissertation Prize.",
       "id": "completed-phd",
       "title": "Ph.D. awarded by Hanyang University",
-      "body": "Hyunwoo Park received his Ph.D. in electronic engineering from Hanyang University in August 2026. His dissertation, “Beam Focusing and Tracking for xG Networks,” was advised by Prof. Sunwoo Kim and received the university’s Best Dissertation Prize.",
-      "media": []
+      "body": "Hyunwoo Park earned his Ph.D. in Electronic Engineering from Hanyang University in August 2026, completing the integrated M.S.–Ph.D. program he began in 2020.\n\nHis dissertation, “Beam Focusing and Tracking for xG Networks,” received the university’s Best Dissertation Prize. Prof. Sunwoo Kim supervised the dissertation.",
+      "media": [],
+      "category": "Degree & award",
+      "brief": "",
+      "titleRef": "",
+      "relatedLinks": [
+        {
+          "label": "Biography",
+          "href": "about/"
+        },
+        {
+          "label": "Prof. Sunwoo Kim",
+          "href": "https://wsl.hanyang.ac.kr/professor"
+        },
+        {
+          "label": "Beam focusing & tracking",
+          "href": "research/field-agnostic-beam/"
+        }
+      ]
     },
     {
       "date": "May 2026",
-      "text": "Hyunwoo Park received the Sejong Science Fellowship for 2026–2027.",
+      "text": "Hyunwoo Park received the 2026–2027 Sejong Science Fellowship from South Korea’s Ministry of Science and ICT.",
       "id": "sejong-fellowship",
       "title": "Sejong Science Fellowship",
-      "body": "The Sejong Science Fellowship from the Ministry of Science and ICT, South Korea, supports Hyunwoo Park’s postdoctoral research in 2026–2027.",
-      "media": []
+      "body": "Hyunwoo Park received the Sejong Science Fellowship from South Korea’s Ministry of Science and ICT. The fellowship supports his postdoctoral research in 2026–2027.\n\nHis research focuses on how wireless networks can support sensing and communication, locate users and help autonomous systems interpret their surroundings.",
+      "media": [],
+      "category": "Fellowship",
+      "brief": "",
+      "titleRef": "",
+      "relatedLinks": [
+        {
+          "label": "Research",
+          "href": "research/"
+        },
+        {
+          "label": "Biography",
+          "href": "about/"
+        },
+        {
+          "label": "Ministry of Science and ICT",
+          "href": "https://www.msit.go.kr/eng/index.do"
+        }
+      ]
     }
   ],
   "publications": [
     {
       "cvRef": "J15",
-      "title": "Field-agnostic Beam Focusing and Tracking for ISAC",
+      "title": "Field-Agnostic Beam Focusing and Tracking for ISAC",
       "authors": "H. Park, D. Kim, A. Conti, S. Kim, and M. Z. Win",
       "venue": "IEEE Transactions on Aerospace and Electronic Systems",
       "citation": "IEEE Trans. Aerosp. Electron. Syst., vol. 62, pp. 16669–16683, 2026.",
@@ -166,13 +256,13 @@ window.SITE_DATA = {
       "videoUrl": "",
       "id": "j15",
       "topic": "Beam focusing & tracking",
-      "summary": "A field-agnostic tracking framework uses communication echoes to follow users across near- and far-field regions. A continuous-action learning policy replaces repeated spatial grid searches with efficient position updates.",
-      "contribution": "The tracker uses deep deterministic policy gradient (DDPG) to update a user's estimated position from downlink echoes across the near and far fields. Numerical simulations compare tracking accuracy and computation time with grid-search and learning-based methods.",
+      "summary": "A field-agnostic tracking framework uses reflected downlink signals to follow users across near- and far-field regions. A continuous-action learning policy replaces repeated spatial grid searches with efficient position updates.",
+      "contribution": "The tracker uses deep deterministic policy gradient (DDPG) to update a moving user’s position from reflected downlink signals. Simulations compare its accuracy and runtime with grid searches and other learning methods in both the near and far fields.",
       "bibtex": "@article{ParKimConKimWin:J26,\n  author    = {Hyunwoo Park and Donggeon Kim and Andrea Conti and Sunwoo Kim and Moe Z. Win},\n  title     = {Field-Agnostic Beam Focusing and Tracking for {ISAC}},\n  journal   = {{IEEE} Trans. Aerosp. Electron. Syst.},\n  volume    = {62},\n  pages     = {16669--16683},\n  month     = {May},\n  year      = {2026},\n  doi       = {10.1109/TAES.2026.3683022},\n}"
     },
     {
       "cvRef": "J14",
-      "title": "Deep Q-Network based Near-field Beam Tracking under Hardware Impairments",
+      "title": "Deep Q-Network-Based Near-Field Beam Tracking Under Hardware Impairments",
       "authors": "D. Kim, H. Park, and S. Kim",
       "venue": "IEEE Wireless Communications Letters",
       "citation": "IEEE Wireless Commun. Lett., vol. 15, pp. 4135–4139, Jul. 2026.",
@@ -188,8 +278,8 @@ window.SITE_DATA = {
       "id": "j14",
       "topic": "Beam focusing & tracking",
       "summary": "A deep Q-network learns near-field tracking decisions directly from received signals when mutual coupling and oscillator phase errors distort the array response.",
-      "contribution": "Chooses angle-and-distance updates to maximize received power. Learns without an explicit parametric compensation model for the studied hardware impairments. Simulated intra-subarray mutual coupling and residual local-oscillator phase distortions.",
-      "bibtex": "@article{KimParKim:J26,\n  author    = {D. Kim and H. Park and S. Kim},\n  title     = {Deep {Q}-Network based Near-field Beam Tracking under Hardware Impairments},\n  journal   = {{IEEE} Wireless Commun. Lett.},\n  volume    = {15},\n  pages     = {4135--4139},\n  month     = {Jul.},\n  year      = {2026},\n  doi       = {10.1109/LWC.2026.3714036},\n}"
+      "contribution": "A deep Q-network adjusts angle and range to increase received power, without an explicit model of the hardware errors. Simulations test the tracker under mutual coupling within subarrays and phase errors in local oscillators.",
+      "bibtex": "@article{KimParKim:J26,\n  author    = {D. Kim and H. Park and S. Kim},\n  title     = {Deep {Q}-Network-Based Near-Field Beam Tracking Under Hardware Impairments},\n  journal   = {{IEEE} Wireless Commun. Lett.},\n  volume    = {15},\n  pages     = {4135--4139},\n  month     = {Jul.},\n  year      = {2026},\n  doi       = {10.1109/LWC.2026.3714036},\n}"
     },
     {
       "cvRef": "J13",
@@ -209,7 +299,7 @@ window.SITE_DATA = {
       "id": "j13",
       "topic": "Beam focusing & tracking",
       "summary": "Sparse antenna arrays and a regression network work together to track users in continuous space. The method uses a large physical aperture with fewer elements while addressing the ambiguity introduced by sparse spacing.",
-      "contribution": "Combines sparse-array observations with regression-based near-field tracking. Avoids restricting position estimates to a fixed search grid. Evaluates tracking, array ambiguity, and inference cost. Numerical case studies comparing sparse and conventional uniform linear arrays.",
+      "contribution": "A regression network estimates a moving user’s position between grid points from sparse array measurements. Simulations compare sparse and uniform arrays of the same aperture to assess tracking accuracy, ambiguity and computational cost.",
       "bibtex": "@article{ParConWinKim:J26,\n  author    = {Hyunwoo Park and Andrea Conti and Moe Z. Win and Sunwoo Kim},\n  title     = {Spatially Continuous Near-Field Tracking With Sparse Arrays},\n  journal   = {{IEEE} Trans. on Cogn. Commun. Netw.},\n  volume    = {12},\n  pages     = {8691--8702},\n  month     = {Jun.},\n  year      = {2026},\n  doi       = {10.1109/TCCN.2025.3637079},\n}"
     },
     {
@@ -230,7 +320,7 @@ window.SITE_DATA = {
       "id": "j12",
       "topic": "Radio localization & mapping",
       "summary": "Near-field wavefront curvature supplies additional distance information for radio SLAM. The method uses it to improve landmark-type assignment and vehicle-state estimation in a multiple-model filter.",
-      "contribution": "Redesigns landmark birth and type assignment in a multiple-model probability hypothesis density filter. Derives posterior Cramer-Rao bounds for localization and mapping. Analytical bounds and numerical radio-SLAM experiments.",
+      "contribution": "The filter uses wavefront curvature to classify newly detected landmarks. The authors derive posterior Cramér–Rao bounds for vehicle localization and mapping and evaluate the filter in simulations.",
       "bibtex": "@article{ChoParKanKim:J26,\n  author    = {W. Choe and H. Park and J. Kang and S. Kim},\n  title     = {Near-Field Radio Simultaneous Localization and Mapping},\n  journal   = {{IEEE} Wireless Commun. Lett.},\n  volume    = {15},\n  pages     = {3412--3416},\n  month     = {Jun.},\n  year      = {2026},\n  doi       = {10.1109/LWC.2026.3698185},\n}"
     },
     {
@@ -251,12 +341,12 @@ window.SITE_DATA = {
       "id": "j11",
       "topic": "Beam focusing & tracking",
       "summary": "A calibrated multimodal prior guides which beams to probe, while a Q-ensemble estimates rewards and uncertainty. The probing budget grows when sensing confidence is low.",
-      "contribution": "Combines radar, LiDAR, and camera priors with uncertainty-aware scheduling. Links prior entropy to probing budget and uses an SNR margin to avoid unreliable beam locks. DeepSense-6G scenarios 42 and 44 for training and scenario 43 for testing.",
+      "contribution": "The algorithm uses uncertainty in the sensor estimates to decide how many beams to probe. A signal-to-noise margin guards against unreliable selections. The model was trained on DeepSense-6G scenarios 42 and 44 and tested on scenario 43.",
       "bibtex": "@article{OriNinKunParKimVukTwaGas:J26,\n  author    = {A. Orimogunje and V. Ninkovic and O. Kundacina and H. Park and S. Kim and D. Vukobratovic and E. Twahirwa and G. Gashema},\n  title     = {Sensing-Assisted Adaptive Beam Probing With Calibrated Multimodal Priors and Uncertainty-Aware Scheduling},\n  journal   = {{IEEE} Wireless Commun. Lett.},\n  volume    = {15},\n  pages     = {2438--2442},\n  month     = {Mar.},\n  year      = {2026},\n  doi       = {10.1109/LWC.2026.3679539},\n}"
     },
     {
       "cvRef": "J10",
-      "title": "Multi-band quantum wireless sensing for Rydberg atomic receivers",
+      "title": "Multi-Band Quantum Wireless Sensing for Rydberg Atomic Receivers",
       "authors": "H. Kim, H. Park, J. Won, and S. Kim",
       "venue": "IEEE Communications Letters",
       "citation": "IEEE Commun. Lett., vol. 29, no. 6, pp. 1476–1480, Jun. 2025.",
@@ -272,12 +362,12 @@ window.SITE_DATA = {
       "id": "j10",
       "topic": "Quantum wireless sensing",
       "summary": "Multi-band angle estimation is studied for Rydberg atomic receivers by recovering channel phase information from magnitude-related observations before searching across frequency-dependent steering vectors.",
-      "contribution": "Uses biased Gerchberg-Saxton phase retrieval for the nonlinear atomic-receiver channel. Estimates angles of multi-band users through correlation-based search. Simulation of the atomic-receiver model and sensing baselines.",
-      "bibtex": "@article{KimParWonKim:J25,\n  author    = {H. Kim and H. Park and J. Won and S. Kim},\n  title     = {Multi-band quantum wireless sensing for {Rydberg} atomic receivers},\n  journal   = {{IEEE} Commun. Lett.},\n  volume    = {29},\n  number    = {6},\n  pages     = {1476--1480},\n  month     = {Jun.},\n  year      = {2025},\n  doi       = {10.1109/LCOMM.2025.3566460},\n}"
+      "contribution": "A biased Gerchberg–Saxton algorithm recovers phase information from the atomic receiver’s measurements. The estimator then compares the recovered channel with the array response at each candidate angle and frequency.",
+      "bibtex": "@article{KimParWonKim:J25,\n  author    = {H. Kim and H. Park and J. Won and S. Kim},\n  title     = {Multi-Band Quantum Wireless Sensing for {Rydberg} Atomic Receivers},\n  journal   = {{IEEE} Commun. Lett.},\n  volume    = {29},\n  number    = {6},\n  pages     = {1476--1480},\n  month     = {Jun.},\n  year      = {2025},\n  doi       = {10.1109/LCOMM.2025.3566460},\n}"
     },
     {
       "cvRef": "J9",
-      "title": "Quantum-MUSIC: Multiple signal classification for quantum wireless sensing",
+      "title": "Quantum-MUSIC: Multiple Signal Classification for Quantum Wireless Sensing",
       "authors": "H. Kim, H. Park, and S. Kim",
       "venue": "IEEE Wireless Communications Letters",
       "citation": "IEEE Wireless Commun. Lett., vol. 14, no. 6, pp. 1623–1627, Jun. 2025.",
@@ -293,15 +383,15 @@ window.SITE_DATA = {
       "id": "j9",
       "topic": "Quantum wireless sensing",
       "summary": "Quantum-MUSIC adapts subspace angle estimation to magnitude-only measurements produced by the modeled atomic receiver. Channel recovery bridges receiver physics and MUSIC processing.",
-      "contribution": "Recovers the channel matrix with modified biased Gerchberg-Saxton processing. Applies MUSIC to the recovered channel for multi-user direction sensing. Numerical comparisons within the quantum wireless sensing model.",
-      "bibtex": "@article{KimParKim:J25,\n  author    = {H. Kim and H. Park and S. Kim},\n  title     = {Quantum-{MUSIC}: Multiple signal classification for quantum wireless sensing},\n  journal   = {{IEEE} Wireless Commun. Lett.},\n  volume    = {14},\n  number    = {6},\n  pages     = {1623--1627},\n  month     = {Jun.},\n  year      = {2025},\n  doi       = {10.1109/LWC.2025.3549767},\n}"
+      "contribution": "The algorithm reconstructs the channel matrix from magnitude measurements using a modified Gerchberg–Saxton method. It then applies MUSIC to estimate the directions of arrival of signals from multiple users.",
+      "bibtex": "@article{KimParKim:J25,\n  author    = {H. Kim and H. Park and S. Kim},\n  title     = {Quantum-{MUSIC}: Multiple Signal Classification for Quantum Wireless Sensing},\n  journal   = {{IEEE} Wireless Commun. Lett.},\n  volume    = {14},\n  number    = {6},\n  pages     = {1623--1627},\n  month     = {Jun.},\n  year      = {2025},\n  doi       = {10.1109/LWC.2025.3549767},\n}"
     },
     {
       "cvRef": "J8",
-      "title": "Fingerprinting-based indoor localization with hybrid quantum-deep neural network",
+      "title": "Fingerprinting-Based Indoor Localization With Hybrid Quantum-Deep Neural Network",
       "authors": "P. E. Numan, M. Jeong, H. Park, S. W. Choi, and S. Kim",
       "venue": "IEEE Access",
-      "citation": "IEEE Access, Dec. 2023.",
+      "citation": "IEEE Access, vol. 11, pp. 142276–142291, Dec. 2023.",
       "year": "2023",
       "doi": "10.1109/ACCESS.2023.3341972",
       "status": "Published",
@@ -314,12 +404,12 @@ window.SITE_DATA = {
       "id": "j8",
       "topic": "Radio localization & mapping",
       "summary": "A hybrid quantum-deep neural network combines radio fingerprints to study indoor positioning with limited training data. The work compares learned models using measurements from low-cost devices.",
-      "contribution": "The study evaluates a hybrid quantum and classical neural network on indoor fingerprints collected with low-cost devices. It compares positioning accuracy using received signal strength, time of flight, and the two measurements together.",
-      "bibtex": "@article{NumJeoParChoKim:J23,\n  author    = {P. E. Numan and M. Jeong and H. Park and S. W. Choi and S. Kim},\n  title     = {Fingerprinting-based indoor localization with hybrid quantum-deep neural network},\n  journal   = {{IEEE} Access},\n  volume    = {11},\n  pages     = {142276--142291},\n  month     = {Dec.},\n  year      = {2023},\n  doi       = {10.1109/ACCESS.2023.3341972},\n}"
+      "contribution": "The study compares indoor positioning estimates based on signal strength, time of flight and a combination of both. The hybrid network is evaluated on radio fingerprints collected with low-cost devices.",
+      "bibtex": "@article{NumJeoParChoKim:J23,\n  author    = {P. E. Numan and M. Jeong and H. Park and S. W. Choi and S. Kim},\n  title     = {Fingerprinting-Based Indoor Localization With Hybrid Quantum-Deep Neural Network},\n  journal   = {{IEEE} Access},\n  volume    = {11},\n  pages     = {142276--142291},\n  month     = {Dec.},\n  year      = {2023},\n  doi       = {10.1109/ACCESS.2023.3341972},\n}"
     },
     {
       "cvRef": "J7",
-      "title": "Dropout autoencoder fingerprint augmentation for enhanced Wi-Fi FTM-RSS indoor localization",
+      "title": "Dropout Autoencoder Fingerprint Augmentation for Enhanced Wi-Fi FTM-RSS Indoor Localization",
       "authors": "P. E. Numan, H. Park, C. Laoudias, S. Horsmanheimo, and S. Kim",
       "venue": "IEEE Communications Letters",
       "citation": "IEEE Commun. Lett., vol. 27, no. 7, pp. 1759–1763, Jul. 2023.",
@@ -335,15 +425,15 @@ window.SITE_DATA = {
       "id": "j7",
       "topic": "Radio localization & mapping",
       "summary": "A dropout autoencoder reconstructs incomplete Wi-Fi fingerprints before a regression network estimates indoor position. It addresses missing fine-time-measurement and signal-strength values.",
-      "contribution": "Reconstructs missing fingerprint points and measurement values. Combines reconstructed FTM/RSS fingerprints with deep regression. Two indoor office datasets collected with commercial off-the-shelf devices.",
-      "bibtex": "@article{NumParLaoHorKim:J23b,\n  author    = {P. E. Numan and H. Park and C. Laoudias and S. Horsmanheimo and S. Kim},\n  title     = {Dropout autoencoder fingerprint augmentation for enhanced {Wi-Fi} {FTM}-{RSS} indoor localization},\n  journal   = {{IEEE} Commun. Lett.},\n  volume    = {27},\n  number    = {7},\n  pages     = {1759--1763},\n  month     = {Jul.},\n  year      = {2023},\n  doi       = {10.1109/LCOMM.2023.3272972},\n}"
+      "contribution": "A dropout autoencoder reconstructs missing timing and signal strength measurements before a regression network estimates position. The study tests this approach on data collected with commercial devices in two offices.",
+      "bibtex": "@article{NumParLaoHorKim:J23b,\n  author    = {P. E. Numan and H. Park and C. Laoudias and S. Horsmanheimo and S. Kim},\n  title     = {Dropout Autoencoder Fingerprint Augmentation for Enhanced {Wi-Fi} {FTM}-{RSS} Indoor Localization},\n  journal   = {{IEEE} Commun. Lett.},\n  volume    = {27},\n  number    = {7},\n  pages     = {1759--1763},\n  month     = {Jul.},\n  year      = {2023},\n  doi       = {10.1109/LCOMM.2023.3272972},\n}"
     },
     {
       "cvRef": "J6",
-      "title": "DRL-based multi-UAV trajectory optimization for ultra-dense small cells",
+      "title": "DRL-based Multi-UAV trajectory optimization for ultra-dense small cells",
       "authors": "I. Orikumhi, J. Bae, H. Park, and S. Kim",
       "venue": "ICT Express",
-      "citation": "ICT Express, May 2023.",
+      "citation": "ICT Express, vol. 9, no. 6, pp. 1128–1132, Dec. 2023.",
       "year": "2023",
       "doi": "10.1016/j.icte.2023.05.007",
       "status": "Published",
@@ -356,12 +446,12 @@ window.SITE_DATA = {
       "id": "j6",
       "topic": "",
       "summary": "A deep reinforcement learning controller coordinates trajectories of multiple UAVs serving an ultra-dense small-cell network. Distance information supports joint decisions aimed at increasing network sum rate.",
-      "contribution": "Forms joint UAV control actions from sensed distances to users and other UAVs. Evaluates learned placement and trajectories against benchmark controllers. Simulation of the UAV-assisted network model.",
-      "bibtex": "@article{OriBaeParKim:J23,\n  author    = {I. Orikumhi and J. Bae and H. Park and S. Kim},\n  title     = {{DRL}-based multi-{UAV} trajectory optimization for ultra-dense small cells},\n  journal   = {{ICT} Express},\n  volume    = {9},\n  pages     = {1128--1132},\n  year      = {2023},\n  doi       = {10.1016/j.icte.2023.05.007},\n}"
+      "contribution": "The controller uses distances to users and neighboring aircraft to coordinate the movements of multiple UAVs. Simulations compare the resulting trajectories and network sum rate with those of other control strategies.",
+      "bibtex": "@article{OriBaeParKim:J23,\n  author    = {I. Orikumhi and J. Bae and H. Park and S. Kim},\n  title     = {{DRL}-based Multi-{UAV} trajectory optimization for ultra-dense small cells},\n  journal   = {{ICT} Express},\n  volume    = {9},\n  number    = {6},\n  pages     = {1128--1132},\n  month     = {Dec.},\n  year      = {2023},\n  doi       = {10.1016/j.icte.2023.05.007},\n}"
     },
     {
       "cvRef": "J5",
-      "title": "Machine learning-based joint vital signs and occupancy detection with IR-UWB sensor",
+      "title": "Machine Learning-Based Joint Vital Signs and Occupancy Detection With IR-UWB Sensor",
       "authors": "P. E. Numan, H. Park, J. Lee, and S. Kim",
       "venue": "IEEE Sensors Journal",
       "citation": "IEEE Sensors J., vol. 23, no. 7, pp. 7475–7482, Apr. 2023.",
@@ -377,12 +467,12 @@ window.SITE_DATA = {
       "id": "j5",
       "topic": "",
       "summary": "An IR-UWB sensing pipeline combines signal processing and a neural classifier to study human occupancy and breathing-related states from radar measurements.",
-      "contribution": "Aligns input sequences with respiratory information for joint state classification. Evaluates a DNN classifier against other machine learning approaches. Controlled experiments using a commercial off-the-shelf UWB prototype.",
-      "bibtex": "@article{NumParLeeKim:J23,\n  author    = {P. E. Numan and H. Park and J. Lee and S. Kim},\n  title     = {Machine learning-based joint vital signs and occupancy detection with {IR}-{UWB} sensor},\n  journal   = {{IEEE} Sensors J.},\n  volume    = {23},\n  number    = {7},\n  pages     = {7475--7482},\n  month     = {Apr.},\n  year      = {2023},\n  doi       = {10.1109/JSEN.2023.3247728},\n}"
+      "contribution": "The method aligns radar measurements with breathing patterns so that a classifier can estimate occupancy and respiratory state together. Controlled experiments compare the neural classifier with other learning methods.",
+      "bibtex": "@article{NumParLeeKim:J23,\n  author    = {P. E. Numan and H. Park and J. Lee and S. Kim},\n  title     = {Machine Learning-Based Joint Vital Signs and Occupancy Detection With {IR}-{UWB} Sensor},\n  journal   = {{IEEE} Sensors J.},\n  volume    = {23},\n  number    = {7},\n  pages     = {7475--7482},\n  month     = {Apr.},\n  year      = {2023},\n  doi       = {10.1109/JSEN.2023.3247728},\n}"
     },
     {
       "cvRef": "J4",
-      "title": "Smartphone-based indoor localization via network learning with fusion of FTM/RSSI measurements",
+      "title": "Smartphone-Based Indoor Localization via Network Learning With Fusion of FTM/RSSI Measurements",
       "authors": "P. E. Numan, H. Park, C. Laoudias, S. Horsmanheimo, and S. Kim",
       "venue": "IEEE Networking Letters",
       "citation": "IEEE Netw. Lett., vol. 5, no. 1, pp. 21–25, Mar. 2023.",
@@ -398,12 +488,12 @@ window.SITE_DATA = {
       "id": "j4",
       "topic": "Radio localization & mapping",
       "summary": "A smartphone-based method fuses Wi-Fi fine timing measurements and RSSI in a neural fingerprinting model. Complementary timing and strength information helps account for noisy indoor measurements.",
-      "contribution": "Learns position from raw FTM and RSSI measurements. Evaluates measurement fusion in two office environments. Real measurements with commercial devices in two indoor offices.",
-      "bibtex": "@article{NumParLaoHorKim:J23a,\n  author    = {P. E. Numan and H. Park and C. Laoudias and S. Horsmanheimo and S. Kim},\n  title     = {Smartphone-based indoor localization via network learning with fusion of {FTM}/{RSSI} measurements},\n  journal   = {{IEEE} Netw. Lett.},\n  volume    = {5},\n  number    = {1},\n  pages     = {21--25},\n  month     = {Mar.},\n  year      = {2023},\n  doi       = {10.1109/LNET.2022.3226462},\n}"
+      "contribution": "The network learns indoor positions from raw Wi-Fi timing and signal strength measurements. Experiments in two offices test how combining these measurements affects localization accuracy on commercial devices.",
+      "bibtex": "@article{NumParLaoHorKim:J23a,\n  author    = {P. E. Numan and H. Park and C. Laoudias and S. Horsmanheimo and S. Kim},\n  title     = {Smartphone-Based Indoor Localization via Network Learning With Fusion of {FTM}/{RSSI} Measurements},\n  journal   = {{IEEE} Netw. Lett.},\n  volume    = {5},\n  number    = {1},\n  pages     = {21--25},\n  month     = {Mar.},\n  year      = {2023},\n  doi       = {10.1109/LNET.2022.3226462},\n}"
     },
     {
       "cvRef": "J3",
-      "title": "Deep Q-network based beam tracking for mobile millimeter-wave communications",
+      "title": "Deep Q-Network Based Beam Tracking for Mobile Millimeter-Wave Communications",
       "authors": "H. Park, J. Kang, S. Lee, J. W. Choi, and S. Kim",
       "venue": "IEEE Transactions on Wireless Communications",
       "citation": "IEEE Trans. Wireless Commun., vol. 22, no. 2, pp. 961–971, Feb. 2023.",
@@ -419,15 +509,15 @@ window.SITE_DATA = {
       "id": "j3",
       "topic": "Beam focusing & tracking",
       "summary": "A deep Q-network selects receive-beam angles using current and previous received signals. The learned policy follows a moving user without a known channel or mobility model at tracking time.",
-      "contribution": "Designs the state and reward from received-signal observations. Learns beam updates that improve signal-to-noise ratio. Compares robustness and computation with particle-filter and Q-learning baselines. Numerical experiments under the mobile mmWave model.",
-      "bibtex": "@article{ParKanLeeChoKim:J23,\n  author    = {H. Park and J. Kang and S. Lee and J. W. Choi and S. Kim},\n  title     = {Deep {Q}-network based beam tracking for mobile millimeter-wave communications},\n  journal   = {{IEEE} Trans. Wireless Commun.},\n  volume    = {22},\n  number    = {2},\n  pages     = {961--971},\n  month     = {Feb.},\n  year      = {2023},\n  doi       = {10.1109/TWC.2022.3199746},\n}"
+      "contribution": "The receiver uses current and previous signal measurements to select the next beam direction. Simulations compare tracking robustness and computational cost with particle filtering and conventional Q-learning.",
+      "bibtex": "@article{ParKanLeeChoKim:J23,\n  author    = {H. Park and J. Kang and S. Lee and J. W. Choi and S. Kim},\n  title     = {Deep {Q}-Network Based Beam Tracking for Mobile Millimeter-Wave Communications},\n  journal   = {{IEEE} Trans. Wireless Commun.},\n  volume    = {22},\n  number    = {2},\n  pages     = {961--971},\n  month     = {Feb.},\n  year      = {2023},\n  doi       = {10.1109/TWC.2022.3199746},\n}"
     },
     {
       "cvRef": "J2",
-      "title": "Leveraging deep learning for practical DoA estimation: Experiments with real data collected via USRP",
+      "title": "Leveraging Deep Learning for Practical DoA Estimation: Experiments with Real Data Collected via USRP",
       "authors": "H. Chung, H. Park, and S. Kim",
       "venue": "Sensors",
-      "citation": "Sensors, vol. 22, no. 19, article 7578, Oct. 2022.",
+      "citation": "Sensors, vol. 22, no. 19, Art. no. 7578, Oct. 2022.",
       "year": "2022",
       "doi": "10.3390/s22197578",
       "status": "Published",
@@ -440,12 +530,12 @@ window.SITE_DATA = {
       "id": "j2",
       "topic": "Radio localization & mapping",
       "summary": "USRP measurements test how neural direction-of-arrival estimators transfer from signal models to physical radio data. Measured training data gives the strongest results in the evaluated experiments.",
-      "contribution": "Designs DNN/CNN estimators using covariance-matrix features. Compares synthetic training data with USRP measurements. Examines mutual coupling and indoor multipath. Real USRP experiments including indoor and outdoor conditions.",
-      "bibtex": "@article{ChuParKim:J22,\n  author    = {H. Chung and H. Park and S. Kim},\n  title     = {Leveraging deep learning for practical {DoA} estimation: Experiments with real data collected via {USRP}},\n  journal   = {Sensors},\n  volume    = {22},\n  number    = {19},\n  pages     = {7578},\n  month     = {Oct.},\n  year      = {2022},\n  doi       = {10.3390/s22197578},\n}"
+      "contribution": "The researchers trained neural estimators on covariance features from simulated signals and measurements collected with USRP radios. The study examines mutual coupling and multipath and tests the estimators indoors and outdoors.",
+      "bibtex": "@article{ChuParKim:J22,\n  author    = {H. Chung and H. Park and S. Kim},\n  title     = {Leveraging Deep Learning for Practical {DoA} Estimation: Experiments with Real Data Collected via {USRP}},\n  journal   = {Sensors},\n  volume    = {22},\n  number    = {19},\n  pages     = {7578},\n  month     = {Oct.},\n  year      = {2022},\n  doi       = {10.3390/s22197578},\n}"
     },
     {
       "cvRef": "J1",
-      "title": "Machine learning-based vision-aided beam selection for mmWave multiuser MISO system",
+      "title": "Machine Learning-Based Vision-Aided Beam Selection for mmWave Multiuser MISO System",
       "authors": "H. Ahn, I. Orikumhi, J. Kang, H. Park, H. Jwa, J. Na, and S. Kim",
       "venue": "IEEE Wireless Communications Letters",
       "citation": "IEEE Wireless Commun. Lett., vol. 11, no. 6, pp. 1263–1267, Jun. 2022.",
@@ -461,15 +551,15 @@ window.SITE_DATA = {
       "id": "j1",
       "topic": "Beam focusing & tracking",
       "summary": "A base-station camera provides angle information for joint user and beam selection in an indoor mmWave multi-user system. Neural models account for limited RF chains and a minimum-rate constraint.",
-      "contribution": "Uses a single camera to estimate user angles. Applies serial neural networks to user and beam selection under fairness constraints. Numerical evaluation of the indoor multi-user MISO setup.",
-      "bibtex": "@article{AhnOriKanParJwaNaKim:J22,\n  author    = {H. Ahn and I. Orikumhi and J. Kang and H. Park and H. Jwa and J. Na and S. Kim},\n  title     = {Machine learning-based vision-aided beam selection for {mmWave} multiuser {MISO} system},\n  journal   = {{IEEE} Wireless Commun. Lett.},\n  volume    = {11},\n  number    = {6},\n  pages     = {1263--1267},\n  month     = {Jun.},\n  year      = {2022},\n  doi       = {10.1109/LWC.2022.3163780},\n}"
+      "contribution": "A camera estimates the angles of multiple users. Two neural networks then select users and beams subject to limits on the number of radio-frequency chains and a minimum rate constraint.",
+      "bibtex": "@article{AhnOriKanParJwaNaKim:J22,\n  author    = {H. Ahn and I. Orikumhi and J. Kang and H. Park and H. Jwa and J. Na and S. Kim},\n  title     = {Machine Learning-Based Vision-Aided Beam Selection for {mmWave} Multiuser {MISO} System},\n  journal   = {{IEEE} Wireless Commun. Lett.},\n  volume    = {11},\n  number    = {6},\n  pages     = {1263--1267},\n  month     = {Jun.},\n  year      = {2022},\n  doi       = {10.1109/LWC.2022.3163780},\n}"
     },
     {
       "cvRef": "C23",
-      "title": "Environment-aware Near-field UE Tracking under Partial Blockage and Reflection",
+      "title": "Environment-Aware Near-Field UE Tracking Under Partial Blockage and Reflection",
       "authors": "H. Park, H. S. Rou, Y. Kim, G. Thadeu Freitas de Abreu, and S. Kim",
       "venue": "IEEE Conference on Integrated Sensing and Communications (ISAC)",
-      "citation": "in Proc. IEEE Conf. Integr. Sens. Commun. (ISAC), Lisbon, Portugal, Nov. 2026.",
+      "citation": "In Proc. IEEE Conf. Integr. Sens. Commun. (ISAC), Lisbon, Portugal, Nov. 2026.",
       "year": "2026",
       "doi": "",
       "status": "Published",
@@ -481,15 +571,16 @@ window.SITE_DATA = {
       "videoUrl": "",
       "id": "c23",
       "topic": "Beam focusing & tracking",
-      "bibtex": "@inproceedings{ParRouKimAbrKim:C26,\n  author    = {H. Park and H. S. Rou and Y. Kim and G. Thadeu Freitas de Abreu and S. Kim},\n  title     = {Environment-Aware Near-Field {UE} Tracking under Partial Blockage and Reflection},\n  booktitle = {Proc. {IEEE} Conf. Integr. Sens. Commun. ({ISAC})},\n  address   = {Lisbon, Portugal},\n  month     = {Nov.},\n  year      = {2026},\n}",
-      "summary": "A tracker uses known reflecting surfaces and the portion of the antenna array visible to the user to estimate the user’s position under partial blockage."
+      "bibtex": "@inproceedings{ParRouKimAbrKim:C26,\n  author    = {H. Park and H. S. Rou and Y. Kim and G. Thadeu Freitas de Abreu and S. Kim},\n  title     = {Environment-Aware Near-Field {UE} Tracking Under Partial Blockage and Reflection},\n  booktitle = {Proc. {IEEE} Conf. Integr. Sens. Commun. ({ISAC})},\n  address   = {Lisbon, Portugal},\n  month     = {Nov.},\n  year      = {2026},\n}",
+      "summary": "A tracker uses known reflecting surfaces and the portion of the antenna array visible to the user to estimate the user’s position under partial blockage.",
+      "contribution": "The tracker predicts which antenna elements receive each direct or reflected uplink path. It selects the position that maximizes the cosine similarity between the predicted and measured channels, even when the direct path is blocked."
     },
     {
       "cvRef": "C22",
       "title": "ML-based Multiple BS Beam Tracking and Positioning with Digital Twin",
       "authors": "D. Kim, W. Doh, H. Park, and S. Kim",
       "venue": "International Conference on Ubiquitous and Future Networks (ICUFN)",
-      "citation": "in Proc. Int. Conf. Ubiquitous Future Netw. (ICUFN), Milano, Italy, pp. 439–442, Jul. 2026.",
+      "citation": "In Proc. Int. Conf. Ubiquitous Future Netw. (ICUFN), Milano, Italy, pp. 439–442, Jul. 2026.",
       "year": "2026",
       "doi": "10.1109/ICUFN69619.2026.11628717",
       "status": "Published",
@@ -502,7 +593,7 @@ window.SITE_DATA = {
       "id": "c22",
       "topic": "Radio localization & mapping",
       "summary": "A digital twin supplies site-specific channel data and position labels for learning beam-angle refinements. Multiple base stations combine refined angles into a position estimate.",
-      "contribution": "Generates channel and position data in NVIDIA Aerial Omniverse Digital Twin. Learns residuals between selected beam-center angles and true arrival angles. Fuses refined angles with least-squares positioning. Digital-twin case studies modeled on the Hanyang campus.",
+      "contribution": "A model trained on a digital twin of the Hanyang campus corrects the difference between beam center angles and actual arrival angles. A least-squares estimator combines the corrected angles from multiple base stations to locate the user.",
       "bibtex": "@inproceedings{KimDohParKim:C26,\n  author    = {D. Kim and W. Doh and H. Park and S. Kim},\n  title     = {{ML}-based Multiple {BS} Beam Tracking and Positioning with Digital Twin},\n  booktitle = {Proc. Int. Conf. Ubiquitous Future Netw. ({ICUFN})},\n  pages     = {439--442},\n  month     = {Jul.},\n  year      = {2026},\n  doi       = {10.1109/ICUFN69619.2026.11628717},\n}"
     },
     {
@@ -510,7 +601,7 @@ window.SITE_DATA = {
       "title": "Real-Time Target Tracking for ISAC Systems: A Bistatic MIMO-OFDM Prototype",
       "authors": "A. Dubs, J. Moon, H. Park, N. Lee, I. Orikumhi, and S. Kim",
       "venue": "2026 IEEE International Conference on Communications Workshops (ICC Workshops)",
-      "citation": "in Proc. IEEE Int. Conf. Commun. (ICC) Workshops, Glasgow, Scotland, UK, May 2026.",
+      "citation": "In Proc. IEEE Int. Conf. Commun. (ICC) Workshops, Glasgow, Scotland, UK, pp. 1–6, May 2026.",
       "year": "2026",
       "doi": "10.1109/ICCWorkshops63917.2026.11586513",
       "status": "Published",
@@ -523,15 +614,15 @@ window.SITE_DATA = {
       "id": "c21",
       "topic": "Radio localization & mapping",
       "summary": "A bistatic MIMO-OFDM prototype tracks passive targets using a communication waveform. Over-the-air synchronization coordinates separated transmit and receive equipment with real-time FPGA and CPU processing.",
-      "contribution": "Implements a 28 GHz testbed with 1.92 GHz bandwidth and over-the-air synchronization. Combines time-of-arrival, angle-of-departure, and angle-of-arrival estimation. Demonstrates a pipeline from raw IQ measurements to localization and tracking. Two indoor experimental use cases with physical radio equipment.",
-      "bibtex": "@inproceedings{DubMooParLeeOriKim:C26,\n  author    = {A. Dubs and J. Moon and H. Park and N. Lee and I. Orikumhi and S. Kim},\n  title     = {Real-Time Target Tracking for {ISAC} Systems: A Bistatic {MIMO}-{OFDM} Prototype},\n  booktitle = {Proc. {IEEE} Int. Conf. Commun. ({ICC}) Workshops},\n  month     = {May},\n  year      = {2026},\n  doi       = {10.1109/ICCWorkshops63917.2026.11586513},\n}"
+      "contribution": "The prototype synchronizes a separate transmitter and receiver over the air. In two indoor experiments, it combines signal travel times with departure and arrival angles to track passive targets in real time.",
+      "bibtex": "@inproceedings{DubMooParLeeOriKim:C26,\n  author    = {A. Dubs and J. Moon and H. Park and N. Lee and I. Orikumhi and S. Kim},\n  title     = {Real-Time Target Tracking for {ISAC} Systems: A Bistatic {MIMO}-{OFDM} Prototype},\n  booktitle = {Proc. {IEEE} Int. Conf. Commun. ({ICC}) Workshops},\n  pages     = {1--6},\n  month     = {May},\n  year      = {2026},\n  doi       = {10.1109/ICCWorkshops63917.2026.11586513},\n}"
     },
     {
       "cvRef": "C20",
       "title": "From Echoes to Maps: Collaborative Learning of Unstructured Spaces with Multipaths and Graph Neural Network",
       "authors": "H. Jung, S. Zhang, H. Park, and S. Kim",
       "venue": "ICASSP 2026-2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
-      "citation": "in Proc. IEEE Int. Conf. Acoust. Speech Signal Process. (ICASSP), Barcelona, Spain, May 2026.",
+      "citation": "In Proc. IEEE Int. Conf. Acoust. Speech Signal Process. (ICASSP), Barcelona, Spain, pp. 22112–22116, May 2026.",
       "year": "2026",
       "doi": "10.1109/ICASSP55912.2026.11463412",
       "status": "Published",
@@ -544,7 +635,7 @@ window.SITE_DATA = {
       "id": "c20",
       "topic": "Radio localization & mapping",
       "summary": "A decentralized method uses range measurements from multiple agents to map unstructured spaces. Graph matching associates reflections, and a graph neural network estimates reflection points.",
-      "contribution": "Associates consecutive non-line-of-sight paths through graph matching. Uses a spatiotemporal graph to infer reflection points. Studies cooperative mapping of curved surfaces. Numerical evaluation in a complex curved-wall scenario.",
+      "contribution": "Graph matching associates reflected paths across successive observations. A graph neural network estimates reflection points from these observations, allowing multiple agents to map a curved wall in simulation.",
       "bibtex": "@inproceedings{JunZhaParKim:C26,\n  author    = {H. Jung and S. Zhang and H. Park and S. Kim},\n  title     = {From Echoes to Maps: Collaborative Learning of Unstructured Spaces with Multipaths and Graph Neural Network},\n  booktitle = {Proc. {IEEE} Int. Conf. Acoust. Speech Signal Process. ({ICASSP})},\n  pages     = {22112--22116},\n  month     = {May},\n  year      = {2026},\n  doi       = {10.1109/ICASSP55912.2026.11463412},\n}"
     },
     {
@@ -552,7 +643,7 @@ window.SITE_DATA = {
       "title": "System-Level Comparison of Multimodal and In-Band mmWave Sensing for Beam Prediction in 6G ISAC",
       "authors": "A. Orimogunje, H. Park, I. Orikumhi, S. Kim, and D. Vukobratovic",
       "venue": "2026 International Conference on Artificial Intelligence in Information and Communication (ICAIIC)",
-      "citation": "in Proc. Int. Conf. Artif. Intell. Inf. Commun. (ICAIIC), Tokyo, Japan, Feb. 2026.",
+      "citation": "In Proc. Int. Conf. Artif. Intell. Inf. Commun. (ICAIIC), Tokyo, Japan, pp. 34–39, Feb. 2026.",
       "year": "2026",
       "doi": "10.1109/ICAIIC68212.2026.11454218",
       "status": "Published",
@@ -565,7 +656,7 @@ window.SITE_DATA = {
       "id": "c19",
       "topic": "Beam focusing & tracking",
       "summary": "A system-level study compares camera, LiDAR, radar, GPS, and in-band mmWave information for beam prediction. Evaluation includes communication quality and latency alongside classification accuracy.",
-      "contribution": "Uses lightweight modality encoders and fusion for beam prediction. Compares Top-k accuracy, spectral-efficiency/SNR gaps, rate loss, and latency. DeepSense-6G Scenario 33.",
+      "contribution": "Using Scenario 33 of the DeepSense-6G dataset, the study evaluates beam prediction from individual sensors and combinations of sensors. It measures how prediction errors affect spectral efficiency, signal-to-noise ratio and data rate, and reports end-to-end latency.",
       "bibtex": "@inproceedings{OriParOriKimVuk:C26,\n  author    = {A. Orimogunje and H. Park and I. Orikumhi and S. Kim and D. Vukobratovic},\n  title     = {System-Level Comparison of Multimodal and In-Band {mmWave} Sensing for Beam Prediction in {6G} {ISAC}},\n  booktitle = {Proc. Int. Conf. Artif. Intell. Inf. Commun. ({ICAIIC})},\n  pages     = {34--39},\n  month     = {Feb.},\n  year      = {2026},\n  doi       = {10.1109/ICAIIC68212.2026.11454218},\n}"
     },
     {
@@ -573,7 +664,7 @@ window.SITE_DATA = {
       "title": "Semantic UE Localization for OFDM Transceiver Systems",
       "authors": "H. Park, A. Dubs, A. Conti, S. Kim, and M. Z. Win",
       "venue": "2026 40th International Conference on Information Networking (ICOIN)",
-      "citation": "in Proc. Int. Conf. Inf. Netw. (ICOIN), Hanoi, Vietnam, Jan. 2026.",
+      "citation": "In Proc. Int. Conf. Inf. Netw. (ICOIN), Hanoi, Vietnam, pp. 1025–1029, Jan. 2026.",
       "year": "2026",
       "doi": "10.1109/ICOIN68469.2026.11480658",
       "status": "Published",
@@ -586,15 +677,15 @@ window.SITE_DATA = {
       "id": "c18",
       "topic": "Radio localization & mapping",
       "summary": "Semantic localization estimates position and user-equipment type from OFDM reflections. The method exploits aperture-dependent scattering to distinguish modeled human and robotic users.",
-      "contribution": "Extracts angles and bistatic range through transmit/receive beam sweeping. Classifies user types from scattering features. Simulation with practical transceiver specifications and specified user models.",
+      "contribution": "Transmit and receive beam sweeps provide angles and bistatic range estimates. A classifier uses the scattering patterns in the reflected signals to distinguish simulated human and robotic users.",
       "bibtex": "@inproceedings{ParDubConKimWin:C26,\n  author    = {H. Park and A. Dubs and A. Conti and S. Kim and Moe Z. Win},\n  title     = {Semantic {UE} Localization for {OFDM} Transceiver Systems},\n  booktitle = {Proc. Int. Conf. Inf. Netw. ({ICOIN})},\n  pages     = {1025--1029},\n  month     = {Jan.},\n  year      = {2026},\n  doi       = {10.1109/ICOIN68469.2026.11480658},\n}"
     },
     {
       "cvRef": "C17",
-      "title": "Radio Point Cloud-Based Positioning and Mapping",
+      "title": "Radio Point Cloud-based Positioning and Mapping",
       "authors": "K.-J. Cha, H. Park, S. Hwang, and S. Kim",
       "venue": "2026 40th International Conference on Information Networking (ICOIN)",
-      "citation": "in Proc. Int. Conf. Inf. Netw. (ICOIN), Hanoi, Vietnam, Jan. 2026.",
+      "citation": "In Proc. Int. Conf. Inf. Netw. (ICOIN), Hanoi, Vietnam, pp. 1030–1034, Jan. 2026.",
       "year": "2026",
       "doi": "10.1109/ICOIN68469.2026.11480641",
       "status": "Published",
@@ -607,15 +698,15 @@ window.SITE_DATA = {
       "id": "c17",
       "topic": "Radio localization & mapping",
       "summary": "A transformer-based sensing model estimates reflection-point clouds directly from multi-antenna channel impulse responses. Coordinate alignment and temporal aggregation turn these points into a geometric map.",
-      "contribution": "The method estimates reflection points from multi-antenna channel impulse responses and aligns them in a common coordinate system. In a simulated urban setting, it estimates the user's position and accumulates the reflection points over time to map the surroundings.",
-      "bibtex": "@inproceedings{ChaParHwaKim:C26,\n  author    = {Kyeong-Ju Cha and H. Park and S. Hwang and S. Kim},\n  title     = {Radio Point Cloud-Based Positioning and Mapping},\n  booktitle = {Proc. Int. Conf. Inf. Netw. ({ICOIN})},\n  pages     = {1030--1034},\n  month     = {Jan.},\n  year      = {2026},\n  doi       = {10.1109/ICOIN68469.2026.11480641},\n}"
+      "contribution": "The model estimates reflection points from multi-antenna channel impulse responses. In a simulated urban environment, the method aligns these points in a shared coordinate system to estimate the user’s position and build a map over time.",
+      "bibtex": "@inproceedings{ChaParHwaKim:C26,\n  author    = {Kyeong-Ju Cha and H. Park and S. Hwang and S. Kim},\n  title     = {Radio Point Cloud-based Positioning and Mapping},\n  booktitle = {Proc. Int. Conf. Inf. Netw. ({ICOIN})},\n  pages     = {1030--1034},\n  month     = {Jan.},\n  year      = {2026},\n  doi       = {10.1109/ICOIN68469.2026.11480641},\n}"
     },
     {
       "cvRef": "C16",
       "title": "Environment-aware Direct Position Estimation with LEO Systems",
       "authors": "D. Yang, H. Park, and S. Kim",
       "venue": "2026 40th International Conference on Information Networking (ICOIN)",
-      "citation": "in Proc. Int. Conf. Inf. Netw. (ICOIN), Hanoi, Vietnam, Jan. 2026.",
+      "citation": "In Proc. Int. Conf. Inf. Netw. (ICOIN), Hanoi, Vietnam, pp. 1035–1038, Jan. 2026.",
       "year": "2026",
       "doi": "10.1109/ICOIN68469.2026.11480526",
       "status": "Published",
@@ -628,7 +719,7 @@ window.SITE_DATA = {
       "id": "c16",
       "topic": "Radio localization & mapping",
       "summary": "Environment-aware direct positioning uses known reflector geometry to interpret non-line-of-sight paths in LEO satellite signals. Reflections become structured information in the estimator.",
-      "contribution": "Predicts candidate specular reflection points. Builds a geometry-consistent NLoS model and removes unknown path gains analytically. Urban LEO positioning simulations.",
+      "contribution": "Known surface geometry constrains the possible reflection points of satellite signals. The estimator eliminates unknown path gains analytically and uses the reflected paths to locate a receiver in simulated urban settings.",
       "bibtex": "@inproceedings{YanParKim:C26,\n  author    = {D. Yang and H. Park and S. Kim},\n  title     = {Environment-aware Direct Position Estimation with {LEO} Systems},\n  booktitle = {Proc. Int. Conf. Inf. Netw. ({ICOIN})},\n  pages     = {1035--1038},\n  month     = {Jan.},\n  year      = {2026},\n  doi       = {10.1109/ICOIN68469.2026.11480526},\n}"
     },
     {
@@ -636,7 +727,7 @@ window.SITE_DATA = {
       "title": "Near-field Beam Focusing and Semantic Tracking for Integrated Sensing and Communication",
       "authors": "H. Park, A. Vaccari, A. Conti, S. Kim, and M. Z. Win",
       "venue": "2025 IEEE Globecom Workshops (GC Wkshps)",
-      "citation": "in Proc. IEEE Global Commun. Conf. Workshops (GC Wkshps), Taipei, Taiwan, Dec. 2025.",
+      "citation": "In Proc. IEEE Global Commun. Conf. Workshops (GC Wkshps), Taipei, Taiwan, pp. 1447–1452, Dec. 2025.",
       "year": "2025",
       "doi": "10.1109/GCWkshps68340.2025.11590977",
       "status": "Published",
@@ -648,15 +739,16 @@ window.SITE_DATA = {
       "videoUrl": "",
       "id": "c15",
       "topic": "Beam focusing & tracking",
-      "summary": "A large antenna array uses echoes from a communication signal to track a user and identify the user's type. Cosine similarity maps show where the echoes match a target response, and a convolutional network uses those maps for classification.",
-      "bibtex": "@inproceedings{ParVacConKimWin:C25,\n  author    = {Park, Hyunwoo and Vaccari, Alessandro and Conti, Andrea and Kim, Sunwoo and Win, Moe Z.},\n  title     = {Near-Field Beam Focusing and Semantic Tracking for Integrated Sensing and Communication},\n  booktitle = {Proc. {IEEE} Global Commun. Conf. Workshops (GC Wkshps)},\n  pages     = {1447--1452},\n  month     = {Dec.},\n  year      = {2025},\n  doi       = {10.1109/GCWkshps68340.2025.11590977},\n  address   = {Taipei, Taiwan},\n}"
+      "summary": "A large antenna array uses reflected communication signals to track a user and identify the user's type. Cosine similarity maps show where the measurements match a target response, and a convolutional network uses those maps for classification.",
+      "bibtex": "@inproceedings{ParVacConKimWin:C25,\n  author    = {Park, Hyunwoo and Vaccari, Alessandro and Conti, Andrea and Kim, Sunwoo and Win, Moe Z.},\n  title     = {Near-field Beam Focusing and Semantic Tracking for Integrated Sensing and Communication},\n  booktitle = {Proc. {IEEE} Global Commun. Conf. Workshops (GC Wkshps)},\n  pages     = {1447--1452},\n  month     = {Dec.},\n  year      = {2025},\n  doi       = {10.1109/GCWkshps68340.2025.11590977},\n  address   = {Taipei, Taiwan},\n}",
+      "contribution": "A large antenna array compares measured round-trip channels with the responses predicted for candidate positions. Case studies based on 3GPP settings evaluate how well the system tracks users and distinguishes their types."
     },
     {
       "cvRef": "C14",
       "title": "Mobility-Aware Localization in mmWave Channel: Adaptive Hybrid Filtering Approach",
       "authors": "A. Orimogunje, K.-J. Cha, H. Park, A. A. Badrudeen, S. Kim, and D. Vukobratovic",
       "venue": "2025 IEEE Virtual Conference on Communications (VCC)",
-      "citation": "in Proc. IEEE Virtual Conf. Commun. (VCC), Nov. 2025.",
+      "citation": "In Proc. IEEE Virtual Conf. Commun. (VCC), pp. 1–6, Nov. 2025.",
       "year": "2025",
       "doi": "10.1109/VCC67261.2025.11351253",
       "status": "Published",
@@ -669,15 +761,15 @@ window.SITE_DATA = {
       "id": "c14",
       "topic": "Radio localization & mapping",
       "summary": "A mobility-aware localization pipeline switches between extended and unscented Kalman filters. Adaptive noise scaling, statistical gating, and smoothing manage changing speed and noisy observations.",
-      "contribution": "The algorithm uses known landmark positions and an odometry-based speed estimate to switch between extended and unscented Kalman filters. DeepMIMO ray-tracing experiments evaluate the tracker with adaptive noise scaling, chi-square gating, and Rauch–Tung–Striebel smoothing.",
-      "bibtex": "@inproceedings{OriChaParBadKimVuk:C25,\n  author    = {A. Orimogunje and Kyeong-Ju Cha and H. Park and A. A. Badrudeen and S. Kim and D. Vukobratovic},\n  title     = {Mobility-Aware Localization in {mmWave} Channel: Adaptive Hybrid Filtering Approach},\n  booktitle = {Proc. {IEEE} Virtual Conf. Commun. ({VCC})},\n  month     = {Nov.},\n  year      = {2025},\n  doi       = {10.1109/VCC67261.2025.11351253},\n}"
+      "contribution": "The tracker uses known landmarks and a speed estimate from odometry to switch between extended and unscented Kalman filters. Tests on DeepMIMO data examine the effects of noise adaptation, outlier rejection and smoothing.",
+      "bibtex": "@inproceedings{OriChaParBadKimVuk:C25,\n  author    = {A. Orimogunje and Kyeong-Ju Cha and H. Park and A. A. Badrudeen and S. Kim and D. Vukobratovic},\n  title     = {Mobility-Aware Localization in {mmWave} Channel: Adaptive Hybrid Filtering Approach},\n  booktitle = {Proc. {IEEE} Virtual Conf. Commun. ({VCC})},\n  pages     = {1--6},\n  month     = {Nov.},\n  year      = {2025},\n  doi       = {10.1109/VCC67261.2025.11351253},\n}"
     },
     {
       "cvRef": "C13",
       "title": "End-to-end Radio SLAM for Autonomous Systems",
       "authors": "K.-J. Cha, H. Park, W. Choe, S. Hwang, and S. Kim",
       "venue": "2025 IEEE Workshop on Signal Processing Systems (SiPS)",
-      "citation": "in Proc. IEEE Workshop Signal Process. Syst. (SiPS), Hong Kong, China, Nov. 2025.",
+      "citation": "In Proc. IEEE Workshop Signal Process. Syst. (SiPS), Hong Kong, China, pp. 1–5, Nov. 2025.",
       "year": "2025",
       "doi": "10.1109/SiPS66314.2025.11261314",
       "status": "Published",
@@ -690,15 +782,15 @@ window.SITE_DATA = {
       "id": "c13",
       "topic": "Radio localization & mapping",
       "summary": "An end-to-end learning approach performs radio SLAM directly from channel impulse responses. It avoids separate channel-parameter estimation and studies the accuracy-runtime tradeoff.",
-      "contribution": "The model estimates the receiver's position and maps reflectors directly from channel impulse responses. Simulations in the 3GPP TR 38.857 indoor factory scenario compare localization accuracy, mapping accuracy, and runtime with a probability hypothesis density filter.",
-      "bibtex": "@inproceedings{ChaParChoHwaKim:C25,\n  author    = {Kyeong-Ju Cha and H. Park and W. Choe and S. Hwang and S. Kim},\n  title     = {End-to-end Radio {SLAM} for Autonomous Systems},\n  booktitle = {Proc. {IEEE} Workshop Signal Process. Syst. ({SiPS})},\n  month     = {Nov.},\n  year      = {2025},\n  doi       = {10.1109/SiPS66314.2025.11261314},\n}"
+      "contribution": "The network estimates receiver position and reflector locations directly from channel impulse responses. Indoor factory simulations compare its localization accuracy, mapping accuracy and runtime with those of a probability hypothesis density filter.",
+      "bibtex": "@inproceedings{ChaParChoHwaKim:C25,\n  author    = {Kyeong-Ju Cha and H. Park and W. Choe and S. Hwang and S. Kim},\n  title     = {End-to-end Radio {SLAM} for Autonomous Systems},\n  booktitle = {Proc. {IEEE} Workshop Signal Process. Syst. ({SiPS})},\n  pages     = {1--5},\n  month     = {Nov.},\n  year      = {2025},\n  doi       = {10.1109/SiPS66314.2025.11261314},\n}"
     },
     {
       "cvRef": "C12",
       "title": "Multi-agent Radio SLAM: A Point Cloud-based Approach",
       "authors": "S. Lee, K.-J. Cha, H. Park, and S. Kim",
       "venue": "2025 16th International Conference on Information and Communication Technology Convergence (ICTC)",
-      "citation": "in Proc. Int. Conf. ICT Converg. (ICTC), Jeju, Korea, Oct. 2025.",
+      "citation": "In Proc. Int. Conf. ICT Converg. (ICTC), Jeju, Korea, pp. 2118–2120, Oct. 2025.",
       "year": "2025",
       "doi": "10.1109/ICTC66702.2025.11388302",
       "status": "Published",
@@ -711,15 +803,15 @@ window.SITE_DATA = {
       "id": "c12",
       "topic": "Radio localization & mapping",
       "summary": "Multiple mobile users share local radio point clouds to build a more complete map. Accumulated reflection points are clustered and fitted to estimate walls.",
-      "contribution": "Fuses maps from multiple user equipments. Uses K-means and principal component analysis for wall estimation. Two-user simulation compared with single-agent mapping.",
+      "contribution": "The method groups reflection points from two users with k-means clustering and fits wall directions using principal component analysis. Simulations compare the resulting shared map with maps built by each user alone.",
       "bibtex": "@inproceedings{LeeChaParKim:C25,\n  author    = {S. Lee and Kyeong-Ju Cha and H. Park and S. Kim},\n  title     = {Multi-agent Radio {SLAM}: A Point Cloud-based Approach},\n  booktitle = {Proc. Int. Conf. ICT Converg. ({ICTC})},\n  pages     = {2118--2120},\n  month     = {Oct.},\n  year      = {2025},\n  doi       = {10.1109/ICTC66702.2025.11388302},\n}"
     },
     {
       "cvRef": "C11",
-      "title": "Towards grid-free positioning for near-field communications",
+      "title": "Towards Grid-Free Positioning for Near-Field Communications",
       "authors": "H. Park, A. Conti, M. Z. Win, and S. Kim",
       "venue": "2025 International Conference on Artificial Intelligence in Information and Communication (ICAIIC)",
-      "citation": "in Proc. Int. Conf. Artif. Intell. Inf. Commun. (ICAIIC), Fukuoka, Japan, Feb. 2025.",
+      "citation": "In Proc. Int. Conf. Artif. Intell. Inf. Commun. (ICAIIC), Fukuoka, Japan, pp. 172–175, Feb. 2025.",
       "year": "2025",
       "doi": "10.1109/ICAIIC64266.2025.10920706",
       "status": "Published",
@@ -732,15 +824,15 @@ window.SITE_DATA = {
       "id": "c11",
       "topic": "Radio localization & mapping",
       "summary": "A regression model learns position from near-field beam-training measurements. Estimation takes place in continuous space rather than only at codebook grid points.",
-      "contribution": "Uses joint angle-and-distance sensitivity of large-aperture arrays. Learns a mapping from beam-training measurements to user position. Numerical comparisons with beam-training positioning.",
-      "bibtex": "@inproceedings{ParConWinKim:C25,\n  author    = {H. Park and A. Conti and Moe Z. Win and S. Kim},\n  title     = {Towards grid-free positioning for near-field communications},\n  booktitle = {Proc. Int. Conf. Artif. Intell. Inf. Commun. ({ICAIIC})},\n  pages     = {172--175},\n  month     = {Feb.},\n  year      = {2025},\n  doi       = {10.1109/ICAIIC64266.2025.10920706},\n}"
+      "contribution": "A regression network learns how the signal measured during beam training varies with both angle and distance. Simulations compare its continuous position estimates with estimates restricted to a beam-search grid.",
+      "bibtex": "@inproceedings{ParConWinKim:C25,\n  author    = {H. Park and A. Conti and Moe Z. Win and S. Kim},\n  title     = {Towards Grid-Free Positioning for Near-Field Communications},\n  booktitle = {Proc. Int. Conf. Artif. Intell. Inf. Commun. ({ICAIIC})},\n  pages     = {172--175},\n  month     = {Feb.},\n  year      = {2025},\n  doi       = {10.1109/ICAIIC64266.2025.10920706},\n}"
     },
     {
       "cvRef": "C10",
-      "title": "From Radio Signals to Spatial Maps: End-to-End Learning for Virtual Anchor Mapping",
+      "title": "From Radio Signals to Spatial Maps: End-to-end Learning for Virtual Anchor Mapping",
       "authors": "K.-J. Cha, H. Park, and S. Kim",
       "venue": "2025 International Conference on Artificial Intelligence in Information and Communication (ICAIIC)",
-      "citation": "in Proc. Int. Conf. Artif. Intell. Inf. Commun. (ICAIIC), Fukuoka, Japan, Feb. 2025.",
+      "citation": "In Proc. Int. Conf. Artif. Intell. Inf. Commun. (ICAIIC), Fukuoka, Japan, pp. 176–179, Feb. 2025.",
       "year": "2025",
       "doi": "10.1109/ICAIIC64266.2025.10920716",
       "status": "Published",
@@ -753,15 +845,15 @@ window.SITE_DATA = {
       "id": "c10",
       "topic": "Radio localization & mapping",
       "summary": "An end-to-end mapping network estimates how many virtual anchors are present, then refines their locations from channel impulse responses.",
-      "contribution": "Separates anchor-count estimation from iterative position refinement. Trains across varied simulated environments and tests unseen ones. Simulation across generated environments.",
-      "bibtex": "@inproceedings{ChaParKim:C25,\n  author    = {Kyeong-Ju Cha and H. Park and S. Kim},\n  title     = {From Radio Signals to Spatial Maps: End-to-End Learning for Virtual Anchor Mapping},\n  booktitle = {Proc. Int. Conf. Artif. Intell. Inf. Commun. ({ICAIIC})},\n  pages     = {176--179},\n  month     = {Feb.},\n  year      = {2025},\n  doi       = {10.1109/ICAIIC64266.2025.10920716},\n}"
+      "contribution": "The model first estimates how many virtual anchors are present and then refines their positions iteratively. Tests in previously unseen simulated environments assess how well the model generalizes.",
+      "bibtex": "@inproceedings{ChaParKim:C25,\n  author    = {Kyeong-Ju Cha and H. Park and S. Kim},\n  title     = {From Radio Signals to Spatial Maps: End-to-end Learning for Virtual Anchor Mapping},\n  booktitle = {Proc. Int. Conf. Artif. Intell. Inf. Commun. ({ICAIIC})},\n  pages     = {176--179},\n  month     = {Feb.},\n  year      = {2025},\n  doi       = {10.1109/ICAIIC64266.2025.10920716},\n}"
     },
     {
       "cvRef": "C9",
       "title": "Joint DoA Estimation and AMC for Overlapped Signal via Multi-Task Deep Learning",
       "authors": "Y. Cho, H. Kim, H. Park, and S. Kim",
       "venue": "2025 International Conference on Artificial Intelligence in Information and Communication (ICAIIC)",
-      "citation": "in Proc. Int. Conf. Artif. Intell. Inf. Commun. (ICAIIC), Fukuoka, Japan, Feb. 2025.",
+      "citation": "In Proc. Int. Conf. Artif. Intell. Inf. Commun. (ICAIIC), Fukuoka, Japan, pp. 168–171, Feb. 2025.",
       "year": "2025",
       "doi": "10.1109/ICAIIC64266.2025.10920638",
       "status": "Published",
@@ -774,15 +866,15 @@ window.SITE_DATA = {
       "id": "c9",
       "topic": "Radio localization & mapping",
       "summary": "Independent component analysis separates overlapping signals before a multitask network estimates each signal's arrival direction and modulation type.",
-      "contribution": "Independent component analysis separates the overlapping signals. A multitask network, MoDANet, then pairs each source's direction of arrival with its modulation type. The study evaluates both estimates on simulated signal mixtures.",
+      "contribution": "Independent component analysis separates overlapping signals. A multitask network called MoDANet pairs each source’s direction of arrival with its modulation type, and simulations evaluate both estimates.",
       "bibtex": "@inproceedings{ChoKimParKim:C25,\n  author    = {Y. Cho and H. Kim and H. Park and S. Kim},\n  title     = {Joint {DoA} Estimation and {AMC} for Overlapped Signal via Multi-Task Deep Learning},\n  booktitle = {Proc. Int. Conf. Artif. Intell. Inf. Commun. ({ICAIIC})},\n  pages     = {168--171},\n  month     = {Feb.},\n  year      = {2025},\n  doi       = {10.1109/ICAIIC64266.2025.10920638},\n}"
     },
     {
       "cvRef": "C8",
-      "title": "ISAC-STAP: Space-time adaptive processing for ISAC systems",
+      "title": "ISAC-STAP: Space-time Adaptive Processing for ISAC Systems",
       "authors": "N. Lee, H. Park, H. Kim, K. Jung, and S. Kim",
       "venue": "2024 IEEE Globecom Workshops (GC Wkshps)",
-      "citation": "in Proc. IEEE Global Commun. Conf. Workshops (GC Wkshps), Cape Town, South Africa, Dec. 2024.",
+      "citation": "In Proc. IEEE Global Commun. Conf. Workshops (GC Wkshps), Cape Town, South Africa, pp. 1–5, Dec. 2024.",
       "year": "2024",
       "doi": "10.1109/GCWkshp64532.2024.11101537",
       "status": "Published",
@@ -795,14 +887,15 @@ window.SITE_DATA = {
       "id": "c8",
       "topic": "Radio localization & mapping",
       "summary": "A moving transceiver sees Doppler shifts in echoes from stationary clutter as well as moving targets. The method uses echoes from neighboring range cells to suppress clutter and estimate target parameters from a communication waveform.",
-      "bibtex": "@inproceedings{LeeParKimJunKim:C24,\n  author    = {N. Lee and H. Park and H. Kim and K. Jung and S. Kim},\n  title     = {{ISAC}-{STAP}: Space-time adaptive processing for {ISAC} systems},\n  booktitle = {Proc. {IEEE} Global Commun. Conf. Workshops (GC Wkshps)},\n  month     = {Dec.},\n  year      = {2024},\n  doi       = {10.1109/GCWkshp64532.2024.11101537},\n}"
+      "bibtex": "@inproceedings{LeeParKimJunKim:C24,\n  author    = {N. Lee and H. Park and H. Kim and K. Jung and S. Kim},\n  title     = {{ISAC}-{STAP}: Space-time Adaptive Processing for {ISAC} Systems},\n  booktitle = {Proc. {IEEE} Global Commun. Conf. Workshops (GC Wkshps)},\n  pages     = {1--5},\n  month     = {Dec.},\n  year      = {2024},\n  doi       = {10.1109/GCWkshp64532.2024.11101537},\n}",
+      "contribution": "The algorithm reorganizes measurements by range and antenna element. A space-time filter uses data from neighboring range cells to suppress clutter whose Doppler shift varies with the transceiver’s motion."
     },
     {
       "cvRef": "C7",
-      "title": "Deep learning-based modulation classification leveraging dual-type image",
+      "title": "Deep Learning-Based Modulation Classification Leveraging Dual-type Image",
       "authors": "Y. Cho, H. Kim, H. Park, J. Park, Y. Ji, H. Ju, J. Choi, S. Im, K. Kim, and S. Kim",
       "venue": "2024 15th International Conference on Information and Communication Technology Convergence (ICTC)",
-      "citation": "in Proc. Int. Conf. ICT Converg. (ICTC), Jeju, Korea, Oct. 2024.",
+      "citation": "In Proc. Int. Conf. ICT Converg. (ICTC), Jeju, Korea, pp. 1298–1301, Oct. 2024.",
       "year": "2024",
       "doi": "10.1109/ICTC62082.2024.10826829",
       "status": "Published",
@@ -815,15 +908,15 @@ window.SITE_DATA = {
       "id": "c7",
       "topic": "",
       "summary": "A convolutional classifier combines spectrograms and signal images to recognize modulation types in overlapping signals. The representations provide complementary frequency, amplitude, and phase features.",
-      "contribution": "Builds dual-type input images. Compares classification against single-image inputs. Simulation-based modulation classification.",
-      "bibtex": "@inproceedings{ChoKimParParJiJuChoImKimKim:C24,\n  author    = {Y. Cho and H. Kim and H. Park and J. Park and Y. Ji and H. Ju and J. Choi and S. Im and K. Kim and S. Kim},\n  title     = {Deep learning-based modulation classification leveraging dual-type image},\n  booktitle = {Proc. Int. Conf. ICT Converg. ({ICTC})},\n  pages     = {1298--1301},\n  month     = {Oct.},\n  year      = {2024},\n  doi       = {10.1109/ICTC62082.2024.10826829},\n}"
+      "contribution": "A convolutional network combines spectrograms with images that encode signal amplitude and phase. Simulations compare classification of overlapping signals using both representations and each representation separately.",
+      "bibtex": "@inproceedings{ChoKimParParJiJuChoImKimKim:C24,\n  author    = {Y. Cho and H. Kim and H. Park and J. Park and Y. Ji and H. Ju and J. Choi and S. Im and K. Kim and S. Kim},\n  title     = {Deep Learning-Based Modulation Classification Leveraging Dual-type Image},\n  booktitle = {Proc. Int. Conf. ICT Converg. ({ICTC})},\n  pages     = {1298--1301},\n  month     = {Oct.},\n  year      = {2024},\n  doi       = {10.1109/ICTC62082.2024.10826829},\n}"
     },
     {
       "cvRef": "C6",
-      "title": "Robust near-field beam tracking via deep Q-network for THz communications",
+      "title": "Robust Near-field Beam Tracking via Deep Q-network for THz Communications",
       "authors": "H. Park, H. Chung, A. Conti, M. Z. Win, and S. Kim",
       "venue": "2024 27th International Conference on Information Fusion (FUSION)",
-      "citation": "in Proc. Int. Conf. Inf. Fusion (FUSION), Venice, Italy, Jul. 2024.",
+      "citation": "In Proc. Int. Conf. Inf. Fusion (FUSION), Venice, Italy, pp. 1–5, Jul. 2024.",
       "year": "2024",
       "doi": "10.23919/FUSION59988.2024.10706285",
       "status": "Published",
@@ -836,15 +929,15 @@ window.SITE_DATA = {
       "id": "c6",
       "topic": "Beam focusing & tracking",
       "summary": "A deep Q-network extends beam tracking to the near field of THz systems. It updates the focus in angle and distance using received-signal experience.",
-      "contribution": "Tracks without a prescribed mobility model. Studies abrupt motion changes against Bayesian filtering. THz ultra-massive MIMO near-field simulation.",
-      "bibtex": "@inproceedings{ParChuConWinKim:C24,\n  author    = {H. Park and H. Chung and A. Conti and Moe Z. Win and S. Kim},\n  title     = {Robust near-field beam tracking via deep {Q}-network for {THz} communications},\n  booktitle = {Proc. Int. Conf. Inf. Fusion ({FUSION})},\n  month     = {Jul.},\n  year      = {2024},\n  doi       = {10.23919/FUSION59988.2024.10706285},\n}"
+      "contribution": "A deep Q-network adjusts the angle and distance of the beam focus without assuming a motion model. Simulations compare its response to abrupt changes in user motion with that of a Bayesian tracker.",
+      "bibtex": "@inproceedings{ParChuConWinKim:C24,\n  author    = {H. Park and H. Chung and A. Conti and Moe Z. Win and S. Kim},\n  title     = {Robust Near-field Beam Tracking via Deep {Q}-network for {THz} Communications},\n  booktitle = {Proc. Int. Conf. Inf. Fusion ({FUSION})},\n  pages     = {1--5},\n  month     = {Jul.},\n  year      = {2024},\n  doi       = {10.23919/FUSION59988.2024.10706285},\n}"
     },
     {
       "cvRef": "C5",
       "title": "Radio SLAM with hybrid sensing for mixed reflection type environments",
       "authors": "J. Lee, H. Park, H. Chung, and S. Kim",
       "venue": "ICASSP 2024-2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
-      "citation": "in Proc. IEEE Int. Conf. Acoust. Speech Signal Process. (ICASSP), Seoul, Korea, Apr. 2024.",
+      "citation": "In Proc. IEEE Int. Conf. Acoust. Speech Signal Process. (ICASSP), Seoul, Korea, pp. 13201–13205, Apr. 2024.",
       "year": "2024",
       "doi": "10.1109/ICASSP48485.2024.10446179",
       "status": "Published",
@@ -857,14 +950,15 @@ window.SITE_DATA = {
       "id": "c5",
       "topic": "Radio localization & mapping",
       "summary": "Active and passive radio sensing produce different views of a room when surfaces reflect signals in different ways. The method combines their maps using Dirichlet process clustering and tests the resulting map in simulations with mixed reflection types.",
-      "bibtex": "@inproceedings{LeeParChuKim:C24,\n  author    = {J. Lee and H. Park and H. Chung and S. Kim},\n  title     = {Radio {SLAM} with hybrid sensing for mixed reflection type environments},\n  booktitle = {Proc. {IEEE} Int. Conf. Acoust. Speech Signal Process. ({ICASSP})},\n  month     = {Apr.},\n  year      = {2024},\n  doi       = {10.1109/ICASSP48485.2024.10446179},\n}"
+      "bibtex": "@inproceedings{LeeParChuKim:C24,\n  author    = {J. Lee and H. Park and H. Chung and S. Kim},\n  title     = {Radio {SLAM} with hybrid sensing for mixed reflection type environments},\n  booktitle = {Proc. {IEEE} Int. Conf. Acoust. Speech Signal Process. ({ICASSP})},\n  pages     = {13201--13205},\n  month     = {Apr.},\n  year      = {2024},\n  doi       = {10.1109/ICASSP48485.2024.10446179},\n}",
+      "contribution": "A mirror-like wall can redirect a radar echo away from the sensor. The study tests whether incorporating passive measurements of reflected radio signals helps recover walls that are missing from an active sensor’s map."
     },
     {
       "cvRef": "C4",
       "title": "Leveraging Near-Field Effect for Environment Mapping: Radio-SLAM on THz Communication Systems",
       "authors": "J. Lee, H. Park, and S. Kim",
       "venue": "2023 8th IEEE International Conference on Network Intelligence and Digital Content (IC-NIDC)",
-      "citation": "in Proc. IEEE Int. Conf. on Network Intelligence and Digital Content (IC-NIDC), Beijing, China, Nov. 2023.",
+      "citation": "In Proc. IEEE Int. Conf. on Network Intelligence and Digital Content (IC-NIDC), Beijing, China, pp. 217–221, Nov. 2023.",
       "year": "2023",
       "doi": "10.1109/IC-NIDC59918.2023.10390605",
       "status": "Published",
@@ -877,14 +971,15 @@ window.SITE_DATA = {
       "id": "c4",
       "topic": "Radio localization & mapping",
       "summary": "An indoor robot compares distances inferred from near-field measurements with distances inferred from signal travel time. This helps it distinguish virtual anchors from scattering points while building a map with terahertz radio signals.",
-      "bibtex": "@inproceedings{LeeParKim:C23,\n  author    = {J. Lee and H. Park and S. Kim},\n  title     = {Leveraging Near-Field Effect for Environment Mapping: Radio-{SLAM} on {THz} Communication Systems},\n  booktitle = {Proc. {IEEE} Int. Conf. Network Intell. Digit. Content ({IC-NIDC})},\n  month     = {Nov.},\n  year      = {2023},\n  doi       = {10.1109/IC-NIDC59918.2023.10390605},\n}"
+      "bibtex": "@inproceedings{LeeParKim:C23,\n  author    = {J. Lee and H. Park and S. Kim},\n  title     = {Leveraging Near-Field Effect for Environment Mapping: Radio-{SLAM} on {THz} Communication Systems},\n  booktitle = {Proc. {IEEE} Int. Conf. Network Intell. Digit. Content ({IC-NIDC})},\n  pages     = {217--221},\n  month     = {Nov.},\n  year      = {2023},\n  doi       = {10.1109/IC-NIDC59918.2023.10390605},\n}",
+      "contribution": "For a specular wall reflection, the distance inferred from wavefront curvature matches the full propagation path. For a point scatterer, it measures only the final segment. The robot uses this difference to identify landmarks."
     },
     {
       "cvRef": "C3",
       "title": "Semi-Supervised Learning-Based Approach for DOA Estimation Under Hardware Impairments",
       "authors": "H. Park, H. Chung, and S. Kim",
       "venue": "2023 IEEE 33rd International Workshop on Machine Learning for Signal Processing (MLSP)",
-      "citation": "in Proc. IEEE Int. Workshop Mach. Learn. Signal Process. (MLSP), Rome, Italy, Sep. 2023.",
+      "citation": "In Proc. IEEE Int. Workshop Mach. Learn. Signal Process. (MLSP), Rome, Italy, pp. 1–6, Sep. 2023.",
       "year": "2023",
       "doi": "10.1109/MLSP55844.2023.10286004",
       "status": "Published",
@@ -897,14 +992,15 @@ window.SITE_DATA = {
       "id": "c3",
       "topic": "Radio localization & mapping",
       "summary": "A network learns how hardware imperfections affect an antenna array from unlabeled signals. A small set of examples with known arrival angles then links the learned array responses to a direction-of-arrival spectrum.",
-      "bibtex": "@inproceedings{ParChuKim:C23,\n  author    = {H. Park and H. Chung and S. Kim},\n  title     = {Semi-Supervised Learning-Based Approach for {DOA} Estimation Under Hardware Impairments},\n  booktitle = {Proc. {IEEE} Int. Workshop Mach. Learn. Signal Process. ({MLSP})},\n  month     = {Sep.},\n  year      = {2023},\n  doi       = {10.1109/MLSP55844.2023.10286004},\n}"
+      "bibtex": "@inproceedings{ParChuKim:C23,\n  author    = {H. Park and H. Chung and S. Kim},\n  title     = {Semi-Supervised Learning-Based Approach for {DOA} Estimation Under Hardware Impairments},\n  booktitle = {Proc. {IEEE} Int. Workshop Mach. Learn. Signal Process. ({MLSP})},\n  pages     = {1--6},\n  month     = {Sep.},\n  year      = {2023},\n  doi       = {10.1109/MLSP55844.2023.10286004},\n}",
+      "contribution": "A dictionary learning network estimates the array response from unlabeled signals affected by hardware impairments. A small set of labeled measurements then relates those responses to the direction-of-arrival spectrum."
     },
     {
       "cvRef": "C2",
-      "title": "DQN-based joint adaptive beamwidth control and beam tracking for mmWave communications",
+      "title": "DQN-based Joint Adaptive Beamwidth Control and Beam Tracking for mmWave Communications",
       "authors": "H. Park, J. H. Jeon, H. Chung, and S. Kim",
       "venue": "2023 IEEE Statistical Signal Processing Workshop (SSP)",
-      "citation": "in Proc. IEEE Stat. Signal Process. Workshop (SSP), Hanoi, Vietnam, Jul. 2023.",
+      "citation": "In Proc. IEEE Stat. Signal Process. Workshop (SSP), Hanoi, Vietnam, pp. 473–477, Jul. 2023.",
       "year": "2023",
       "doi": "10.1109/SSP53291.2023.10208043",
       "status": "Published",
@@ -917,14 +1013,15 @@ window.SITE_DATA = {
       "id": "c2",
       "topic": "Beam focusing & tracking",
       "summary": "A deep Q-network selects both the pointing direction and the width of a millimeter-wave beam based on received signal strength. Simulations examine how widening or narrowing the beam helps maintain alignment as a user moves.",
-      "bibtex": "@inproceedings{ParJeoChuKim:C23,\n  author    = {H. Park and J. H. Jeon and H. Chung and S. Kim},\n  title     = {{DQN}-based joint adaptive beamwidth control and beam tracking for {mmWave} communications},\n  booktitle = {Proc. {IEEE} Stat. Signal Process. Workshop ({SSP})},\n  month     = {Jul.},\n  year      = {2023},\n  doi       = {10.1109/SSP53291.2023.10208043},\n}"
+      "bibtex": "@inproceedings{ParJeoChuKim:C23,\n  author    = {H. Park and J. H. Jeon and H. Chung and S. Kim},\n  title     = {{DQN}-based Joint Adaptive Beamwidth Control and Beam Tracking for {mmWave} Communications},\n  booktitle = {Proc. {IEEE} Stat. Signal Process. Workshop ({SSP})},\n  pages     = {473--477},\n  month     = {Jul.},\n  year      = {2023},\n  doi       = {10.1109/SSP53291.2023.10208043},\n}",
+      "contribution": "A deep Q-network uses received signal strength to decide how to adjust beam direction and width. Simulations compare the method with fixed-width tracking as user mobility changes."
     },
     {
       "cvRef": "C1",
-      "title": "DNN-based indoor fingerprinting localization with WiFi FTM",
+      "title": "DNN-based Indoor Fingerprinting Localization with WiFi FTM",
       "authors": "P. E. Numan, H. Park, C. Laoudias, S. Horsmanheimo, and S. Kim",
       "venue": "2022 23rd IEEE International Conference on Mobile Data Management (MDM)",
-      "citation": "in Proc. IEEE Int. Conf. Mobile Data Management (MDM), Paphos, Cyprus, Jun. 2022.",
+      "citation": "In Proc. IEEE Int. Conf. Mobile Data Management (MDM), Paphos, Cyprus, pp. 367–371, Jun. 2022.",
       "year": "2022",
       "doi": "10.1109/MDM55031.2022.00082",
       "status": "Published",
@@ -937,7 +1034,8 @@ window.SITE_DATA = {
       "id": "c1",
       "topic": "Radio localization & mapping",
       "summary": "A neural network estimates indoor position from Wi-Fi fine timing measurements and their variance. Office measurements test how well these timing fingerprints distinguish locations.",
-      "bibtex": "@inproceedings{NumParLaoHorKim:C22,\n  author    = {P. E. Numan and H. Park and C. Laoudias and S. Horsmanheimo and S. Kim},\n  title     = {{DNN}-based indoor fingerprinting localization with {WiFi} {FTM}},\n  booktitle = {Proc. {IEEE} Int. Conf. Mobile Data Manag. ({MDM})},\n  month     = {Jun.},\n  year      = {2022},\n  doi       = {10.1109/MDM55031.2022.00082},\n}"
+      "bibtex": "@inproceedings{NumParLaoHorKim:C22,\n  author    = {P. E. Numan and H. Park and C. Laoudias and S. Horsmanheimo and S. Kim},\n  title     = {{DNN}-based Indoor Fingerprinting Localization with {WiFi} {FTM}},\n  booktitle = {Proc. {IEEE} Int. Conf. Mobile Data Manag. ({MDM})},\n  pages     = {367--371},\n  month     = {Jun.},\n  year      = {2022},\n  doi       = {10.1109/MDM55031.2022.00082},\n}",
+      "contribution": "The network learns a position fingerprint from the mean and variance of Wi-Fi timing measurements at each access point. The office experiment used five access points, an Android smartphone and a mobile robot."
     }
   ],
   "achievements": [
