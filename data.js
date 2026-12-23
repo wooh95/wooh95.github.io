@@ -32,8 +32,8 @@ window.SITE_DATA = {
       "title": "Beam focusing & tracking",
       "teaser": "Using reflected radio signals to keep a wireless beam aligned with a moving user.",
       "question": "How can an antenna array keep its beam on a moving user as the distance to the array changes?",
-      "approach": "In the near field, a beam can be focused at a particular distance and angle. Farther away, its direction becomes the main cue for alignment. Park and his collaborators use radar echoes from the downlink signal to update a user's estimated position and steer the next transmission. Their field-agnostic tracking method uses the same update rule across both propagation regimes.",
-      "evidence": "One study uses measurements from a sparse array to estimate a user's position between points on a beam-search grid. Another uses camera, radar, and LiDAR observations to choose which beams to probe, then tests the candidates on the radio link before selecting a beam.",
+      "approach": "In the near field, a beam can be focused at a particular distance and angle. Farther away, its direction becomes the main cue for alignment. Park and his collaborators use radar echoes from the downlink signal to update a user’s estimated position and steer the next transmission. Their field-agnostic tracking method uses the same update rule across both propagation regimes.",
+      "evidence": "One study uses measurements from a sparse array to estimate a user’s position between points on a beam-search grid. Another uses camera, radar, and LiDAR observations to choose which beams to probe, then tests the candidates on the radio link before selecting a beam.",
       "illustrationCaption": "In this near-field example, the array focuses energy around the predicted position of a moving user.",
       "art": "beam",
       "illustration": "media/illustrations/near-field-beam.webp",
@@ -57,9 +57,9 @@ window.SITE_DATA = {
     {
       "id": "radio-sensing",
       "title": "Radio localization & mapping",
-      "teaser": "Tracing reflected radio signals to locate receivers and map the surfaces around them.",
-      "question": "What can a reflected signal reveal about both a receiver's position and the room around it?",
-      "approach": "A signal that bounces off a wall reaches a receiver from a different direction and travels a longer path than a direct signal. Park and his collaborators use these differences to estimate the receiver's position and map nearby reflectors as it moves. In the near field, wavefront curvature provides an additional clue about distance.",
+      "teaser": "Tracing multipath reflections to locate receivers and map the surfaces around them.",
+      "question": "What can a reflected signal reveal about both a receiver’s position and the room around it?",
+      "approach": "A signal that bounces off a wall reaches a receiver from a different direction and travels a longer path than a direct signal. Park and his collaborators use these differences to estimate the receiver’s position and map nearby reflectors as it moves. In the near field, wavefront curvature provides an additional clue about distance.",
       "evidence": "In collaborative mapping, several receivers combine estimated reflection points to trace surfaces. In a separate indoor experiment, a bistatic radio prototype tracked targets using signal delays and angles measured at a transmitter and receiver. Related studies use Wi-Fi timing and signal strength to locate smartphones, and a campus digital twin to study positioning with beams from multiple base stations.",
       "illustrationCaption": "Direct and reflected paths connect a receiver to a transmitter and to surfaces in the room.",
       "art": "slam",
@@ -142,7 +142,7 @@ window.SITE_DATA = {
       "title": "Invited talk at Chungnam National University",
       "date": "Oct 2026",
       "text": "Hyunwoo Park gave an invited talk on beam focusing and semantic tracking for next-generation wireless networks.",
-      "body": "On October 27, 2026, Hyunwoo Park gave the invited talk “Beam Focusing & Semantic Tracking for xG Networks” at Chungnam National University in South Korea.\n\nIn related work, Park and his collaborators use reflected radio signals to track a user’s position and classify the user by type.",
+      "body": "On October 27, 2026, Hyunwoo Park gave the invited talk “Beam Focusing & Semantic Tracking for xG Networks” at Chungnam National University in South Korea.\n\nIn related work, he and his collaborators use reflected radio signals to track a user’s position and classify the user by type.",
       "media": [],
       "category": "Invited talk",
       "brief": "Park gave an invited talk on beam focusing and semantic tracking at Chungnam National University.",
@@ -167,7 +167,7 @@ window.SITE_DATA = {
       "text": "Hyunwoo Park joined MIT’s Wireless Information and Network Sciences Laboratory (WINSLab) as a Postdoctoral Fellow.",
       "id": "joined-mit-wins",
       "title": "Postdoctoral appointment at MIT",
-      "body": "In September 2026, Hyunwoo Park joined the Wireless Information and Network Sciences Laboratory (WINSLab) at MIT as a Postdoctoral Fellow.\n\nHe works with Prof. Moe Z. Win on theory and algorithms for next-generation wireless networks. His research interests include integrated sensing and communication, network localization and autonomous systems.",
+      "body": "In September 2026, Hyunwoo Park joined the Wireless Information and Network Sciences Laboratory (WINSLab) at MIT as a Postdoctoral Fellow.\n\nHe works with Prof. Moe Z. Win on theory and algorithms for next-generation wireless networks. His research interests include integrated sensing and communication, network localization, and autonomous systems.",
       "media": [],
       "category": "Appointment",
       "brief": "Park joined MIT WINSLab as a Postdoctoral Fellow.",
@@ -217,7 +217,7 @@ window.SITE_DATA = {
       "text": "Hyunwoo Park received the 2026–2027 Sejong Science Fellowship from South Korea’s Ministry of Science and ICT.",
       "id": "sejong-fellowship",
       "title": "Sejong Science Fellowship",
-      "body": "Hyunwoo Park received the Sejong Science Fellowship from South Korea’s Ministry of Science and ICT. The fellowship supports his postdoctoral research in 2026–2027.\n\nHis research focuses on how wireless networks can support sensing and communication, locate users and help autonomous systems interpret their surroundings.",
+      "body": "Hyunwoo Park received the Sejong Science Fellowship from South Korea’s Ministry of Science and ICT. The fellowship supports his postdoctoral research in 2026–2027.\n\nHis research focuses on how wireless networks can support sensing and communication, locate users, and help autonomous systems interpret their surroundings.",
       "media": [],
       "category": "Fellowship",
       "brief": "",
@@ -299,7 +299,7 @@ window.SITE_DATA = {
       "id": "j13",
       "topic": "Beam focusing & tracking",
       "summary": "Sparse antenna arrays and a regression network work together to track users in continuous space. The method uses a large physical aperture with fewer elements while addressing the ambiguity introduced by sparse spacing.",
-      "contribution": "A regression network estimates a moving user’s position between grid points from sparse array measurements. Simulations compare sparse and uniform arrays of the same aperture to assess tracking accuracy, ambiguity and computational cost.",
+      "contribution": "A regression network estimates a moving user’s position between grid points from sparse array measurements. Simulations compare sparse and uniform arrays of the same aperture to assess tracking accuracy, ambiguity, and computational cost.",
       "bibtex": "@article{ParConWinKim:J26,\n  author    = {Hyunwoo Park and Andrea Conti and Moe Z. Win and Sunwoo Kim},\n  title     = {Spatially Continuous Near-Field Tracking With Sparse Arrays},\n  journal   = {{IEEE} Trans. on Cogn. Commun. Netw.},\n  volume    = {12},\n  pages     = {8691--8702},\n  month     = {Jun.},\n  year      = {2026},\n  doi       = {10.1109/TCCN.2025.3637079},\n}"
     },
     {
@@ -404,7 +404,7 @@ window.SITE_DATA = {
       "id": "j8",
       "topic": "Radio localization & mapping",
       "summary": "A hybrid quantum-deep neural network combines radio fingerprints to study indoor positioning with limited training data. The work compares learned models using measurements from low-cost devices.",
-      "contribution": "The study compares indoor positioning estimates based on signal strength, time of flight and a combination of both. The hybrid network is evaluated on radio fingerprints collected with low-cost devices.",
+      "contribution": "The study compares indoor positioning estimates based on signal strength, time of flight, and a combination of both. The hybrid network is evaluated on radio fingerprints collected with low-cost devices.",
       "bibtex": "@article{NumJeoParChoKim:J23,\n  author    = {P. E. Numan and M. Jeong and H. Park and S. W. Choi and S. Kim},\n  title     = {Fingerprinting-Based Indoor Localization With Hybrid Quantum-Deep Neural Network},\n  journal   = {{IEEE} Access},\n  volume    = {11},\n  pages     = {142276--142291},\n  month     = {Dec.},\n  year      = {2023},\n  doi       = {10.1109/ACCESS.2023.3341972},\n}"
     },
     {
@@ -656,7 +656,7 @@ window.SITE_DATA = {
       "id": "c19",
       "topic": "Beam focusing & tracking",
       "summary": "A system-level study compares camera, LiDAR, radar, GPS, and in-band mmWave information for beam prediction. Evaluation includes communication quality and latency alongside classification accuracy.",
-      "contribution": "Using Scenario 33 of the DeepSense-6G dataset, the study evaluates beam prediction from individual sensors and combinations of sensors. It measures how prediction errors affect spectral efficiency, signal-to-noise ratio and data rate, and reports end-to-end latency.",
+      "contribution": "Using Scenario 33 of the DeepSense-6G dataset, the study evaluates beam prediction from individual sensors and combinations of sensors. It measures how prediction errors affect spectral efficiency, signal-to-noise ratio, and data rate, and reports end-to-end latency.",
       "bibtex": "@inproceedings{OriParOriKimVuk:C26,\n  author    = {A. Orimogunje and H. Park and I. Orikumhi and S. Kim and D. Vukobratovic},\n  title     = {System-Level Comparison of Multimodal and In-Band {mmWave} Sensing for Beam Prediction in {6G} {ISAC}},\n  booktitle = {Proc. Int. Conf. Artif. Intell. Inf. Commun. ({ICAIIC})},\n  pages     = {34--39},\n  month     = {Feb.},\n  year      = {2026},\n  doi       = {10.1109/ICAIIC68212.2026.11454218},\n}"
     },
     {
@@ -739,7 +739,7 @@ window.SITE_DATA = {
       "videoUrl": "",
       "id": "c15",
       "topic": "Beam focusing & tracking",
-      "summary": "A large antenna array uses reflected communication signals to track a user and identify the user's type. Cosine similarity maps show where the measurements match a target response, and a convolutional network uses those maps for classification.",
+      "summary": "A large antenna array uses reflected communication signals to track a user and identify the user’s type. Cosine similarity maps show where the measurements match a target response, and a convolutional network uses those maps for classification.",
       "bibtex": "@inproceedings{ParVacConKimWin:C25,\n  author    = {Park, Hyunwoo and Vaccari, Alessandro and Conti, Andrea and Kim, Sunwoo and Win, Moe Z.},\n  title     = {Near-field Beam Focusing and Semantic Tracking for Integrated Sensing and Communication},\n  booktitle = {Proc. {IEEE} Global Commun. Conf. Workshops (GC Wkshps)},\n  pages     = {1447--1452},\n  month     = {Dec.},\n  year      = {2025},\n  doi       = {10.1109/GCWkshps68340.2025.11590977},\n  address   = {Taipei, Taiwan},\n}",
       "contribution": "A large antenna array compares measured round-trip channels with the responses predicted for candidate positions. Case studies based on 3GPP settings evaluate how well the system tracks users and distinguishes their types."
     },
@@ -761,7 +761,7 @@ window.SITE_DATA = {
       "id": "c14",
       "topic": "Radio localization & mapping",
       "summary": "A mobility-aware localization pipeline switches between extended and unscented Kalman filters. Adaptive noise scaling, statistical gating, and smoothing manage changing speed and noisy observations.",
-      "contribution": "The tracker uses known landmarks and a speed estimate from odometry to switch between extended and unscented Kalman filters. Tests on DeepMIMO data examine the effects of noise adaptation, outlier rejection and smoothing.",
+      "contribution": "The tracker uses known landmarks and a speed estimate from odometry to switch between extended and unscented Kalman filters. Tests on DeepMIMO data examine the effects of noise adaptation, outlier rejection, and smoothing.",
       "bibtex": "@inproceedings{OriChaParBadKimVuk:C25,\n  author    = {A. Orimogunje and Kyeong-Ju Cha and H. Park and A. A. Badrudeen and S. Kim and D. Vukobratovic},\n  title     = {Mobility-Aware Localization in {mmWave} Channel: Adaptive Hybrid Filtering Approach},\n  booktitle = {Proc. {IEEE} Virtual Conf. Commun. ({VCC})},\n  pages     = {1--6},\n  month     = {Nov.},\n  year      = {2025},\n  doi       = {10.1109/VCC67261.2025.11351253},\n}"
     },
     {
@@ -782,7 +782,7 @@ window.SITE_DATA = {
       "id": "c13",
       "topic": "Radio localization & mapping",
       "summary": "An end-to-end learning approach performs radio SLAM directly from channel impulse responses. It avoids separate channel-parameter estimation and studies the accuracy-runtime tradeoff.",
-      "contribution": "The network estimates receiver position and reflector locations directly from channel impulse responses. Indoor factory simulations compare its localization accuracy, mapping accuracy and runtime with those of a probability hypothesis density filter.",
+      "contribution": "The network estimates receiver position and reflector locations directly from channel impulse responses. Indoor factory simulations compare its localization accuracy, mapping accuracy, and runtime with those of a probability hypothesis density filter.",
       "bibtex": "@inproceedings{ChaParChoHwaKim:C25,\n  author    = {Kyeong-Ju Cha and H. Park and W. Choe and S. Hwang and S. Kim},\n  title     = {End-to-end Radio {SLAM} for Autonomous Systems},\n  booktitle = {Proc. {IEEE} Workshop Signal Process. Syst. ({SiPS})},\n  pages     = {1--5},\n  month     = {Nov.},\n  year      = {2025},\n  doi       = {10.1109/SiPS66314.2025.11261314},\n}"
     },
     {
@@ -865,7 +865,7 @@ window.SITE_DATA = {
       "videoUrl": "",
       "id": "c9",
       "topic": "Radio localization & mapping",
-      "summary": "Independent component analysis separates overlapping signals before a multitask network estimates each signal's arrival direction and modulation type.",
+      "summary": "Independent component analysis separates overlapping signals before a multitask network estimates each signal’s arrival direction and modulation type.",
       "contribution": "Independent component analysis separates overlapping signals. A multitask network called MoDANet pairs each source’s direction of arrival with its modulation type, and simulations evaluate both estimates.",
       "bibtex": "@inproceedings{ChoKimParKim:C25,\n  author    = {Y. Cho and H. Kim and H. Park and S. Kim},\n  title     = {Joint {DoA} Estimation and {AMC} for Overlapped Signal via Multi-Task Deep Learning},\n  booktitle = {Proc. Int. Conf. Artif. Intell. Inf. Commun. ({ICAIIC})},\n  pages     = {168--171},\n  month     = {Feb.},\n  year      = {2025},\n  doi       = {10.1109/ICAIIC64266.2025.10920638},\n}"
     },
@@ -1035,7 +1035,7 @@ window.SITE_DATA = {
       "topic": "Radio localization & mapping",
       "summary": "A neural network estimates indoor position from Wi-Fi fine timing measurements and their variance. Office measurements test how well these timing fingerprints distinguish locations.",
       "bibtex": "@inproceedings{NumParLaoHorKim:C22,\n  author    = {P. E. Numan and H. Park and C. Laoudias and S. Horsmanheimo and S. Kim},\n  title     = {{DNN}-based Indoor Fingerprinting Localization with {WiFi} {FTM}},\n  booktitle = {Proc. {IEEE} Int. Conf. Mobile Data Manag. ({MDM})},\n  pages     = {367--371},\n  month     = {Jun.},\n  year      = {2022},\n  doi       = {10.1109/MDM55031.2022.00082},\n}",
-      "contribution": "The network learns a position fingerprint from the mean and variance of Wi-Fi timing measurements at each access point. The office experiment used five access points, an Android smartphone and a mobile robot."
+      "contribution": "The network learns a position fingerprint from the mean and variance of Wi-Fi timing measurements at each access point. The office experiment used five access points, an Android smartphone, and a mobile robot."
     }
   ],
   "achievements": [
